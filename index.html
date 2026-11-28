@@ -91,6 +91,10 @@
         
         h1 { color: var(--primary); margin: 0 0 4px 0; }
         .subtitle { color: var(--text-muted); font-size: 1.0em; margin-bottom: 0; }
+        .cite-box { margin-top: 10px; font-size: 0.9em; color: var(--text-muted); }
+        .cite-box summary { cursor: pointer; }
+        .cite-box pre { text-align: left; overflow-x: auto; background: rgba(127,127,127,0.12); padding: 10px; border-radius: 6px; font-size: 0.85em; }
+        .cite-box button { cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(127,127,127,0.4); background: transparent; color: inherit; }
         .upload-container {
             background: var(--card-bg);
             border: 2px solid var(--chip-border);
@@ -288,7 +292,19 @@
     <header>
         <h1>Graph Machine Learning and Power Systems</h1>
         <div class="subtitle">A curated literature review and resource list</div>
-        <div class="subtitle" style="margin-top: 4px;">Companion webpage to paper: TBA.</div>
+        <div class="subtitle" style="margin-top: 4px;">Companion webpage to the paper <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">Graph Machine Learning: An Opportunity for Power Systems</a> (arXiv:2608.16494).</div>
+        <details class="cite-box">
+            <summary><i class="fas fa-quote-right"></i> How to cite</summary>
+<pre id="bibtex">@misc{sadric2026graph,
+  title         = {Graph Machine Learning: An Opportunity for Power Systems},
+  author        = {Sadric, Martin and P{\"u}tz, Sebastian and Nauck, Christian and Hagenmeyer, Veit and Hellmann, Frank and Witthaut, Dirk and Sch{\"a}fer, Benjamin},
+  year          = {2026},
+  eprint        = {2608.16494},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2608.16494}
+}</pre>
+            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('bibtex').textContent); this.textContent='Copied';">Copy BibTeX</button>
+        </details>
     </header>
 
     <div class="upload-container" id="loadingSection">
