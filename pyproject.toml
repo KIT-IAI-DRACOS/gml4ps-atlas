@@ -1,7 +1,7 @@
 [project]
 name = "graph-power-systems"
 version = "0.1.0"
-description = "Add your description here"
+description = "Companion site and data of the GML4PS Atlas (Graph Machine Learning for Power Systems)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
