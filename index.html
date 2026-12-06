@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GML and Power Systems: Literature Review</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/gml4ps-mark.svg">
     <script src="./vendor/d3.min.js"></script>
     <script src="./vendor/papaparse.min.js"></script>
     <script src="./vendor/apexcharts.min.js"></script>
@@ -21,6 +22,8 @@
         header h1 { font-size: 1.2em; font-weight: 600; margin: 0; }
         header .sub { color: var(--muted); }
         header h1 { flex: none; }
+        header .logo { flex: none; align-self: center; display: block; line-height: 0; }
+        header .logo img { height: 34px; width: auto; display: block; }
         header .companion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         header .links { flex: none; }
         header .links { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
@@ -93,6 +96,7 @@
 <body>
 
 <header>
+    <a class="logo" href="./" aria-label="GML4PS Atlas, home"><img src="./assets/gml4ps-logo.svg" alt="GML4PS Atlas"></a>
     <h1>Graph Machine Learning and Power Systems</h1>
     <span class="sub companion">Companion to <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">Graph Machine Learning: An Opportunity for Power Systems</a></span>
     <span class="links">
