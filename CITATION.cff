@@ -1,0 +1,85 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below, and cite the companion article."
+title: "GML4PS Atlas: Graph Machine Learning for Power Systems"
+version: "v1.0.0"
+# date-released: TODO set the release date (YYYY-MM-DD) when Martin publishes the release; an invalid placeholder would break GitHub validation
+type: dataset
+# TODO (Martin): decide which of the seven authors are creators of the Atlas. All seven are listed as a draft.
+authors:
+  - family-names: "Sadric"
+    given-names: "Martin"
+    affiliation: "Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)"
+    orcid: "https://orcid.org/0009-0000-5678-0390"
+  - family-names: "Pütz"
+    given-names: "Sebastian"
+    affiliation: "Karlsruhe Institute of Technology (KIT) and Helmholtz AI"
+    orcid: "https://orcid.org/0009-0009-8468-4166"
+  - family-names: "Nauck"
+    given-names: "Christian"
+    affiliation: "Potsdam Institute for Climate Impact Research (PIK)"
+    orcid: "https://orcid.org/0000-0003-1972-9654"
+  - family-names: "Hagenmeyer"
+    given-names: "Veit"
+    affiliation: "Karlsruhe Institute of Technology (KIT)"
+    orcid: "https://orcid.org/0000-0002-3572-9083"
+  - family-names: "Hellmann"
+    given-names: "Frank"
+    affiliation: "Potsdam Institute for Climate Impact Research (PIK)"
+    orcid: "https://orcid.org/0000-0001-5635-4949"
+  - family-names: "Witthaut"
+    given-names: "Dirk"
+    affiliation: "Forschungszentrum Jülich"
+    orcid: "https://orcid.org/0000-0002-3623-5341"
+  - family-names: "Schäfer"
+    given-names: "Benjamin"
+    affiliation: "Karlsruhe Institute of Technology (KIT) and Helmholtz AI"
+    orcid: "https://orcid.org/0000-0003-1607-9748"
+license: CC-BY-4.0            # data. The code is MIT, see LICENSE.
+repository-code: "https://github.com/KIT-IAI-DRACOS/graph-ml-power-sys"
+url: "https://kit-iai-dracos.github.io/graph-ml-power-sys/"
+# doi: "10.5281/zenodo.XXXXXXX"   # TODO concept DOI after the first release
+# TODO (Martin): copyright holder and grant information
+keywords:
+  - graph neural networks
+  - graph machine learning
+  - power systems
+  - literature survey
+abstract: >-
+  A categorized list of 1084 publications on graph machine learning in power
+  systems, with category and subcategory tags, a codebook, and an
+  explainability usage classification of 95 papers. Search cutoff 30 November 2026.
+references:
+  - type: article
+    title: "Graph Machine Learning: An Opportunity for Power Systems"
+    status: submitted            # in revision at Renewable and Sustainable Energy Reviews
+    journal: "Renewable and Sustainable Energy Reviews"
+    # TODO year, volume and DOI when published
+    authors:
+    - family-names: "Sadric"
+      given-names: "Martin"
+      affiliation: "Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)"
+      orcid: "https://orcid.org/0009-0000-5678-0390"
+    - family-names: "Pütz"
+      given-names: "Sebastian"
+      affiliation: "Karlsruhe Institute of Technology (KIT) and Helmholtz AI"
+      orcid: "https://orcid.org/0009-0009-8468-4166"
+    - family-names: "Nauck"
+      given-names: "Christian"
+      affiliation: "Potsdam Institute for Climate Impact Research (PIK)"
+      orcid: "https://orcid.org/0000-0003-1972-9654"
+    - family-names: "Hagenmeyer"
+      given-names: "Veit"
+      affiliation: "Karlsruhe Institute of Technology (KIT)"
+      orcid: "https://orcid.org/0000-0002-3572-9083"
+    - family-names: "Hellmann"
+      given-names: "Frank"
+      affiliation: "Potsdam Institute for Climate Impact Research (PIK)"
+      orcid: "https://orcid.org/0000-0001-5635-4949"
+    - family-names: "Witthaut"
+      given-names: "Dirk"
+      affiliation: "Forschungszentrum Jülich"
+      orcid: "https://orcid.org/0000-0002-3623-5341"
+    - family-names: "Schäfer"
+      given-names: "Benjamin"
+      affiliation: "Karlsruhe Institute of Technology (KIT) and Helmholtz AI"
+      orcid: "https://orcid.org/0000-0003-1607-9748"

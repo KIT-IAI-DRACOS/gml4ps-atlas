@@ -1,0 +1,59 @@
+{
+  "title": "GML4PS Atlas: Graph Machine Learning for Power Systems",
+  "version": "v1.0.0",
+  "upload_type": "dataset",
+  "description": "A categorized list of 1084 publications on graph machine learning in power systems, with category and subcategory tags, a codebook, and an explainability usage classification of 95 papers. Search cutoff 30 November 2026. Abstracts and full texts of the listed papers are not included.",
+  "creators": [
+    {
+      "name": "Sadric, Martin",
+      "affiliation": "Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)",
+      "orcid": "0009-0000-5678-0390"
+    },
+    {
+      "name": "Pütz, Sebastian",
+      "affiliation": "Karlsruhe Institute of Technology (KIT) and Helmholtz AI",
+      "orcid": "0009-0009-8468-4166"
+    },
+    {
+      "name": "Nauck, Christian",
+      "affiliation": "Potsdam Institute for Climate Impact Research (PIK)",
+      "orcid": "0000-0003-1972-9654"
+    },
+    {
+      "name": "Hagenmeyer, Veit",
+      "affiliation": "Karlsruhe Institute of Technology (KIT)",
+      "orcid": "0000-0002-3572-9083"
+    },
+    {
+      "name": "Hellmann, Frank",
+      "affiliation": "Potsdam Institute for Climate Impact Research (PIK)",
+      "orcid": "0000-0001-5635-4949"
+    },
+    {
+      "name": "Witthaut, Dirk",
+      "affiliation": "Forschungszentrum Jülich",
+      "orcid": "0000-0002-3623-5341"
+    },
+    {
+      "name": "Schäfer, Benjamin",
+      "affiliation": "Karlsruhe Institute of Technology (KIT) and Helmholtz AI",
+      "orcid": "0000-0003-1607-9748"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "graph neural networks",
+    "graph machine learning",
+    "power systems",
+    "literature survey"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://kit-iai-dracos.github.io/graph-ml-power-sys/",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "TODO (Martin): decide which of the seven listed authors are creators, copyright holder, grant information, release date. TODO: add the companion article as isSupplementTo once it has a DOI (in revision at Renewable and Sustainable Energy Reviews)."
+}
