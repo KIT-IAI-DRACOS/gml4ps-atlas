@@ -4,15 +4,15 @@ The website is live at: https://kit-iai-dracos.github.io/gml4ps-atlas/.
 
 ## GML4PS Atlas: survey data
 
-GML4PS Atlas (Graph Machine Learning for Power Systems) is the data release behind the companion article. It lists 1082 publications on graph machine learning in power systems with a category and subcategory for each paper. Version v1.0.0 has a search cutoff of 30 November 2026.
+GML4PS Atlas (Graph Machine Learning for Power Systems) is the data release behind the companion article. It lists 1081 publications on graph machine learning in power systems with a category and subcategory for each paper. Version v1.0.0 has a search cutoff of 30 November 2026.
 
 ### Files
 
 | File | Content |
 |---|---|
-| `data/gml4ps_atlas_papers.csv` and `.json` | The 1082 papers (metadata and our tags) |
+| `data/gml4ps_atlas_papers.csv` and `.json` | The 1081 papers (metadata and our tags) |
 | `data/CODEBOOK.md` | Definitions of the eight categories and the subcategories, and the counts of removed papers by reason |
-| `data/explainability_usage_95.csv` | How 92 papers use the terms explainable and interpretable. The column In fig:xai_trend marks the 79 papers counted in the figure. |
+| `data/explainability_usage_95.csv` | How 91 papers use the terms explainable and interpretable. The column In fig:xai_trend marks the 79 papers counted in the figure. |
 | `scripts/make_figures.py` | Rebuilds the publication figures from the CSV file |
 | `scripts/provenance/` | The Zotero-based scripts that produced the files (for transparency, they need our private library) |
 
