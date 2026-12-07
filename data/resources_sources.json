@@ -1104,5 +1104,479 @@
   "url": null,
   "quote": null,
   "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "venue",
+  "url": "https://researchportal.lih.lu/en/publications/safepowergraph-a-safety-aware-benchmarking-framework-for-scalable/",
+  "quote": "Journal Energy and AI Volume 25 DOIs https://doi.org/10.1016/j.egyai.2026.100819 Publication status Published - Sept 2026"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "grid_size",
+  "url": "https://researchportal.lih.lu/en/publications/safepowergraph-a-safety-aware-benchmarking-framework-for-scalable/",
+  "quote": "Experiments across five benchmark networks ranging from 9 to 13,659 buses"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "type",
+  "url": "https://researchportal.lih.lu/en/publications/safepowergraph-a-safety-aware-benchmarking-framework-for-scalable/",
+  "quote": "The open-source code, datasets, and pretrained models are publicly available"
+ },
+ {
+  "name": "LIPS",
+  "field": "weights_link",
+  "url": "https://huggingface.co/lips-poc/powergrid-benchmark1-tf_leapnet",
+  "quote": "weights.h5 (file list via Hugging Face API, license mit)"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "type",
+  "url": "md/TKFFFKTL.md (library full text)",
+  "quote": "PowerFlowNet code, datasets, and trained models can be found at https://github.com/StavrosOrf/PoweFlowNet"
+ },
+ {
+  "name": "Dynamic stability datasets of synthetic power grids (SNBS)",
+  "field": "what_it_contains",
+  "url": "md/329JE5JY.md (library full text)",
+  "quote": "To do so, we generate two synthetic datasets for grids with 20 and 100 nodes respectively and estimate SNBS using Monte-Carlo sampling"
+ },
+ {
+  "name": "Dynamic stability datasets of synthetic power grids (SNBS)",
+  "field": "link",
+  "url": "https://zenodo.org/api/records/6572973",
+  "quote": "Dynamic stability of power grids: Single-node basin stability (title, license cc-by-4.0)"
+ },
+ {
+  "name": "Dynamic stability datasets of synthetic power grids (SNBS)",
+  "field": "what_it_contains",
+  "url": "md/L6KV8IMK.md",
+  "quote": "we generate new, large datasets of dynamic stability of synthetic power grids and provide them as an open-source resource to the research community"
+ },
+ {
+  "name": "Dynamic stability datasets of synthetic power grids (SNBS)",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.8204334",
+  "quote": "Zenodo API 200: 8204334 \"Dynamic stability of synthetic power grid models\" (dataset, CC BY 4.0), 8205284 paper companion (CC BY 4.0)",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Dynamic stability datasets of synthetic power grids (SNBS)",
+  "field": "grid_size",
+  "url": "md/L6KV8IMK.md",
+  "quote": "ds20 and ds100 (10,000 synthetic grids each) and a Texan grid model with SNBS and troublemaker targets, plus a paper companion with trained GNN runs",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "case60nordic voltage control datasets (Standard, Condenser, Reduced)",
+  "field": "what_it_contains",
+  "url": "md/D99FULVW.md",
+  "quote": "an open-source implementation of our method, and opensource datasets along with their generation script"
+ },
+ {
+  "name": "case60nordic voltage control datasets (Standard, Condenser, Reduced)",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.8367764",
+  "quote": "Zenodo API 200 for all three (CC BY 4.0, files train.zip, val.zip, test.zip). GitHub powerdata-gen 200 (\"An open-source power grid dataset generator.\")",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "case60nordic voltage control datasets (Standard, Condenser, Reduced)",
+  "field": "grid_size",
+  "url": "md/D99FULVW.md",
+  "quote": "Three datasets of operating conditions on variants of case60nordic with load and topology variations, train/val/test splits, plus the generator powerdata-gen",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "ENGAGE (generalization benchmark for GNN power flow)",
+  "field": "what_it_contains",
+  "url": "md/L9CZHP6H.md",
+  "quote": "The first empirical study and open source framework for evaluating the generalization potential of power flow models in a distribution grid context"
+ },
+ {
+  "name": "ENGAGE (generalization benchmark for GNN power flow)",
+  "field": "link",
+  "url": "https://gitlab.lrz.de/energy-management-technologies-public/engage",
+  "quote": "GitLab API 200, README \"ENGAGE: Evaluating Network Generalization for AC Grid Estimation\"",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Geospatial power grid datasets of MZEC (Oman) and Nigeria",
+  "field": "what_it_contains",
+  "url": "md/IFCMUNEG.md",
+  "quote": "The authors have made the dataset used in this study publicly accessible via: https://doi.org/10.5281/zenodo.14873694."
+ },
+ {
+  "name": "Geospatial power grid datasets of MZEC (Oman) and Nigeria",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.14873694",
+  "quote": "Zenodo API 200, \"Geospatial Electric Power Grid Datasets for Mazoon Electricity Company in Oman\", CC BY 4.0",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Grid health index dataset for the IEEE 118-bus system",
+  "field": "what_it_contains",
+  "url": "md/7765EEMU.md",
+  "quote": "To promote data-sharing and reproducibility, this paper creates publicly available pre-contingency power flow snapshots under various loading levels and realistic contingency analysis results"
+ },
+ {
+  "name": "Grid health index dataset for the IEEE 118-bus system",
+  "field": "link",
+  "url": "https://github.com/KojiGitCode/OAJPE",
+  "quote": "GitHub API 200, \"Grid Health Prediction Training Dataset for IEEE 118 Bus System\", folders AllDataset and Labels, no license file",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Grid health index dataset for the IEEE 118-bus system",
+  "field": "grid_size",
+  "url": "md/7765EEMU.md",
+  "quote": "25,225 pre-contingency power flow snapshots on an augmented IEEE 118-bus system with contingency results (frequency and angle health indices) and controller and protection parameters",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "Extreme weather outage datasets for distribution networks (GATRNN)",
+  "field": "what_it_contains",
+  "url": "md/ERWM6U3Y.md",
+  "quote": "the associated datasets used for modeling can be found at https://doi.org/10.6084/m9.figshare.28204925.v1"
+ },
+ {
+  "name": "Extreme weather outage datasets for distribution networks (GATRNN)",
+  "field": "link",
+  "url": "https://doi.org/10.6084/m9.figshare.28204925.v1",
+  "quote": "figshare API 200, \"Real World and Synthetic Datasets from ...\", license field empty",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "GNN explanation study data and models for dynamic stability",
+  "field": "what_it_contains",
+  "url": "md/CJCS2BW3.md",
+  "quote": "Dataset and trained models are available at https://doi.org/10.5281/zenodo.20128791 and https://doi.org/10.5281/zenodo.20128840."
+ },
+ {
+  "name": "GNN explanation study data and models for dynamic stability",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.20128791",
+  "quote": "Zenodo API 200, both CC BY 4.0 (open-data.zip, open-models.zip)",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Cyber-physical attack dataset on the IEEE 118-bus system",
+  "field": "what_it_contains",
+  "url": "md/UICERRUK.md",
+  "quote": "The dataset and implementation details are available at the following DOI: https://doi.org/10.5281/zenodo.18699073."
+ },
+ {
+  "name": "Cyber-physical attack dataset on the IEEE 118-bus system",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.18699073",
+  "quote": "Zenodo API 200, dataset, CC BY 4.0, dataset.zip 841 MB",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Cyber-physical attack dataset on the IEEE 118-bus system",
+  "field": "grid_size",
+  "url": "md/UICERRUK.md",
+  "quote": "SCADA testbed data on IEEE 118-bus: PYPOWER physical layer and DNP3 cyber layer telemetry with several attack types",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "Fault localization dataset and benchmark for distribution systems",
+  "field": "what_it_contains",
+  "url": "md/GXP8YYBZ.md",
+  "quote": "Open-source synthetic dataset with over 80,000 scenarios for fault localization."
+ },
+ {
+  "name": "Fault localization dataset and benchmark for distribution systems",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.21622987",
+  "quote": "Zenodo API 200, CC BY 4.0, Datasets.zip 5.3 GB",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Fault localization dataset and benchmark for distribution systems",
+  "field": "grid_size",
+  "url": "md/GXP8YYBZ.md",
+  "quote": "81,646 OpenDSS fault scenarios on nine IEEE, EPRI and DISCO feeders (up to more than 6,000 nodes), four fault types, ML benchmark with GGNN",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "PPTopoGym",
+  "field": "what_it_contains",
+  "url": "md/7MJY2Y5T.md",
+  "quote": "A RL environment for simulating topology actions for arbitrary Pandapower grids."
+ },
+ {
+  "name": "PPTopoGym",
+  "field": "link",
+  "url": "https://github.com/FraunhoferIEE/PPTopoGym",
+  "quote": "GitHub API 200, no license file, last push 2026-09-05",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "HydraGNN_OPF_GFM_2026 (OPF graph foundation model data and checkpoints)",
+  "field": "what_it_contains",
+  "url": "https://doi.ccs.ornl.gov/dataset/9dad2401-ce37-5066-b680-06d17214f7f9",
+  "quote": "The release includes OPF solution data, downstream fine-tuning datasets, pretrained HeteroSAGE and HeteroHEAT model checkpoints"
+ },
+ {
+  "name": "HydraGNN_OPF_GFM_2026 (OPF graph foundation model data and checkpoints)",
+  "field": "link",
+  "url": "https://doi.org/10.13139/OLCF/3239722",
+  "quote": "ORNL Constellation page 200, download through Globus, license not stated on the page",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "HydraGNN_OPF_GFM_2026 (OPF graph foundation model data and checkpoints)",
+  "field": "grid_size",
+  "url": "https://doi.ccs.ornl.gov/dataset/9dad2401-ce37-5066-b680-06d17214f7f9",
+  "quote": "Heterogeneous graph representations of PGLib-OPF cases from 14 to 13,659 buses, HDF5 datasets for pretraining, feasibility and N-1 tasks, pretrained HeteroSAGE and HeteroHEAT checkpoints (about 20 TB)",
+  "note": "from the release description read during the review"
+ },
+ {
+  "name": "PSML",
+  "field": "what_it_contains",
+  "url": "https://raw.githubusercontent.com/tamu-engineering-research/Open-source-power-dataset/HEAD/README.md",
+  "quote": "we present PSML, a first-of-its-kind open-access multi-scale time-series dataset, to aid in the development of data-driven machine learning (ML) based approaches towards reliable operation of future electric grids"
+ },
+ {
+  "name": "PSML",
+  "field": "link",
+  "url": "https://github.com/tamu-engineering-research/Open-source-power-dataset",
+  "quote": "GitHub API 200 on 2026-12-07. Zenodo DOI from the README badge, not opened.",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "OPF-Learn and OPFLearnData",
+  "field": "what_it_contains",
+  "url": "https://github.com/NREL/OPFLearn.jl",
+  "quote": "A Julia package that efficiently creates representative datasets for machine learning approaches to AC optimal power flow"
+ },
+ {
+  "name": "OPF-Learn and OPFLearnData",
+  "field": "link",
+  "url": "https://github.com/NREL/OPFLearn.jl",
+  "quote": "GitHub API 200 on 2026-12-07 (archived). OSTI page 200. data.nrel.gov/submissions/177 did not resolve and data.nlr.gov answered 503.",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "PowerDiT Dataset",
+  "field": "what_it_contains",
+  "url": "https://huggingface.co/datasets/Helmholtz-AI-Energy/PowerDiT-Dataset/raw/main/README.md",
+  "quote": "This repository contains processed power-system graph data for machine learning experiments on power-flow- and optimal-power-flow-related tasks."
+ },
+ {
+  "name": "PowerDiT Dataset",
+  "field": "link",
+  "url": "https://huggingface.co/datasets/Helmholtz-AI-Energy/PowerDiT-Dataset",
+  "quote": "Hugging Face API 200, not gated",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "Gym-ANM",
+  "field": "what_it_contains",
+  "url": "https://github.com/robinhenry/gym-anm",
+  "quote": "A framework to design Reinforcement Learning environments that model Active Network Management (ANM) tasks in electricity distribution networks."
+ },
+ {
+  "name": "Gym-ANM",
+  "field": "link",
+  "url": "https://github.com/robinhenry/gym-anm",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "PowerGym",
+  "field": "what_it_contains",
+  "url": "https://github.com/siemens/powergym",
+  "quote": "A Gym-like environment for Volt-Var control in power distribution systems."
+ },
+ {
+  "name": "PowerGym",
+  "field": "link",
+  "url": "https://github.com/siemens/powergym",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "PowerGridworld",
+  "field": "what_it_contains",
+  "url": "https://github.com/NREL/PowerGridworld",
+  "quote": "PowerGridworld provides users with a lightweight, modular, and customizable framework for creating power-systems-focused, multi-agent Gym environments"
+ },
+ {
+  "name": "PowerGridworld",
+  "field": "link",
+  "url": "https://github.com/NREL/PowerGridworld",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "MAPDN",
+  "field": "what_it_contains",
+  "url": "https://github.com/Future-Power-Networks/MAPDN",
+  "quote": "This repository is for an open-source environment for multi-agent active voltage control on power distribution networks (MAPDN)."
+ },
+ {
+  "name": "MAPDN",
+  "field": "link",
+  "url": "https://github.com/Future-Power-Networks/MAPDN",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "RL-ADN",
+  "field": "what_it_contains",
+  "url": "https://github.com/ShengrenHou/RL-ADN",
+  "quote": "DRL-based ESSs scheduling environments in distribution networks."
+ },
+ {
+  "name": "RL-ADN",
+  "field": "link",
+  "url": "https://github.com/ShengrenHou/RL-ADN",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "ding0",
+  "field": "what_it_contains",
+  "url": "https://github.com/openego/ding0",
+  "quote": "DIstribution Network Generat0r"
+ },
+ {
+  "name": "ding0",
+  "field": "link",
+  "url": "https://github.com/openego/ding0",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "pylovo",
+  "field": "what_it_contains",
+  "url": "https://github.com/tum-ens/pylovo",
+  "quote": "Python tool for generating synthetic low-voltage distribution grids"
+ },
+ {
+  "name": "pylovo",
+  "field": "link",
+  "url": "https://github.com/tum-ens/pylovo",
+  "quote": "GitHub API 200 on 2026-12-07",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "bayesgrid",
+  "field": "what_it_contains",
+  "url": "https://arxiv.org/abs/2603.04393",
+  "quote": "we present bayesgrid, an open-source python toolbox for generating synthetic power transmission-distribution systems for any geographical location worldwide"
+ },
+ {
+  "name": "bayesgrid",
+  "field": "link",
+  "url": "https://github.com/HenriqueCaetano1/bayesgrid",
+  "quote": "GitHub API 200 on 2026-12-07. arXiv abstract 200",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "SING (Synthetic dIstribution Network Generator)",
+  "field": "what_it_contains",
+  "url": "https://raw.githubusercontent.com/NREL/SING/HEAD/README.md",
+  "quote": "Synthetic dIstribution Network Generator is a standalone python module that is able to create synthetic distribution models for OpenDSS using GIS datasets."
+ },
+ {
+  "name": "SING (Synthetic dIstribution Network Generator)",
+  "field": "link",
+  "url": "https://github.com/NREL/SING",
+  "quote": "GitHub API 200 on 2026-12-07 (archived)",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "SMART-DS",
+  "field": "what_it_contains",
+  "url": "https://catalog.data.gov/dataset/smart-ds-synthetic-electrical-network-data-opendss-models-for-sfo-gso-and-aus",
+  "quote": "Time series data is provided in the \"profiles\" folder including real and reactive power at 15 minute resolution"
+ },
+ {
+  "name": "SMART-DS",
+  "field": "link",
+  "url": "https://catalog.data.gov/dataset/smart-ds-synthetic-electrical-network-data-opendss-models-for-sfo-gso-and-aus",
+  "quote": "data.gov catalog 200, OEDI documentation on GitHub 200. data.openei.org/submissions/2981 rendered \"No data found\" in headless Chromium on 2026-12-07.",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "GridSFM (Grid Small Foundation Model)",
+  "field": "what_it_contains",
+  "url": "https://huggingface.co/microsoft/GridSFM_Open/raw/main/README.md",
+  "quote": "Inputs must be preprocessed into structured graph representations derived from JSON grid data"
+ },
+ {
+  "name": "GridSFM (Grid Small Foundation Model)",
+  "field": "link",
+  "url": "https://huggingface.co/microsoft/GridSFM_Open",
+  "quote": "Hugging Face API 200 (gridsfm_open_v1.1.pt), dataset 200, GitHub 200",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "gridfm-graphkit and GENCO checkpoints",
+  "field": "what_it_contains",
+  "url": "https://huggingface.co/gridfm/genco-pfdelta/raw/main/README.md",
+  "quote": "GENCO power-flow checkpoints on PFΔ"
+ },
+ {
+  "name": "gridfm-graphkit and GENCO checkpoints",
+  "field": "link",
+  "url": "https://github.com/gridfm/gridfm-graphkit",
+  "quote": "GitHub API 200, Hugging Face API 200 for model and dataset",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "IEEE 39-bus transient stability datasets (Sarajcev et al.)",
+  "field": "what_it_contains",
+  "url": "https://zenodo.org/records/4521886",
+  "quote": "It was prepared to serve as a convenient and open database for experimenting with different types of machine learning (including deep learning) techniques for transient stability assessment"
+ },
+ {
+  "name": "IEEE 39-bus transient stability datasets (Sarajcev et al.)",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.4521886",
+  "quote": "Zenodo API 200 for both records",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "GridSTAGE and synthetic PMU data (PNNL)",
+  "field": "what_it_contains",
+  "url": "https://raw.githubusercontent.com/pnnl/GridSTAGE/HEAD/README.md",
+  "quote": "GridSTAGE (Spatio-Temporal Adversarial scenario GEneration) is a multivariate spatio-temporal data generation framework for simulation of adversarial scenarios in cyber-physical systems."
+ },
+ {
+  "name": "GridSTAGE and synthetic PMU data (PNNL)",
+  "field": "link",
+  "url": "https://github.com/pnnl/GridSTAGE",
+  "quote": "GitHub API 200, PNNL DataHub page 200 (download through Globus)",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "DER-Fault",
+  "field": "what_it_contains",
+  "url": "https://arxiv.org/abs/2609.36247",
+  "quote": "This paper presents DER-Fault, a simulation-based dataset generated in OpenDSS using the Iowa 240-bus distribution system"
+ },
+ {
+  "name": "DER-Fault",
+  "field": "link",
+  "url": "https://doi.org/10.5281/zenodo.22904220",
+  "quote": "Zenodo API 200, arXiv 200",
+  "note": "link check result, not a quote"
+ },
+ {
+  "name": "SoCal 28-Bus dataset",
+  "field": "what_it_contains",
+  "url": "https://arxiv.org/abs/2504.06588",
+  "quote": "We provide an open-access dataset of phasor & waveform measurement units (PMUs/WMUs) of a real-world electrical distribution network."
+ },
+ {
+  "name": "SoCal 28-Bus dataset",
+  "field": "link",
+  "url": "https://github.com/caltech-netlab/digital-twin-dataset",
+  "quote": "GitHub API 200, arXiv 200",
+  "note": "link check result, not a quote"
  }
 ]
