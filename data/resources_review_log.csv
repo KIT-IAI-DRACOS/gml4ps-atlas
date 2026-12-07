@@ -192,3 +192,39 @@
 2037,"Residential EV charging sessions in Norway (35,000 sessions, Zenodo)",https://zenodo.org/records/12730566,remove (library),"Martin reports the link does not work for him; Zenodo returned 403 to scripted requests at the time (also for other records), the page had loaded once in the automation Chrome; can be restored if it works later",2026-12-07
 2041,Zenodo 17567105 (finance paper),https://zenodo.org/records/17567105,remove (library),Martin confirms it contains only a paper; already removed,2026-12-07
 2004,Dissolved gas data in transformer oil for fault diagnosis (IEEE DataPort),https://ieee-dataport.org/documents/dissolved-gas-data-transformer-oil-fault-diagnosis-power-transformers-membership-degree,remove (library),"removed by Martin (reverses the earlier keep): the data is a single 18.6 KB Excel file with a free IEEE login, not a resource he wants listed",2026-12-07
+0,(graph audit),,audit,survey rows re-classified by repository file evidence: ready for GNN only with graph files plus data or weights in the repo (unconfirmed ones moved to grid data or other); 35 rows changed,2026-12-07
+0,EnerGNN (GNN library for energy networks),,audit-change,graph class ready for GNN -> other,2026-12-07
+0,Streaming self-supervised graph learning for evidence-aware anomaly detection in cyber–physical smart grids,,audit-change,graph class other -> grid data,2026-12-07
+0,A Comparative Study of Graph Representations for GNN-Based Power Grid Control in L2RPN,,audit-change,graph class other -> grid data,2026-12-07
+0,From Prediction to Action: A Controlled Benchmarkof Multilayer Graph Embeddings for Substation-Level Predictive Maintena,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Graph reinforcement learning with auxiliary temporal-graph convolutional neural network for unit commitment,,audit-change,graph class other -> grid data,2026-12-07
+0,GridFM: A Physics-Informed Foundation Model for Multi-Task Energy Forecasting Using Real-Time NYISO Data,,audit-change,graph class ready for GNN -> other,2026-12-07
+0,Mechanism-guided graph learning for carbon border policy evaluation in interconnected european electricity markets,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Network Measure-Enriched GNNs: A New Framework for Power Grid Stability Prediction,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,SafePowerGraph: A safety-aware benchmarking framework for scalable graph neural networks in power flow and optimal power,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,A Multitask Graph Convolutional Network With Attention-Based Seasonal-Trend Decomposition for Short-Term Load Forecastin,,audit-change,graph class other -> grid data,2026-12-07
+0,Edge-level explainable graph neural networks with network centric features for transmission line failure prediction in p,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Ego-centric multiple-correlation and temporal graph neural networks based residential load forecasting,,audit-change,graph class other -> grid data,2026-12-07
+0,Graph neural networks for power grid operational risk assessment under evolving unit commitment,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Independent Microgrid Transient Stability Evaluation Model Based on a Message Passing Graph Neural Network,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Learning Topology Actions for Power Grid Control: A Graph-Based Soft-Label Imitation Learning Approach,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Physics-informed GNN for medium-high voltage AC power flow with edge-aware attention and line search correction operator,,audit-change,graph class other -> grid data,2026-12-07
+0,Powerformer: A Section-adaptive Transformer for Power Flow Adjustment,,audit-change,graph class other -> grid data,2026-12-07
+0,Predicting Transmission Line Failures with Graph Neural Networks: Enhancing Power Grid Resilience and Sustainability,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Refining Graphical Neural Network Predictions Using Flow Matching for Optimal Power Flow with Constraint-Satisfaction Gu,,audit-change,graph class ready for GNN -> other,2026-12-07
+0,STCA-LLM: Spatial–Temporal Cross-Attention Large Language Model for Wind Speed Forecasting,,audit-change,graph class other -> grid data,2026-12-07
+0,Spatiotemporal Graph Neural Networks for Short-Term Load Forecasting: Does a graph inferred from smart meter data help?,,audit-change,graph class other -> grid data,2026-12-07
+0,VisGCL: Visibility Graph Convolutional Learning on Time Series Data for Arc Fault Detection in Low-Voltage Distribution ,,audit-change,graph class other -> grid data,2026-12-07
+0,Enhancing Electrical Network Vulnerability Assessment with Machine Learning and Deep Learning Techniques,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Multi-fidelity graph neural networks for efficient power flow analysis under high-dimensional demand and renewable gener,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Predicting Instability in Complex Oscillator Networks: Limitations and Potentials of Network Measures and Machine Learni,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Topology-Aware Reinforcement Learning for Tertiary Voltage Control,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Visualizing graph neural networks in order to learn general concepts in power systems,,audit-change,graph class other -> grid data,2026-12-07
+0,Prediction and mitigation of nonlocal cascading failures using graph neural networks,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Short-term load forecasting using spatial-temporal embedding graph neural network,,audit-change,graph class other -> grid data,2026-12-07
+0,Solving AC Power Flow with Graph Neural Networks under Realistic Constraints,,audit-change,graph class other -> grid data,2026-12-07
+0,Topology-Aware Graph Neural Networks for Learning Feasible and Adaptive AC-OPF Solutions,,audit-change,graph class other -> grid data,2026-12-07
+0,Toward dynamic stability assessment of power grid topologies using graph neural networks,,audit-change,graph class ready for GNN -> grid data,2026-12-07
+0,Distribution-Aware Graph Representation Learning for Transient Stability Assessment of Power System,,audit-change,graph class other -> grid data,2026-12-07
+0,Fault localization method for power distribution systems based on gated graph neural networks,,audit-change,graph class other -> grid data,2026-12-07
+0,Missing Data Recovery in Large Power Systems Using Network Embedding,,audit-change,graph class other -> grid data,2026-12-07
