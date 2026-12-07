@@ -131,7 +131,7 @@
         <div class="tabs" id="tabs">
             <button class="tab active" data-view="map">Map</button>
             <button class="tab" data-view="trends">Trends</button>
-            <button class="tab" data-view="datasets">Datasets</button>
+            <button class="tab" data-view="datasets">Resources</button>
             <button class="tab" data-view="years">Per year</button>
             <button class="tab" data-view="share">Categories</button>
         </div>
@@ -1492,17 +1492,20 @@
         const host = document.getElementById('htmlView');
         const draw = rows => {
             host.innerHTML = '';
-            const h = document.createElement('h3'); h.textContent = 'Datasets and benchmarks'; host.appendChild(h);
+            const h = document.createElement('h3'); h.textContent = 'Datasets, code and model weights'; host.appendChild(h);
             const n = document.createElement('p'); n.className = 'note';
-            n.innerHTML = rows.length + ' datasets and benchmarks that the review mentions. "unchecked" marks a field that is not verified yet. The full table with licenses, links and sources is in <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.'; host.appendChild(n);
-            const t = document.createElement('table'); t.innerHTML = '<tr><th>Dataset</th><th>Tasks</th><th>Year</th><th>Data license</th><th>Link</th></tr>';
+            n.innerHTML = rows.length + ' resources. Type is dataset, benchmark, code or weights. "unchecked" marks a field that is not verified yet, and "-" means there is none. The full table with licenses and sources is in <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.'; host.appendChild(n);
+            const t = document.createElement('table'); t.innerHTML = '<tr><th>Resource</th><th>Type</th><th>Tasks</th><th>Year</th><th>License</th><th>Data</th><th>Code</th><th>Weights</th></tr>';
             const cell = (tr, v) => { const td = document.createElement('td'); const x = (v || '').trim(); td.textContent = x || 'unchecked'; if (!x || x === 'unchecked') td.className = 'unk'; tr.appendChild(td); return td; };
-            rows.forEach(r => { const tr = document.createElement('tr'); cell(tr, r.name).style.fontWeight = '600'; cell(tr, r.tasks.replace(/\s*\((from )?(the )?review table\)/i, '')); cell(tr, r.year); cell(tr, r.license_data);
-                const td = document.createElement('td'), u = (r.link || '').split(' ; ')[0].trim(); if (/^https?:/.test(u)) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 42); td.appendChild(a); } else { td.textContent = 'unchecked'; td.className = 'unk'; } tr.appendChild(td); t.appendChild(tr); });
+            const link = (tr, v, none) => { const td = document.createElement('td'), u = (v || '').split(' ; ')[0].trim();
+                if (/^https?:/.test(u)) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 34); td.appendChild(a); }
+                else { td.textContent = none; td.className = 'unk'; } tr.appendChild(td); };
+            rows.forEach(r => { const tr = document.createElement('tr'); cell(tr, r.name).style.fontWeight = '600'; cell(tr, r.type || 'dataset'); cell(tr, r.tasks.replace(/\s*\((from )?(the )?review table\)/i, '')); cell(tr, r.year); cell(tr, r.license_data);
+                link(tr, r.link, 'unchecked'); link(tr, r.code_link, '-'); link(tr, r.weights_link, '-'); t.appendChild(tr); });
             host.appendChild(t);
         };
         if (datasetRows) return draw(datasetRows);
-        Papa.parse('./data/datasets_benchmarks.csv', { download: true, header: true, skipEmptyLines: true, complete: res => { datasetRows = res.data.filter(r => r.name); draw(datasetRows); }, error: () => { host.textContent = 'Could not load the datasets table.'; } });
+        Papa.parse('./data/datasets_benchmarks.csv', { download: true, header: true, skipEmptyLines: true, complete: res => { datasetRows = res.data.filter(r => r.name); draw(datasetRows); }, error: () => { host.textContent = 'Could not load the resources table.'; } });
     }
 
     // ------------------------------------------------ special figures ------------------------------------------------
