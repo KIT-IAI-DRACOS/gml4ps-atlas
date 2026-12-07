@@ -1,0 +1,62 @@
+name: Missing paper
+description: Suggest a paper for the Atlas and fill in our review protocol.
+title: "Missing paper: "
+labels: ["missing-paper"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We screen every paper in three stages (title, abstract, full text) and sort it by what the graph model itself does. See the [codebook](../blob/main/data/CODEBOOK.md). Title and DOI are enough. The protocol fields below are optional, fill in what you know.
+  - type: input
+    id: title
+    attributes: {label: Title, description: Full title of the paper}
+    validations: {required: true}
+  - type: input
+    id: authors
+    attributes: {label: Authors, description: Optional}
+  - type: input
+    id: link
+    attributes: {label: DOI or URL, description: "DOI, arXiv ID or link"}
+    validations: {required: true}
+  - type: input
+    id: year
+    attributes: {label: Publication year}
+  - type: checkboxes
+    id: stage1
+    attributes:
+      label: "Stage 1, title and scope (optional)"
+      options:
+        - label: The paper uses a graph neural network or another graph machine learning model.
+        - label: The application is a power system (grid analysis, operation, planning, forecasting or security).
+        - label: The paper is not already in the Atlas (I searched title and author).
+  - type: textarea
+    id: task
+    attributes:
+      label: "Stage 2, task of the graph model"
+      description: Optional. In one line, what does the graph model itself do in this paper? Name the parts that other methods solve.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposed category (optional)
+      options:
+        - Forecasting
+        - Grid Topology & State
+        - Optimization & Control
+        - Stability & Reliability
+        - Cybersecurity
+        - Data Management
+        - Emerging Apps
+        - Foundational & Surveys (survey, methodology, dataset)
+  - type: input
+    id: subcategory
+    attributes:
+      label: Proposed subcategory
+      description: "Forecasting: Load, Wind, Solar/PV, Others. Grid: State estimation & monitoring, Power flow, Topology & parameter identification, Other. Optimization: Energy management & scheduling, OPF, Unit commitment, Other. Stability: Fault detection & localization, Stability assessment, Security & contingency assessment, Cascading failures, Resilience & restoration, Other. Cybersecurity: False data injection, Intrusion detection, Other. Data Management: Missing data & imputation, Knowledge graphs, Digital twins, Generation, Other. Emerging Apps: Communication networks, Other."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Stage 3, evidence"
+      description: Sentence or paragraph from the abstract or the full text that shows the task and the category (with the section or page).
+  - type: input
+    id: extra
+    attributes: {label: Code or data link, description: Optional, if the paper releases code or a dataset}

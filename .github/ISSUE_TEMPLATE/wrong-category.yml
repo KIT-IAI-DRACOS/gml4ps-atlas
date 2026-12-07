@@ -1,0 +1,57 @@
+name: Wrongly sorted paper
+description: Suggest a different category for a paper that is already in the Atlas.
+title: "Wrongly sorted: "
+labels: ["wrong-category"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The category is what the graph model itself does in the paper. Parts solved by other methods do not earn a tag. See the [codebook](../blob/main/data/CODEBOOK.md).
+  - type: input
+    id: title
+    attributes: {label: Title of the paper in the Atlas}
+    validations: {required: true}
+  - type: dropdown
+    id: current
+    attributes:
+      label: Current category
+      options:
+        - Forecasting
+        - Grid Topology & State
+        - Optimization & Control
+        - Stability & Reliability
+        - Cybersecurity
+        - Data Management
+        - Emerging Apps
+        - Foundational & Surveys (survey, methodology, dataset)
+    validations: {required: true}
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposed category
+      options:
+        - Forecasting
+        - Grid Topology & State
+        - Optimization & Control
+        - Stability & Reliability
+        - Cybersecurity
+        - Data Management
+        - Emerging Apps
+        - Foundational & Surveys (survey, methodology, dataset)
+    validations: {required: true}
+  - type: input
+    id: subcategory
+    attributes:
+      label: Proposed subcategory
+      description: "Forecasting: Load, Wind, Solar/PV, Others. Grid: State estimation & monitoring, Power flow, Topology & parameter identification, Other. Optimization: Energy management & scheduling, OPF, Unit commitment, Other. Stability: Fault detection & localization, Stability assessment, Security & contingency assessment, Cascading failures, Resilience & restoration, Other. Cybersecurity: False data injection, Intrusion detection, Other. Data Management: Missing data & imputation, Knowledge graphs, Digital twins, Generation, Other. Emerging Apps: Communication networks, Other."
+  - type: textarea
+    id: task
+    attributes:
+      label: Task of the graph model
+      description: In one line, what does the graph model itself do in this paper?
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Sentence or paragraph from the abstract or the full text that supports the change (with the section or page).
