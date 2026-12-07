@@ -48,3 +48,11 @@ Read from the repository tree (GitHub API) or the landing page: csv, parquet, hd
 ## Output
 `data/availability.csv`: Key, Title, Year, Category, code_level, code_url, data_level, data_url, weights_level, weights_url, formats, platforms, license, link_status, evidence, checked_by, all_links.
 Unchecked fields stay empty and say `unchecked`. Nothing is guessed.
+
+## Curated resources (datasets, benchmarks, toolkits): inclusion rule
+The curated list of the Resources tab holds a resource only if all of the following hold. The rule was written on 2026-12-07 and replaces the first list of 25 entries, which had no rule.
+1. It is a dataset, benchmark (data with tasks and metrics), data generator or simulation toolkit, or a set of trained models, introduced or maintained as a resource that others are meant to reuse for machine learning on power systems.
+2. It is public: the link answers and anyone can download it (a login is fine, a request form or a fee is not). Resources with dead links go into a separate dead list.
+3. It is about power systems and is usable as a graph: grid topology data, tasks on buses and lines, or spatial data on grid nodes. Building-level or EV data without a grid is out, unless the paper ties it to the grid.
+4. It is not only a third-party source that papers reuse (ERCOT, NREL load data and similar). Those are listed as named data sources.
+Candidates come from two searches: (a) the papers of the Atlas that release their own data or carry a dataset keyword in the title, and (b) a web search outside the library (Google, Google Scholar, Hugging Face, GitHub, Zenodo, arXiv) with at least these queries: power system graph neural network dataset, power grid benchmark machine learning, AC OPF dataset, power flow dataset, cascading failure dataset, synthetic grid generator, power grid simulation environment. Every candidate gets a verdict (include or exclude) with the reason, and the exclusions are kept in `data/resources_excluded.csv`.
