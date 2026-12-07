@@ -1566,7 +1566,7 @@
             const h = document.createElement('h3'); h.textContent = 'Datasets, code and model weights'; host.appendChild(h);
             const n = document.createElement('p'); n.className = 'note'; host.appendChild(n);
             const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:10px;margin:6px 0'; host.appendChild(bar);
-            const q = document.createElement('input'); q.type = 'text'; q.placeholder = 'Filter by name, task or format'; q.style.cssText = 'flex:1;max-width:340px;font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
+            const q = document.createElement('input'); q.type = 'text'; q.placeholder = 'Filter by name or area'; q.style.cssText = 'flex:1;max-width:340px;font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
             const ty = document.createElement('select'); ty.style.cssText = 'font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
             ['all types', 'dataset', 'benchmark', 'generator', 'toolkit', 'code', 'weights'].forEach(x => ty.add(new Option(x, x))); bar.append(q, ty);
             const nCur = rows.filter(r => r.origin !== 'survey').length;
@@ -1577,11 +1577,11 @@
                 else { td.textContent = none; td.className = 'unk'; } tr.appendChild(td); };
             const fill = () => {
                 const f = q.value.trim().toLowerCase(), k = ty.value;
-                const sel = rows.filter(r => (k === 'all types' || r.type === k) && (!f || [r.name, r.tasks, r.formats, r.platform].join(' ').toLowerCase().includes(f)));
+                const sel = rows.filter(r => (k === 'all types' || r.type === k) && (!f || [r.name, r.tasks, r.platform].join(' ').toLowerCase().includes(f)));
                 n.innerHTML = sel.length + ' of ' + rows.length + ' rows. The first ' + nCur + ' are curated datasets, benchmarks, generators, toolkits and model sets that pass our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md#curated-resources-datasets-benchmarks-toolkits-inclusion-rule" target="_blank" rel="noopener">inclusion rule</a>. The others are the code, datasets and weights that the surveyed papers release (from our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">availability survey</a>, links checked by request). "unchecked" marks a field that is not verified yet and "-" means there is none. Full table: <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.';
-                t.innerHTML = '<tr><th>Resource</th><th>Type</th><th>Area or tasks</th><th>Year</th><th>License</th><th>Link</th><th>Formats</th><th>Updated</th></tr>';
+                t.innerHTML = '<tr><th>Resource</th><th>Type</th><th>Area or tasks</th><th>Year</th><th>License</th><th>Link</th></tr>';
                 sel.forEach(r => { const tr = document.createElement('tr'); cell(tr, r.name).style.fontWeight = '600'; cell(tr, r.type || 'dataset'); cell(tr, (r.tasks || '').replace(/\s*\((from )?(the )?review table\)/i, '')); cell(tr, r.year); cell(tr, r.license_data);
-                    link(tr, r.link, 'unchecked'); cell(tr, r.formats || (r.origin === 'survey' ? '-' : '')); cell(tr, r.last_update || (r.origin === 'survey' ? '-' : '')); t.appendChild(tr); });
+                    link(tr, r.link, 'unchecked'); t.appendChild(tr); });
             };
             q.oninput = fill; ty.onchange = fill; fill();
         };
