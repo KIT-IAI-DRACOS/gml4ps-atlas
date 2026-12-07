@@ -71,3 +71,12 @@ How criterion 1 is read for papers of the Atlas: a release passes when the paper
 | W | Weights | Trained model files | Can you load a checkpoint? |
 
 A resource can have several badges. A benchmark that ships its data is D and B. A benchmark that uses data of others is B. An environment is T.
+
+## Graph classes (column "Graph")
+| Class | Meaning |
+|---|---|
+| ready for GNN | Graph-structured samples (node and edge features, edge index, PyG, DGL or NumPy graph arrays) or trained GNN checkpoints, usable without building anything |
+| grid data | Grid data that can become a graph but has to be built (MATPOWER, OpenDSS, pandapower, csv or parquet tables) |
+| other | Not graph: RL environments, plain time series, waveforms, locations |
+
+A generator is ready for GNN only if it can output GNN-ready data (for example gridfm-datakit). All classes are audited once at the end of the review.
