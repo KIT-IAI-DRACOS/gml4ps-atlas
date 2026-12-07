@@ -2,7 +2,7 @@
   "title": "GML4PS Atlas: Graph Machine Learning for Power Systems",
   "version": "v1.0.0",
   "upload_type": "dataset",
-  "description": "A categorized list of 1084 publications on graph machine learning in power systems, with category and subcategory tags, a codebook, and an explainability usage classification of 95 papers. Search cutoff 30 November 2026. Abstracts and full texts of the listed papers are not included.",
+  "description": "A categorized list of 1082 publications on graph machine learning in power systems, with category and subcategory tags, a codebook, and an explainability usage classification of 95 papers. Search cutoff 30 November 2026. Abstracts and full texts of the listed papers are not included.",
   "creators": [
     {
       "name": "Sadric, Martin",
