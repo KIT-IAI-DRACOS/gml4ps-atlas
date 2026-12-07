@@ -8,12 +8,12 @@
    "not mentioned": 959
   },
   "Data": {
-   "public link": 44,
-   "public third-party dataset": 212,
-   "standard test grid, data simulated": 315,
+   "public link": 45,
+   "public third-party dataset": 244,
+   "standard test grid, data simulated": 361,
    "link dead": 2,
-   "on request or restricted": 207,
-   "not mentioned": 291
+   "on request or restricted": 229,
+   "not mentioned": 190
   },
   "Weights": {
    "public link": 10,
@@ -24,18 +24,18 @@
   "Stability & Reliability": {
    "papers": 294,
    "code_public": 28,
-   "data_own": 23,
+   "data_own": 24,
    "data_third_party": 41,
-   "data_test_grid": 107,
-   "data_restricted": 57,
+   "data_test_grid": 123,
+   "data_restricted": 62,
    "weights_public": 3
   },
   "Grid Topology & State": {
    "papers": 147,
    "code_public": 10,
    "data_own": 6,
-   "data_third_party": 12,
-   "data_test_grid": 71,
+   "data_third_party": 13,
+   "data_test_grid": 82,
    "data_restricted": 25,
    "weights_public": 2
   },
@@ -43,36 +43,36 @@
    "papers": 29,
    "code_public": 0,
    "data_own": 0,
-   "data_third_party": 2,
-   "data_test_grid": 4,
-   "data_restricted": 7,
+   "data_third_party": 5,
+   "data_test_grid": 5,
+   "data_restricted": 8,
    "weights_public": 0
   },
   "Forecasting": {
    "papers": 244,
    "code_public": 12,
    "data_own": 3,
-   "data_third_party": 82,
-   "data_test_grid": 6,
-   "data_restricted": 61,
+   "data_third_party": 106,
+   "data_test_grid": 7,
+   "data_restricted": 74,
    "weights_public": 1
   },
   "Optimization & Control": {
    "papers": 206,
    "code_public": 20,
    "data_own": 7,
-   "data_third_party": 31,
-   "data_test_grid": 92,
-   "data_restricted": 29,
+   "data_third_party": 33,
+   "data_test_grid": 100,
+   "data_restricted": 30,
    "weights_public": 3
   },
   "Data Management": {
    "papers": 35,
    "code_public": 3,
    "data_own": 1,
-   "data_third_party": 6,
-   "data_test_grid": 4,
-   "data_restricted": 12,
+   "data_third_party": 7,
+   "data_test_grid": 5,
+   "data_restricted": 14,
    "weights_public": 0
   },
   "Foundational & Surveys": {
@@ -88,10 +88,20 @@
    "papers": 99,
    "code_public": 4,
    "data_own": 3,
-   "data_third_party": 35,
-   "data_test_grid": 27,
+   "data_third_party": 36,
+   "data_test_grid": 35,
    "data_restricted": 14,
    "weights_public": 0
   }
+ },
+ "second_pass_d0": {
+  "papers_read": 230,
+  "moved": {
+   "D5": 46,
+   "D3": 32,
+   "D1": 22,
+   "D4": 1
+  },
+  "note": "Second pass on 230 papers with data level D0 and no evidence, read by four Claude reviewers from the full text, 2026-12-07. 17 rows are flagged borderline in data/availability.csv (column second_pass)."
  }
 }
