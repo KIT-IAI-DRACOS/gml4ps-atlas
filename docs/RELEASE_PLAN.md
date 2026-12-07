@@ -2,11 +2,13 @@
 
 ## Cadence and versions
 
-- Release the Atlas every quarter, with the data cutoff at the end of the quarter. v1.0.0 has a cutoff of 30 November 2026.
-- Use semantic versions. A new minor version (v1.1.0) adds papers and updates counts. A patch version (v1.0.1) corrects errors. A new major version (v2.0.0) changes categories or columns.
+- Release the Atlas every month, with the data cutoff at the end of the month. The first release is v2026.12.
+- Use calendar versions `vYYYY.MM`, for example `v2026.12`. The release title is "GML4PS Atlas, December 2026". A correction inside a month is `vYYYY.MM.1`. A change of categories or columns is announced in the changelog.
 - Every release has its own version DOI on Zenodo. The concept DOI always points to the latest version. The webpage links the concept DOI for "latest" and shows the version DOI of the data it displays.
 
 ## Steps for one release
+
+`python3 scripts/monthly_update.py` does steps 1 to 5 and the version line of step 5. Check `git diff`, then commit and push. Steps 6 and 7 stay with the maintainer.
 
 1. Export the library to `data/gml4ps_atlas_papers.csv` and `.json` (script `scripts/provenance/export_dracos.py`, run by the maintainers).
 2. Update `data/explainability_usage_*.csv` and `data/datasets_benchmarks.csv`, and write the counts of added and removed papers into `CHANGELOG.md`.
@@ -42,4 +44,4 @@
 
 - Who is listed as creator in the Zenodo record and in `CITATION.cff` (all seven authors are listed as a draft).
 - Copyright holder and grant information.
-- Whether the quarterly release is automated by a GitHub Action or done by hand.
+- Whether the monthly release is automated by a GitHub Action or done by hand.
