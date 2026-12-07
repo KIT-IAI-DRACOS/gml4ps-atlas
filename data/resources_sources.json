@@ -1,0 +1,1108 @@
+[
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "license_data",
+  "url": "https://github.com/matpower/matpower/blob/master/LICENSE",
+  "quote": "The MATPOWER case files distributed with MATPOWER are not covered by the BSD license."
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "license_data",
+  "url": "https://github.com/matpower/matpower/blob/master/LICENSE",
+  "quote": "The code in MATPOWER is distributed under the 3-clause BSD license"
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "graph_format",
+  "url": "https://github.com/matpower/matpower",
+  "quote": "help caseformat"
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "source_paper",
+  "url": "https://github.com/matpower/matpower",
+  "quote": "MATPOWER: Steady-State Operations, Planning and Analysis Tools for Power Systems Research and Education"
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "IEEE bus systems (MATPOWER cases)",
+  "field": "year",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2402.02827v4",
+  "quote": "The datasets are split into 85% train, 5% validation, and 10% test sets."
+ },
+ {
+  "name": "PowerGraph",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2402.02827v4",
+  "quote": "edge_attr.mat: edge feature matrix for the power flow problem"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2402.02827v4",
+  "quote": "InMemoryDataset"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2402.02827v4",
+  "quote": "we utilize four baseline GNN architectures: GCNConv"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "grid_size",
+  "url": "https://arxiv.org/html/2402.02827v4",
+  "quote": "IEEE118 is the largest power grid with 186 branches."
+ },
+ {
+  "name": "PowerGraph",
+  "field": "license_data",
+  "url": "https://huggingface.co/datasets/aigrids/PowerGraph",
+  "quote": "cc-by-4.0"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "venue",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c7caf017cbbca1f4b368ffdc7bb8f319-Abstract.html",
+  "quote": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024) Datasets and Benchmarks Track"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PowerGraph",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "grid_size",
+  "url": "https://arxiv.org/html/2407.12421v1",
+  "quote": "We evaluate three commonly used topologies: WSCC 9-Bus system, IEEE 30-Bus system, and IEEE 118-Bus system."
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2407.12421v1",
+  "quote": "Starting from an initial grid descriptor (in MatPower, PandaPower or PyPower formats)"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2407.12421v1",
+  "quote": "We generate 800 training graphs using load variations from a real-world timeseries"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2407.12421v1",
+  "quote": "We evaluated three GNN layer architectures: Graph Convolution (cgn), SageConv (sage), and Graph Attention (gat)."
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "license_data",
+  "url": "https://github.com/LISTEnergyIntelligence/SafePowerGraph_Powergrid",
+  "quote": "Our datasets are Licensed under the Creative Commons Attribution 4.0."
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "license_data",
+  "url": "https://github.com/LISTEnergyIntelligence/SafePowerGraph_Powergrid",
+  "quote": "MIT License"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "grid_size",
+  "url": "https://researchportal.lih.lu/en/publications/safepowergraph-a-safety-aware-benchmarking-framework-for-scalable/",
+  "quote": "five networks from 9 to 13,659 buses"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "venue",
+  "url": "https://arxiv.org/html/2407.12421v1",
+  "quote": "Network and Distributed System Security (NDSS) Symposium 2024"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "SafePowerGraph",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "SimBench",
+  "field": "license_data",
+  "url": "https://daks.uni-kassel.de/handle/123456789/220",
+  "quote": "ODBL 1.0"
+ },
+ {
+  "name": "SimBench",
+  "field": "graph_format",
+  "url": "https://simbench.de/de/datensaetze/",
+  "quote": "Es wird ein zip-Ordner mit csv-Dateien heruntergeladen"
+ },
+ {
+  "name": "SimBench",
+  "field": "source_paper",
+  "url": "https://daks.uni-kassel.de/handle/123456789/220",
+  "quote": "SimBench—A Benchmark Dataset of Electric Power Systems to Compare Innovative Solutions Based on Power Flow Analysis"
+ },
+ {
+  "name": "SimBench",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "SimBench",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "NREL PV datasets",
+  "field": "graph_format",
+  "url": "https://www.nlr.gov/grid/solar-power-data.html",
+  "quote": "Zipped .csv files; file names follow Data Type_Latitude_Longitude_Weather Year_PV Type_CapacityMW_Time Interval_Min.csv (summary, not verbatim)"
+ },
+ {
+  "name": "NREL PV datasets",
+  "field": "grid_size",
+  "url": "https://www.nlr.gov/grid/solar-power-data.html",
+  "quote": "about 6,000 simulated plants (summary, not verbatim)"
+ },
+ {
+  "name": "NREL PV datasets",
+  "field": "year",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ACTIVSg / TAMU synthetic grids",
+  "field": "grid_size",
+  "url": "https://electricgrids.engr.tamu.edu/",
+  "quote": "ACTIVSg70k: 70,000 buses (summary, not verbatim)"
+ },
+ {
+  "name": "ACTIVSg / TAMU synthetic grids",
+  "field": "source_paper",
+  "url": "https://electricgrids.engr.tamu.edu/",
+  "quote": "A Description of the Texas A&M University Electric Grid Test Case Repository for Power System Studies"
+ },
+ {
+  "name": "ACTIVSg / TAMU synthetic grids",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ACTIVSg / TAMU synthetic grids",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ACTIVSg / TAMU synthetic grids",
+  "field": "year",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "eGridData",
+  "field": "source_paper",
+  "url": "https://egriddata.org/",
+  "quote": "Data Repository for Power system Open models With Evolving Resources (summary, not verbatim)"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "license_data",
+  "url": "https://github.com/rte-france/Grid2Op",
+  "quote": "This Source Code is subject to the terms of the Mozilla Public License (MPL) v2"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "venue",
+  "url": "https://arxiv.org/abs/2103.03104",
+  "quote": "Proceedings of Machine Learning Research, 2021 NeurIPS 2020 Competition and Demonstration Track"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "graph_format",
+  "url": "https://github.com/rte-france/Grid2Op",
+  "quote": "emulates the behavior of a powergrid of any size at any format"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "baselines",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Grid2Op / L2RPN",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "RL2Grid",
+  "field": "link",
+  "url": "https://arxiv.org/html/2503.23101v2",
+  "quote": "Code is available at https://github.com/emarche/RL2Grid"
+ },
+ {
+  "name": "RL2Grid",
+  "field": "license_data",
+  "url": "https://github.com/emarche/RL2Grid",
+  "quote": "RL2Grid is licensed under the MIT License."
+ },
+ {
+  "name": "RL2Grid",
+  "field": "grid_size",
+  "url": "https://arxiv.org/html/2503.23101v2",
+  "quote": "RL2Grid tasks are designed on top of 7 main \"base grids\" from Grid2Op."
+ },
+ {
+  "name": "RL2Grid",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2503.23101v2",
+  "quote": "the Lagrangian version of PPO, LagrPPO"
+ },
+ {
+  "name": "RL2Grid",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2503.23101v2",
+  "quote": "a random time index is sampled from the full-time series to initialize the environment"
+ },
+ {
+  "name": "RL2Grid",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "RL2Grid",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PF-delta",
+  "field": "grid_size",
+  "url": "https://github.com/MOSSLab-MIT/pfdelta",
+  "quote": "IEEE 14-bus, IEEE 30-bus, IEEE 57-bus, IEEE 118-bus, GOC 500-bus, and GOC 2000-bus"
+ },
+ {
+  "name": "PF-delta",
+  "field": "graph_format",
+  "url": "https://github.com/MOSSLab-MIT/pfdelta",
+  "quote": "Each raw data instance that we load is stored as a JSON file"
+ },
+ {
+  "name": "PF-delta",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2510.22048",
+  "quote": "We offer two different HeteroData formulations of the dataset"
+ },
+ {
+  "name": "PF-delta",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2510.22048",
+  "quote": "We train on a 118-bus system and report test results on the feasible cases of a 57-bus system"
+ },
+ {
+  "name": "PF-delta",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2510.22048",
+  "quote": "test sets contain 6,000 feasible and 600 close-to-infeasible samples across all tasks"
+ },
+ {
+  "name": "PF-delta",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2510.22048",
+  "quote": "we select CANOS, PowerFlowNet, and GraphNeuralSolver"
+ },
+ {
+  "name": "PF-delta",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2510.22048",
+  "quote": "we select PowerModels.jl’s Newton-Raphson solver"
+ },
+ {
+  "name": "PF-delta",
+  "field": "venue",
+  "url": "https://arxiv.org/abs/2510.22048",
+  "quote": "Accepted at NeurIPS 2025."
+ },
+ {
+  "name": "PF-delta",
+  "field": "license_data",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PF-delta",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "LIPS",
+  "field": "license_data",
+  "url": "https://github.com/IRT-SystemX/LIPS",
+  "quote": "This Source Code is subject to the terms of the Mozilla Public License (MPL) v2."
+ },
+ {
+  "name": "LIPS",
+  "field": "splits_incl_ood",
+  "url": "https://github.com/IRT-SystemX/LIPS",
+  "quote": "ood geometry evaluation such as unseen power grid topology or unseen pneumatic mesh variations"
+ },
+ {
+  "name": "LIPS",
+  "field": "source_paper",
+  "url": "https://github.com/IRT-SystemX/LIPS",
+  "quote": "LIPS-Learning Industrial Physical Simulation benchmark suite"
+ },
+ {
+  "name": "LIPS",
+  "field": "venue",
+  "url": "https://github.com/IRT-SystemX/LIPS",
+  "quote": "Advances in Neural Information Processing Systems"
+ },
+ {
+  "name": "LIPS",
+  "field": "baselines",
+  "url": "https://github.com/IRT-SystemX/LIPS",
+  "quote": "offers a list of already implemented data-driven models"
+ },
+ {
+  "name": "LIPS",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "venue",
+  "url": "https://arxiv.org/abs/2307.00142",
+  "quote": "Camera-ready version for the NeurIPS 2023 Datasets & Benchmarks Track"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "baselines",
+  "url": "https://github.com/NREL/BuildingsBench",
+  "quote": "simple (persistence) to advanced (transformer) baselines"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "splits_incl_ood",
+  "url": "https://github.com/NREL/BuildingsBench",
+  "quote": "tested with a 24-hour sliding window on the next 6 months"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "graph_format",
+  "url": "https://github.com/NREL/BuildingsBench",
+  "quote": "provides PyTorch Dataloaders for the pretraining and evaluation time series data"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "license_data",
+  "url": "https://github.com/NREL/BuildingsBench",
+  "quote": "BSD-3-Clause license"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "grid_size",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "BuildingsBench",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "doi_or_arxiv",
+  "url": "https://github.com/StavrosOrf/PoweFlowNet",
+  "quote": "https://doi.org/10.1016/j.ijepes.2024.110112"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "graph_format",
+  "url": "https://github.com/StavrosOrf/PoweFlowNet",
+  "quote": "Fn = 9 | number of features per node"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "grid_size",
+  "url": "https://github.com/StavrosOrf/PoweFlowNet",
+  "quote": "--case 118v2"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "license_data",
+  "url": "https://github.com/StavrosOrf/PoweFlowNet",
+  "quote": "MIT license"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "source_paper",
+  "url": "https://github.com/StavrosOrf/PoweFlowNet",
+  "quote": "PowerFlowNet: Power flow approximation using message passing Graph Neural Networks"
+ },
+ {
+  "name": "PowerFlowNet data and models",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "OPFData",
+  "field": "grid_size",
+  "url": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.OPFDataset.html",
+  "quote": "The name of the original pglib-opf case."
+ },
+ {
+  "name": "OPFData",
+  "field": "graph_format",
+  "url": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.OPFDataset.html",
+  "quote": "Whether to use the dataset with added topological perturbations."
+ },
+ {
+  "name": "OPFData",
+  "field": "splits_incl_ood",
+  "url": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.OPFDataset.html",
+  "quote": "split argument accepts train, val, test (paraphrase of docs)"
+ },
+ {
+  "name": "OPFData",
+  "field": "license_data",
+  "url": "https://huggingface.co/datasets/MOSSLab-MIT/OPFData",
+  "quote": "cc-by-4.0"
+ },
+ {
+  "name": "OPFData",
+  "field": "source_paper",
+  "url": "https://arxiv.org/abs/2406.07234",
+  "quote": "OPFData: Large-scale datasets for AC optimal power flow with topological perturbations"
+ },
+ {
+  "name": "OPFData",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PGLearn",
+  "field": "grid_size",
+  "url": "https://huggingface.co/PGLearn",
+  "quote": "Primal and dual AC/DC/SOC-OPF solutions for power grids with <1000 buses."
+ },
+ {
+  "name": "PGLearn",
+  "field": "graph_format",
+  "url": "https://huggingface.co/PGLearn",
+  "quote": "The datasets are available in two formats: Parquet and HDF5."
+ },
+ {
+  "name": "PGLearn",
+  "field": "license_data",
+  "url": "https://github.com/AI4OPT/PGLearn.jl",
+  "quote": "MIT license"
+ },
+ {
+  "name": "PGLearn",
+  "field": "link_found",
+  "url": "https://github.com/AI4OPT/PGLearn.jl",
+  "quote": "a path to a valid configuration file in TOML format"
+ },
+ {
+  "name": "PGLearn",
+  "field": "source_paper",
+  "url": "https://arxiv.org/abs/2505.22825",
+  "quote": "PGLearn: An Open-Source Learning Toolkit for Optimal Power Flow"
+ },
+ {
+  "name": "PGLearn",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "grid_size",
+  "url": "https://arxiv.org/abs/2610.27930",
+  "quote": "15 grids from 14 to 70,000 buses (paraphrase of abstract)"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2610.27930",
+  "quote": "matpower case file (.m file)"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2610.27930",
+  "quote": "PowerFlowNet, GNS-S, CANOS-PF"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "license_data",
+  "url": "https://github.com/Grid2op/gpusim2grid",
+  "quote": "Licensed under the Mozilla Public License 2.0 (MPL-2.0)"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "link_found",
+  "url": "https://arxiv.org/abs/2610.27930",
+  "quote": "benchmark suite, code and reference evaluator (released via gpusim2grid repository, paraphrase)"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "splits_incl_ood",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Power-flow solver benchmark (CPU, GPU, ML)",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "grid_size",
+  "url": "https://arxiv.org/html/2610.04307",
+  "quote": "We benchmark on the IEEE 30-, 118-, and 300-bus cases from PGLib-OPF v23.07"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2610.04307",
+  "quote": "divided into 10,000 training, 1,000 validation, and 1,000 test samples"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2610.04307",
+  "quote": "increases the relative standard deviation of the load perturbations from 0.12 to 0.25"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "license_data",
+  "url": "https://huggingface.co/datasets/xinyi-liu/ML-OPF-Bench",
+  "quote": "MIT"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "venue",
+  "url": "https://arxiv.org/abs/2610.04307",
+  "quote": "25 pages, 9 figures, in submission."
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "baselines",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ML-OPF-Bench",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "grid_size",
+  "url": "https://arxiv.org/abs/2611.18502",
+  "quote": "The cases range from 250 to 78,484 buses"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "graph_format",
+  "url": "https://zenodo.org/api/records/23814538",
+  "quote": "a one-line diagram, a MATPOWER case and a PSS/E raw data file"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "license_data",
+  "url": "https://zenodo.org/api/records/23814538",
+  "quote": "cc-by-4.0"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "venue",
+  "url": "https://arxiv.org/abs/2611.18502",
+  "quote": "Submitted to the IEEE Open Access Journal of Power and Energy."
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "splits_incl_ood",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "baselines",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EPIGRIDS",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "grid_size",
+  "url": "https://github.com/gridfm/gridfm-datakit",
+  "quote": "Supports grids with up to 30,000 buses for PF and 10,000 buses for OPF"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "grid_size",
+  "url": "https://arxiv.org/abs/2512.14658",
+  "quote": "scales efficiently to large grids (up to 10,000 buses)"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "graph_format",
+  "url": "https://github.com/gridfm/gridfm-datakit",
+  "quote": "bus_data.parquet, gen_data.parquet, branch_data.parquet, y_bus_data.parquet, runtime_data.parquet"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "baselines",
+  "url": "https://github.com/gridfm/gridfm-datakit",
+  "quote": "pre-computed DC-PF and DC-OPF baselines and runtime"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "license_data",
+  "url": "https://github.com/gridfm/gridfm-datakit",
+  "quote": "Apache-2.0 badge (README states no license for generated datasets)"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "doi_or_arxiv",
+  "url": "https://arxiv.org/abs/2512.14658",
+  "quote": "arXiv:2512.14658 (cs.LG), v1 submitted 16 Dec 2025"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "gridfm-datakit",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "LUMINA",
+  "field": "grid_size",
+  "url": "https://arxiv.org/html/2605.02133v1",
+  "quote": "case30, case57, case118, case500, and case2000 (as read by fetch tool, paraphrase)"
+ },
+ {
+  "name": "LUMINA",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/html/2605.02133v1",
+  "quote": "We use fixed train/validation/test splits per topology across all experiments."
+ },
+ {
+  "name": "LUMINA",
+  "field": "graph_format",
+  "url": "https://arxiv.org/html/2605.02133v1",
+  "quote": "approx 300K feasible operating points per topology, heterogeneous graph (fetch-tool paraphrase of OPFData-based data)"
+ },
+ {
+  "name": "LUMINA",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2605.02133v1",
+  "quote": "GCN, GAT, GIN, Graph Transformer; RGAT, HeteroGNN, HGT, HEAT (fetch-tool paraphrase)"
+ },
+ {
+  "name": "LUMINA",
+  "field": "link_found",
+  "url": "https://arxiv.org/abs/2605.02133",
+  "quote": "open-sourced as the LUMINA suite (no URL given)"
+ },
+ {
+  "name": "LUMINA",
+  "field": "doi_or_arxiv",
+  "url": "https://arxiv.org/abs/2605.02133",
+  "quote": "v1, submitted 4 May 2026; DOI 10.48550/arXiv.2605.02133"
+ },
+ {
+  "name": "LUMINA",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "LUMINA",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "link_found",
+  "url": "https://arxiv.org/abs/2609.28149",
+  "quote": "Code: https://github.com/EvEMTBench/evemtbench-benchmark (listed in Comments field)"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "license_data",
+  "url": "https://github.com/EvEMTBench/evemtbench-benchmark",
+  "quote": "The EvEMTBench Benchmark implementation is available under the MIT License."
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "license_data",
+  "url": "https://github.com/EvEMTBench/evemtbench-benchmark",
+  "quote": "Published results use dataset v0.1 (CC BY 4.0): https://doi.org/10.48742/fau.abpd-r521 (fetch-tool paraphrase)"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "grid_size",
+  "url": "https://arxiv.org/abs/2609.28149",
+  "quote": "four grids from 20 to 345 kV, with 12 protection and event-analysis functions across 24 scored tasks (paraphrase)"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "baselines",
+  "url": "https://arxiv.org/html/2609.28149v1",
+  "quote": "Majority, Threshold, Random forest, MLP, GRU, CNN, ResNet; five seeds (Table 4, paraphrase)"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "splits_incl_ood",
+  "url": "https://github.com/EvEMTBench/evemtbench-benchmark",
+  "quote": "held_out ... train on adapt_grid family (70/15/15), score on unseen benchmark family (fetch-tool paraphrase)"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "EvEMTBench",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "license_data",
+  "url": "https://github.com/power-grid-lib/pglib-opf",
+  "quote": "All case files are provided under a Creative Commons Attribution License"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "license_data",
+  "url": "https://arxiv.org/abs/1908.02788",
+  "quote": "network data is released under a Creative Commons license (paper CC BY 4.0)"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "graph_format",
+  "url": "https://github.com/power-grid-lib/pglib-opf",
+  "quote": "All of the cases files are curated in the MATPOWER data format"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "grid_size",
+  "url": "https://github.com/power-grid-lib/pglib-opf",
+  "quote": "pglib_opf_case14_ieee.m through pglib_opf_case78484_epigrids.m"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "doi_or_arxiv",
+  "url": "https://arxiv.org/abs/1908.02788",
+  "quote": "arXiv:1908.02788 (math.OC); no journal-ref listed"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "splits_incl_ood",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "baselines",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "PGLib-OPF",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "baselines",
+  "url": "https://arxiv.org/abs/2611.19194",
+  "quote": "evaluate GENCO, LUMINA, and GridSFM against a DC baseline (fetch-tool paraphrase)"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "splits_incl_ood",
+  "url": "https://arxiv.org/abs/2611.19194",
+  "quote": "changed admittance matrices in training grids, load levels, and unseen grids (paraphrase)"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "doi_or_arxiv",
+  "url": "https://arxiv.org/abs/2611.19194",
+  "quote": "arXiv:2611.19194 v1 submitted 14 Nov 2026"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "source_paper",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "Grid foundation model generalization test (Jolotia and Pareek)",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "license_data",
+  "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+  "quote": "This project is dedicated to the public domain using the CC0 1.0 Universal License."
+ },
+ {
+  "name": "UrbanEV",
+  "field": "grid_size",
+  "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+  "quote": "275 zones, 1,362 charging stations, 17,532 charging piles (fetch-tool paraphrase)"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "graph_format",
+  "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+  "quote": "occupancy.csv, duration.csv, volume.csv, e_price.csv, s_price.csv, adj.csv, distance.csv, poi.csv"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "baselines",
+  "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+  "quote": "Last Observation, AR, ARIMA; FCNN, LSTM, GCN, GCN-LSTM, ASTGCN; TimeXer, TimeNet (paraphrase)"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "source_paper",
+  "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+  "quote": "Li, H., Qu, H., Tan, X. et al. (2025). UrbanEV ... Scientific Data. doi:10.1038/s41597-025-04874-4"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "source_paper",
+  "url": "https://datadryad.org/dataset/doi:10.5061/dryad.np5hqc04z",
+  "quote": "Han Li, Haohao Qu, Xiaojun Tan, Linlin You, Rui Zhu, Wenqi Fan; published March 17, 2025 (paraphrase)"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "UrbanEV",
+  "field": "year",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "link_found",
+  "url": "https://github.com/IntelligentSystemsLab/ST-EVCDP",
+  "quote": "repository opened and README read"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "grid_size",
+  "url": "https://github.com/IntelligentSystemsLab/ST-EVCDP",
+  "quote": "247 nodes (traffic zones) and 1,006 edges (adjacency relationships) (fetch-tool paraphrase)"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "baselines",
+  "url": "https://github.com/IntelligentSystemsLab/ST-EVCDP",
+  "quote": "some representative methods are included, e.g., LSTM, and GCN-LSTM, GAT-LSTM"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "license_data",
+  "url": "https://github.com/IntelligentSystemsLab/ST-EVCDP",
+  "quote": "MIT license (fetch-tool paraphrase)"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "source_paper",
+  "url": "https://arxiv.org/abs/2309.05259",
+  "quote": "This work has been submitted to the IEEE Transactions on ITS for possible publication."
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "graph_format",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "doi_or_arxiv",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "venue",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ },
+ {
+  "name": "ST-EVCDP",
+  "field": "year",
+  "url": null,
+  "quote": null,
+  "note": "value from the handover result, no quote recorded"
+ }
+]
