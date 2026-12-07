@@ -1463,7 +1463,7 @@
         {   // cross-cutting methods: share of the papers of each year whose title names the method
             const h = document.createElement('h3'); h.textContent = 'Methods over time'; host.appendChild(h);
             const sub = document.createElement('p'); sub.className = 'note'; sub.textContent = 'Share of the papers of each year whose title names reinforcement learning, physics-informed methods or explainability. Years before 2022 have too few papers, and 2026 is a partial year.'; host.appendChild(sub);
-            const box = document.createElement('div'); box.style.maxWidth = '860px'; host.appendChild(box);
+            const box = document.createElement('div'); host.appendChild(box);
             const tot = {}; TREND_YEARS.forEach(y => tot[y] = rawPapers.filter(p => p.year === y).length);
             const c = new ApexCharts(box, { chart: { type: 'line', height: 250, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
                 stroke: { width: 3, curve: 'straight' }, markers: { size: 4 }, dataLabels: { enabled: false }, grid: { borderColor: css('--border') }, legend: { position: 'bottom', fontSize: '12px' },
@@ -1476,12 +1476,12 @@
             const cnt = subs.map(sub => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.tags.includes(tag) && p.subs.includes(sub)) a[bin(p.year)]++; }); return a; });
             const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.color(col).brighter(1.6).formatHex(), d3.color(col).darker(0.8).formatHex());
             const h = document.createElement('h3'); h.textContent = cat; host.appendChild(h);
-            const box = document.createElement('div'); box.style.maxWidth = '860px'; host.appendChild(box);
+            const box = document.createElement('div'); host.appendChild(box);
             const c = new ApexCharts(box, { chart: { type: 'bar', stacked: true, height: 84 + 28 * subs.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
                 plotOptions: { bar: { horizontal: true, barHeight: '70%' } }, dataLabels: { enabled: false }, grid: { borderColor: css('--border'), padding: { left: 0, right: 16 } },
                 stroke: { width: 1, colors: ['#fff'] }, legend: { position: 'bottom', fontSize: '11px', offsetY: -6, itemMargin: { horizontal: 6, vertical: 0 } }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
                 series: BIN_LABELS.map((n, i) => ({ name: n, data: cnt.map(a => a[i]) })),
-                xaxis: { min: 0, max: 120, tickAmount: 6, categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' } } }, yaxis: { labels: { minWidth: 250, maxWidth: 250, style: { fontSize: '12px' } } }, tooltip: { shared: false } });
+                xaxis: { min: 0, max: 120, tickAmount: 6, categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' } } }, yaxis: { labels: { minWidth: 260, maxWidth: 260, style: { fontSize: '12px' } } }, tooltip: { shared: false } });
             c.render(); trendCharts.push(c);
         });
     }
