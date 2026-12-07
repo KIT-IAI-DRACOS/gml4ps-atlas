@@ -23,7 +23,7 @@
         header .sub { color: var(--muted); }
         header h1 { flex: none; }
         header .logo { flex: none; align-self: center; display: block; line-height: 0; }
-        header .logo img { height: 34px; width: auto; display: block; }
+        header .logo img { height: 52px; width: auto; display: block; }
         header .companion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         header .links { flex: none; }
         header .links { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
@@ -1451,9 +1451,12 @@
         MAP.fields.forEach(f => {
             const ns = MAP.nodes.filter(n => n.category === f.cat).sort((a, b) => a.year - b.year || b.cites - a.cites), N = ns.length;
             f.cy = (f.y0 + band + f.y1) / 2;
-            ns.forEach((n, i) => { const r = radius(n) + 1.5; n.tx = f.x0 + r + (i + 0.5) / N * (f.x1 - f.x0 - 2 * r); n.x = n.tx; n.y = f.cy + (rnd() - 0.5) * 10; });
+            // x follows the cumulative area of the dots (old to new), so big old dots take more width and the tile fills evenly, y spreads over the full height
+            const ar = ns.map(n => (radius(n) + 2.2) ** 2), A = d3.sum(ar); let acc = 0;
+            ns.forEach((n, i) => { const r = radius(n) + 1.5; acc += ar[i] / 2; n.tx = f.x0 + r + acc / A * (f.x1 - f.x0 - 2 * r); acc += ar[i] / 2;
+                n.ty = f.y0 + band + r + rnd() * (f.y1 - f.y0 - band - 2 * r); n.x = n.tx; n.y = n.ty; });
         });
-        d3.forceSimulation(MAP.nodes).force('x', d3.forceX(d => d.tx).strength(0.25)).force('y', d3.forceY(d => R[d.category].cy).strength(0.02))
+        d3.forceSimulation(MAP.nodes).force('x', d3.forceX(d => d.tx).strength(0.25)).force('y', d3.forceY(d => d.ty).strength(0.06))
             .force('contain', contain).force('collide', d3.forceCollide(d => radius(d) + 1.8).strength(0.9)).stop().tick(300);
         MAP.nodes.forEach(n => { n.citedByLib = 0; }); MAP.links.forEach(l => { l.target.citedByLib++; });
         const fit = d3.zoomIdentity.translate((MAP.W - kFit * VW) / 2, (MAP.H - kFit * VH) / 2).scale(kFit);
