@@ -37,7 +37,7 @@ Reference lists are cut off first, so links to other people's code in the refere
 1. A script extracts links and statements (rules only, no judgment).
 2. The local model (KIT `alias.medium-local`) reads the extracted evidence of one paper and returns the levels, the format guess and a quote. It never sees more than the evidence and the title.
 3. Links are checked by request (GitHub API for repositories, plain requests for the rest). Blocked and unclear links are opened in Chrome.
-4. A person-level check: a random 10% sample (and every `W1` and every `D4`) is read by hand against the full text. The error rate of the model goes into the report.
+4. An independent second reading: a different AI model (a Claude model, run as separate reviewers) reads the full text of a sample without seeing the first verdict, and the two are compared. The sample is every paper with a public code link, own dataset or weights (185 papers together with a random sample of 100 of the rest) and a further random sample of 60 papers that no rule was tuned on. Its decisions replace the first verdict for those papers. The error rate of the first reader is measured on the fresh sample. No paper is verified by a human yet.
 
 ## Format of a resource
 Read from the repository tree (GitHub API) or the landing page: csv, parquet, hdf5/h5, mat, npz, pickle, json, matpower `.m`, pandapower, pypsa netcdf, PyG or DGL objects, pt/pth/ckpt/safetensors/onnx for weights, notebooks, docker. The platform is recorded too (GitHub, Zenodo, Hugging Face, figshare, own site).

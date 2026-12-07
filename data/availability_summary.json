@@ -1,0 +1,88 @@
+{
+ "papers": 1071,
+ "rows": {
+  "Code": {
+   "public link": 80,
+   "link dead": 12,
+   "on request or planned": 20,
+   "not mentioned": 959
+  },
+  "Data": {
+   "public link": 42,
+   "public third-party source": 534,
+   "link dead": 2,
+   "on request or restricted": 208,
+   "not mentioned": 285
+  },
+  "Weights": {
+   "public link": 10,
+   "not mentioned": 1061
+  }
+ },
+ "by_category": {
+  "Stability & Reliability": {
+   "papers": 294,
+   "code_public": 27,
+   "data_own": 22,
+   "data_third_party": 148,
+   "data_restricted": 58,
+   "weights_public": 3
+  },
+  "Grid Topology & State": {
+   "papers": 147,
+   "code_public": 10,
+   "data_own": 6,
+   "data_third_party": 84,
+   "data_restricted": 25,
+   "weights_public": 2
+  },
+  "Emerging Apps": {
+   "papers": 29,
+   "code_public": 0,
+   "data_own": 0,
+   "data_third_party": 7,
+   "data_restricted": 7,
+   "weights_public": 0
+  },
+  "Forecasting": {
+   "papers": 244,
+   "code_public": 12,
+   "data_own": 3,
+   "data_third_party": 91,
+   "data_restricted": 63,
+   "weights_public": 1
+  },
+  "Optimization & Control": {
+   "papers": 206,
+   "code_public": 20,
+   "data_own": 7,
+   "data_third_party": 124,
+   "data_restricted": 27,
+   "weights_public": 3
+  },
+  "Data Management": {
+   "papers": 35,
+   "code_public": 3,
+   "data_own": 1,
+   "data_third_party": 10,
+   "data_restricted": 12,
+   "weights_public": 0
+  },
+  "Foundational & Surveys": {
+   "papers": 17,
+   "code_public": 4,
+   "data_own": 1,
+   "data_third_party": 8,
+   "data_restricted": 2,
+   "weights_public": 1
+  },
+  "Cybersecurity": {
+   "papers": 99,
+   "code_public": 4,
+   "data_own": 2,
+   "data_third_party": 62,
+   "data_restricted": 14,
+   "weights_public": 0
+  }
+ }
+}
