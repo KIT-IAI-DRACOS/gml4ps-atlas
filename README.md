@@ -12,7 +12,7 @@ GML4PS Atlas (Graph Machine Learning for Power Systems) is the data release behi
 |---|---|
 | `data/gml4ps_atlas_papers.csv` and `.json` | The 1084 papers (metadata and our tags) |
 | `data/CODEBOOK.md` | Definitions of the eight categories and the subcategories, and the counts of removed papers by reason |
-| `data/explainability_usage_95.csv` | How 95 papers use the terms explainable and interpretable |
+| `data/explainability_usage_95.csv` | How 95 papers use the terms explainable and interpretable. The column In fig:xai_trend marks the 81 papers counted in the figure. |
 | `scripts/make_figures.py` | Rebuilds the publication figures from the CSV file |
 | `scripts/provenance/` | The Zotero-based scripts that produced the files (for transparency, they need our private library) |
 
