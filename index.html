@@ -1583,11 +1583,17 @@
                 if (!parts.length) { td.textContent = 'unchecked'; td.className = 'unk'; }
                 parts.forEach(([lab, u], i) => { if (i) td.append(' · '); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = parts.length > 1 ? lab : u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 30); td.appendChild(a); });
                 tr.appendChild(td); };
+            let sortKey = null, sortDir = 1;
+            const COLS = [['Resource', 'name'], ['Type', 'type'], ['Area or tasks', 'tasks'], ['Year', 'year'], ['License', 'license_data'], ['Link', 'link']];
             const fill = () => {
                 const f = q.value.trim().toLowerCase(), k = ty.value;
                 const sel = rows.filter(r => (k === 'all types' || (r.type || 'dataset').includes(k)) && (!f || [r.name, r.tasks, r.platform].join(' ').toLowerCase().includes(f)));
                 n.innerHTML = sel.length + ' of ' + rows.length + ' rows. Types: D dataset, B benchmark, G generator, T toolkit, C code, W weights. The first ' + nCur + ' are curated datasets, benchmarks, generators, toolkits and model sets that pass our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md#curated-resources-datasets-benchmarks-toolkits-inclusion-rule" target="_blank" rel="noopener">inclusion rule</a>. The others are the code, datasets and weights that the surveyed papers release (from our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">availability survey</a>, links checked by request). "unchecked" marks a field that is not verified yet and "-" means there is none. Full table: <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.';
-                t.innerHTML = '<tr><th>Resource</th><th>Type</th><th>Area or tasks</th><th>Year</th><th>License</th><th>Link</th></tr>';
+                if (sortKey) sel.sort((a, b) => { const x = (a[sortKey] || '').trim(), y = (b[sortKey] || '').trim(); const ux = !x || x === 'unchecked', uy = !y || y === 'unchecked'; if (ux !== uy) return ux ? 1 : -1;
+                    return sortKey === 'year' ? (parseInt(x) - parseInt(y)) * sortDir : x.localeCompare(y, undefined, { numeric: true }) * sortDir; });
+                t.innerHTML = ''; const hr = t.insertRow();
+                COLS.forEach(([lab, key]) => { const th = document.createElement('th'); th.textContent = lab + (sortKey === key ? (sortDir > 0 ? ' ▲' : ' ▼') : ''); th.style.cursor = 'pointer'; th.title = 'Sort by ' + lab.toLowerCase();
+                    th.onclick = () => { if (sortKey === key) sortDir = -sortDir; else { sortKey = key; sortDir = key === 'year' ? -1 : 1; } fill(); }; hr.appendChild(th); });
                 sel.forEach(r => { const tr = document.createElement('tr'); cell(tr, r.name).style.fontWeight = '600'; typeCell(tr, r.type || 'dataset'); cell(tr, (r.tasks || '').replace(/\s*\((from )?(the )?review table\)/i, '')); cell(tr, r.year); cell(tr, r.license_data);
                     links(tr, r); t.appendChild(tr); });
             };
