@@ -1411,7 +1411,7 @@
     const rampFn = () => d3.interpolateLab('#c3dcee', '#0b4f7c');       // one hue (the accent blue): oldest = faint, newest = strongest
     const yearColor = d3.scaleSequential(t => rampFn()(t)).clamp(true);
     const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-    const radius = d => 2.5 + 0.9 * Math.sqrt(Math.min(d.cites, 200));
+    const radius0 = d => 2.5 + 0.9 * Math.sqrt(Math.min(d.cites, 200)), radius = d => d.rr !== undefined ? d.rr : radius0(d);
     const gradientCss = () => 'linear-gradient(to right,' + d3.range(0, 1.01, 0.1).map(t => rampFn()(t)).join(',') + ')';
 
     // rows filled left to right with the largest category first; a new row starts when the tile shapes would get worse
@@ -1438,7 +1438,7 @@
         document.getElementById('yearMin').textContent = y0; document.getElementById('yearMax').textContent = y1; document.getElementById('yearGrad').style.background = gradientCss();
         // treemap: one tile per category, area ~ the room its papers need
         const cats = [...new Set(MAP.nodes.map(p => p.category))], FILL = 0.55, LABEL = 52;
-        const need = c => d3.sum(MAP.nodes.filter(n => n.category === c), n => Math.PI * (radius(n) + 2.2) ** 2) / FILL;
+        const need = c => d3.sum(MAP.nodes.filter(n => n.category === c), n => Math.PI * (radius0(n) + 2.2) ** 2) / FILL;
         const total = d3.sum(cats, need), VW = Math.sqrt(total * 1.15 * MAP.W / MAP.H), VH = total * 1.15 / VW, kFit = MAP.W / VW, band = LABEL / kFit;
         const count = c => MAP.nodes.filter(n => n.category === c).length;
         const items = cats.slice().sort((a, b) => count(b) - count(a)).map(c => ({ cat: c, value: Math.max(need(c) + band * Math.sqrt(need(c)), 0.08 * total) }));
@@ -1446,18 +1446,17 @@
         const R = {}; MAP.fields.forEach(f => { R[f.cat] = f; });
         const contain = () => { for (const n of MAP.nodes) { const f = R[n.category], r = radius(n) + 1.5;
             n.x = Math.max(f.x0 + r, Math.min(f.x1 - r, n.x)); n.y = Math.max(f.y0 + band + r, Math.min(f.y1 - r, n.y)); } };   // band = label height in layout units
-        // inside each tile the papers run from oldest (left) to newest (right); height only stacks the dots so they do not overlap
-        let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+        // inside each tile the papers sit on a regular grid, oldest first, running down each column and then to the right; dot size shows citations
         MAP.fields.forEach(f => {
             const ns = MAP.nodes.filter(n => n.category === f.cat).sort((a, b) => a.year - b.year || b.cites - a.cites), N = ns.length;
-            f.cy = (f.y0 + band + f.y1) / 2;
-            // x follows the cumulative area of the dots (old to new), so big old dots take more width and the tile fills evenly, y spreads over the full height
-            const ar = ns.map(n => (radius(n) + 2.2) ** 2), A = d3.sum(ar); let acc = 0;
-            ns.forEach((n, i) => { const r = radius(n) + 1.5; acc += ar[i] / 2; n.tx = f.x0 + r + acc / A * (f.x1 - f.x0 - 2 * r); acc += ar[i] / 2;
-                n.ty = f.y0 + band + r + rnd() * (f.y1 - f.y0 - band - 2 * r); n.x = n.tx; n.y = n.ty; });
+            const x0 = f.x0 + 6, x1 = f.x1 - 6, y0 = f.y0 + band + 4, y1 = f.y1 - 6, w = x1 - x0, h = y1 - y0;
+            let cols = Math.max(1, Math.round(Math.sqrt(N * w / h))), rows = Math.ceil(N / cols);
+            while (cols > 1 && (cols - 1) * rows >= N) cols--;
+            const cw = w / cols, ch = h / rows, cell = Math.min(cw, ch);
+            ns.forEach((n, i) => { const c = Math.floor(i / rows), r = i % rows;
+                n.rr = Math.max(1.6, cell / 2 * 0.92 * (0.4 + 0.6 * Math.sqrt(Math.min(n.cites, 200) / 200)));
+                n.x = x0 + (c + 0.5) * cw; n.y = y0 + (r + 0.5) * ch; });
         });
-        d3.forceSimulation(MAP.nodes).force('x', d3.forceX(d => d.tx).strength(0.25)).force('y', d3.forceY(d => d.ty).strength(0.06))
-            .force('contain', contain).force('collide', d3.forceCollide(d => radius(d) + 1.8).strength(0.9)).stop().tick(300);
         MAP.nodes.forEach(n => { n.citedByLib = 0; }); MAP.links.forEach(l => { l.target.citedByLib++; });
         const fit = d3.zoomIdentity.translate((MAP.W - kFit * VW) / 2, (MAP.H - kFit * VH) / 2).scale(kFit);
         MAP.t = fit;                                       // fixed view, no zoom or pan
