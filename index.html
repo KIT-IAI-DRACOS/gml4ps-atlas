@@ -39,8 +39,8 @@
         #chartView { position: absolute; inset: 0; padding: 18px 22px; display: none; }
         #chartHost { height: 100%; }
         #htmlView { position: absolute; inset: 0; padding: 18px 22px; overflow-y: auto; display: none; }
-        #htmlView h3 { font-size: 1.05em; margin: 22px 0 2px; } #htmlView h3:first-child { margin-top: 0; }
-        #htmlView .note { color: var(--muted); margin: 0 0 10px; }
+        #htmlView h3 { font-size: 0.98em; margin: 12px 0 0; } #htmlView h3:first-child { margin-top: 0; }
+        #htmlView .note { color: var(--muted); margin: 0 0 6px; font-size: 0.92em; }
         #htmlView table { border-collapse: collapse; width: 100%; font-size: 0.93em; } #htmlView th { text-align: left; border-bottom: 2px solid var(--border); padding: 6px 8px; }
         #htmlView td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; } #htmlView .unk { color: var(--muted); }
         .map-legend { position: absolute; left: 14px; bottom: 8px; display: flex; gap: 28px; align-items: flex-end; font-size: 0.82em; color: var(--muted);
@@ -1411,12 +1411,12 @@
             const cnt = subs.map(sub => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.tags.includes(tag) && p.subs.includes(sub)) a[bin(p.year)]++; }); return a; });
             const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.color(col).brighter(1.6).formatHex(), d3.color(col).darker(0.8).formatHex());
             const h = document.createElement('h3'); h.textContent = cat; host.appendChild(h);
-            const box = document.createElement('div'); host.appendChild(box);
-            const c = new ApexCharts(box, { chart: { type: 'bar', stacked: true, height: 110 + 44 * subs.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
-                plotOptions: { bar: { horizontal: true, barHeight: '62%' } }, dataLabels: { enabled: false }, grid: { borderColor: css('--border') },
-                stroke: { width: 1, colors: ['#fff'] }, legend: { position: 'bottom' }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
+            const box = document.createElement('div'); box.style.maxWidth = '860px'; host.appendChild(box);
+            const c = new ApexCharts(box, { chart: { type: 'bar', stacked: true, height: 84 + 28 * subs.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
+                plotOptions: { bar: { horizontal: true, barHeight: '70%' } }, dataLabels: { enabled: false }, grid: { borderColor: css('--border') },
+                stroke: { width: 1, colors: ['#fff'] }, legend: { position: 'bottom', fontSize: '11px', offsetY: -6, itemMargin: { horizontal: 6, vertical: 0 } }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
                 series: BIN_LABELS.map((n, i) => ({ name: n, data: cnt.map(a => a[i]) })),
-                xaxis: { categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications' } }, yaxis: { labels: { maxWidth: 260 } }, tooltip: { shared: false } });
+                xaxis: { categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' } } }, yaxis: { labels: { maxWidth: 260, style: { fontSize: '12px' } } }, tooltip: { shared: false } });
             c.render(); trendCharts.push(c);
         });
     }
