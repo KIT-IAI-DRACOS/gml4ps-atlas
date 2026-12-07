@@ -66,7 +66,7 @@ for page in paged("items/top"):
         venue = d.get("publicationTitle") or d.get("proceedingsTitle") or d.get("bookTitle") or d.get("repository") or d.get("publisher") or ""
         papers.append({"Key": x["key"], "Item Type": d["itemType"], "Publication Year": m.group(0) if m else "", "Author": authors,
                        "Title": d.get("title", ""), "Publication Title": venue, "DOI": d.get("DOI", ""), "Url": d.get("url", ""),
-                       "Date": d.get("date", ""), "_doi": norm_doi(d.get("DOI", ""), d.get("url", "")), "Manual Tags": "; ".join(cat_tags), "Subcategory": "; ".join(sorted(colls[c]["name"] for c in d.get("collections", []) if colls.get(c, {}).get("parentCollection") and top_cat.get(colls[c]["parentCollection"]) == CATS[cat_tags[0]])), "_cat": CATS[cat_tags[0]], "_year": int(m.group(0)) if m else None})
+                       "Date": d.get("date", ""), "_doi": norm_doi(d.get("DOI", ""), d.get("url", "")), "Manual Tags": "; ".join(cat_tags), "Subcategory Tags": "; ".join(sorted(t for t in tags if re.match(r"#(cy|dm|ea|fc|ga|oc|sr)-", t))), "Subcategory": "; ".join(sorted(colls[c]["name"] for c in d.get("collections", []) if colls.get(c, {}).get("parentCollection") and top_cat.get(colls[c]["parentCollection"]) == CATS[cat_tags[0]])), "_cat": CATS[cat_tags[0]], "_year": int(m.group(0)) if m else None})
 print(f"{len(papers)} papers with a category tag; {sum(1 for p in papers if p['_year'] is None)} without a year")
 if not a.write: sys.exit(0)
 
@@ -112,7 +112,7 @@ with open(PRIVATE_DIR / "DRACOS_full.csv", "w", encoding="utf-8-sig") as f:
         first = False
 
 # --- 2. public CSV ----------------------------------------------------------------------------
-COLS = ["Key", "Item Type", "Publication Year", "Author", "Title", "Publication Title", "DOI", "Url", "Date", "Manual Tags", "Subcategory", "Citations"]
+COLS = ["Key", "Item Type", "Publication Year", "Author", "Title", "Publication Title", "DOI", "Url", "Date", "Manual Tags", "Subcategory", "Citations", "Subcategory Tags"]
 with open(WEB / "DRACOS.csv", "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore", quoting=csv.QUOTE_MINIMAL); w.writeheader()
     for p in sorted(papers, key=lambda p: (p["_year"] or 0, p["Title"])): w.writerow(p)

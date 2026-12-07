@@ -1324,7 +1324,7 @@
                 const doi = (r['DOI'] || '').trim();
                 return { key: r['Key'], title: r['Title'], author: (r['Author'] || '').replace(/;/g, ','), year: parseInt(year) || 0, cites: parseInt(r['Citations']) || 0,
                          url: r['Url'] || (doi ? 'https://doi.org/' + doi : ''), category: getCategory(r['Manual Tags']), itemType: r['Item Type'] || '',
-                         venue: (r['Publication Title'] || '').trim(), tags: (r['Manual Tags'] || '').split(';').map(x => x.trim()), subs: (r['Subcategory'] || '').split(';').map(x => x.trim()).filter(Boolean) };
+                         venue: (r['Publication Title'] || '').trim(), tags: (r['Manual Tags'] || '').split(';').map(x => x.trim()), stags: (r['Subcategory Tags'] || '').split(';').map(x => x.trim()).filter(Boolean), subs: (r['Subcategory'] || '').split(';').map(x => x.trim()).filter(Boolean) };
             });
             rawPapers = mapped.filter(p => p.year > 0);
             papers = mapped.filter(p => p.category !== 'Other' && p.year > 0);
@@ -1445,12 +1445,12 @@
     document.getElementById('sugCopy').onclick = e => { const t = suggestText(); navigator.clipboard.writeText(t.title + '\n\n' + t.body); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy text', 1500); };
 
     // ------------------------------------------------ trends: publications per subcategory and year ------------------------------------------------
-    const TREND_SECTIONS = [
-        ['Grid Topology & State', '#grid-analysis', '#009988', ['State estimation & monitoring', 'Power flow', 'Topology & parameter identification', 'Other']],
-        ['Forecasting', '#forecasting', '#0077BB', ['Load', 'Wind', 'Solar/PV', 'Others']],
-        ['Optimization & Control', '#optimization-control', '#EE7733', ['Energy management & scheduling', 'OPF', 'Unit commitment', 'Other']],
-        ['Stability & Reliability', '#faults-reliability', '#33BBEE', ['Fault detection & localization', 'Stability assessment', 'Security & contingency assessment', 'Cascading failures', 'Resilience & restoration', 'Other']],
-        ['Cybersecurity', '#cybersecurity', '#CC3311', ['False data injection', 'Intrusion detection', 'Other']]
+    const TREND_SECTIONS = [   // [category, color, [label, subcategory tag]]: the same tags as the paper figures, so the counts agree
+        ['Grid Topology & State', '#009988', [['State estimation & monitoring', '#ga-se'], ['Power flow', '#ga-pf'], ['Topology & parameter identification', '#ga-topo'], ['Other', '#ga-other']]],
+        ['Forecasting', '#0077BB', [['Load', '#fc-load'], ['Wind', '#fc-wind'], ['Solar/PV', '#fc-solar-pv'], ['Others', '#fc-other']]],
+        ['Optimization & Control', '#EE7733', [['Energy management & scheduling', '#oc-energy'], ['OPF', '#oc-opf'], ['Unit commitment', '#oc-uc'], ['Other', '#oc-other']]],
+        ['Stability & Reliability', '#33BBEE', [['Fault detection & localization', '#sr-fault'], ['Stability assessment', '#sr-stability'], ['Security & contingency assessment', '#sr-security'], ['Cascading failures', '#sr-cascade'], ['Resilience & restoration', '#sr-resilience'], ['Other', '#sr-other']]],
+        ['Cybersecurity', '#CC3311', [['False data injection', '#cy-fdia'], ['Intrusion detection', '#cy-intrusion'], ['Other', '#cy-other']]]
     ];
     const BIN_LABELS = ['≤2020', '2021', '2022', '2023', '2024', '2025', '2026'];
     let trendCharts = [];
@@ -1472,8 +1472,9 @@
                 colors: [TOL[0], TOL[1], TOL[2]], tooltip: { y: { formatter: x => x.toFixed(1) + '%' } } });
             c.render(); trendCharts.push(c);
         }
-        TREND_SECTIONS.forEach(([cat, tag, col, subs]) => {
-            const cnt = subs.map(sub => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.tags.includes(tag) && p.subs.includes(sub)) a[bin(p.year)]++; }); return a; });
+        TREND_SECTIONS.forEach(([cat, col, subDefs]) => {
+            const subs = subDefs.map(d => d[0]);
+            const cnt = subDefs.map(([, tag]) => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.stags.includes(tag)) a[bin(p.year)]++; }); return a; });
             const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.color(col).brighter(1.6).formatHex(), d3.color(col).darker(0.8).formatHex());
             const h = document.createElement('h3'); h.textContent = cat; host.appendChild(h);
             const box = document.createElement('div'); host.appendChild(box);
