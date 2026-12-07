@@ -1,6 +1,6 @@
 This website is a companion site to the article "Graph Machine Learning: An Opportunity for Power Systems" (in revision at Renewable and Sustainable Energy Reviews, no DOI yet).
 
-The website is live at: https://kit-iai-dracos.github.io/graph-ml-power-sys/.
+The website is live at: https://kit-iai-dracos.github.io/gml4ps-atlas/.
 
 ## GML4PS Atlas: survey data
 

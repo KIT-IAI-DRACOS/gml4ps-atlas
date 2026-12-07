@@ -35,8 +35,8 @@ authors:
     affiliation: "Karlsruhe Institute of Technology (KIT) and Helmholtz AI"
     orcid: "https://orcid.org/0000-0003-1607-9748"
 license: CC-BY-4.0            # data. The code is MIT, see LICENSE.
-repository-code: "https://github.com/KIT-IAI-DRACOS/graph-ml-power-sys"
-url: "https://kit-iai-dracos.github.io/graph-ml-power-sys/"
+repository-code: "https://github.com/KIT-IAI-DRACOS/gml4ps-atlas"
+url: "https://kit-iai-dracos.github.io/gml4ps-atlas/"
 # doi: "10.5281/zenodo.XXXXXXX"   # TODO concept DOI after the first release
 # TODO (Martin): copyright holder and grant information
 keywords:
