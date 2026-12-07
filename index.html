@@ -1268,7 +1268,9 @@
 
 <dialog id="citeDlg">
     <strong>How to cite</strong>
-<pre id="bibtex">@misc{sadric2026graph,
+    <p class="hint" style="margin:8px 0 0">Please cite the article, and the Atlas version you used.</p>
+    <p style="margin:12px 0 0"><strong>1. The article</strong></p>
+<pre id="bibArticle">@misc{sadric2026graph,
   title         = {Graph Machine Learning: An Opportunity for Power Systems},
   author        = {Sadric, Martin and P{\"u}tz, Sebastian and Nauck, Christian and Hagenmeyer, Veit and Hellmann, Frank and Witthaut, Dirk and Sch{\"a}fer, Benjamin},
   year          = {2026},
@@ -1276,7 +1278,19 @@
   archivePrefix = {arXiv},
   url           = {https://arxiv.org/abs/2608.16494}
 }</pre>
-    <button type="button" id="copyBib">Copy BibTeX</button><button type="button" onclick="this.closest('dialog').close()">Close</button>
+    <button type="button" class="copyBib" data-src="bibArticle">Copy BibTeX</button>
+    <p style="margin:14px 0 0"><strong>2. The Atlas (data, listing and webpage)</strong></p>
+    <p class="hint" style="margin:2px 0 0">Placeholder until the first Zenodo release. Each monthly version has its own DOI, and the concept DOI always points to the latest one.</p>
+<pre id="bibAtlas">@dataset{gml4ps_atlas_2026,
+  title     = {{GML4PS Atlas: Graph Machine Learning for Power Systems}},
+  author    = {Sadric, Martin and P{\"u}tz, Sebastian and Nauck, Christian and Hagenmeyer, Veit and Hellmann, Frank and Witthaut, Dirk and Sch{\"a}fer, Benjamin},
+  year      = {2026},
+  version   = {v2026.12},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.XXXXXXX},
+  url       = {https://doi.org/10.5281/zenodo.XXXXXXX}
+}</pre>
+    <button type="button" class="copyBib" data-src="bibAtlas">Copy BibTeX</button><button type="button" onclick="this.closest('dialog').close()">Close</button>
 </dialog>
 
 <script>
@@ -1397,7 +1411,7 @@
 
     document.getElementById('searchInput').addEventListener('input', e => { S.q = e.target.value; renderPanel(); applyMapFilter(); });
     document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.sort = b.dataset.sort; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('active', x === b)); renderPanel(); });
-    document.getElementById('copyBib').onclick = e => { navigator.clipboard.writeText(document.getElementById('bibtex').textContent); e.target.textContent = 'Copied'; };
+    document.querySelectorAll('.copyBib').forEach(b => b.onclick = e => { navigator.clipboard.writeText(document.getElementById(b.dataset.src).textContent); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy BibTeX', 1500); });
 
     // ------------------------------------------------ views ------------------------------------------------
     function showView(v) {
