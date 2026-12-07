@@ -71,7 +71,6 @@ KPQVA3ER,2026,Joint Cyber-Physical Data-Driven Enhanced Cyber-Attack Detection f
 MN7AKY6P,2026,PhysGTT: A Physics-Guided Self-Supervised Graph Temporal Transformer for Forecasting Electricity Inconsistencies in Mini-Grids,4,physical consistency as interpretability,,yes,"Recheck by independent reader, relabeled (2026-12-07)"
 N7JZAKY3,2026,Multi-Scale Temporal Graph Network with Physics-Guided Constraints for Robust Photovoltaic Power Forecasting,4,physical consistency as interpretability,,yes,Full-text check by the model (2026-12-07)
 NAB566IA,2026,Neural-Hawkes Graph Dynamics: A Continuous-Time Learning Framework for Fault Contagion and Reliability Assessment in Power Grids,2,interpretable by design,,no,Full-text check by the model (2026-12-07)
-XTE59ZVZ,2026,An End‐To‐End Large Language Model and Graph Neural Network Framework for Unified Load‐Shedding‐Based Power System Security and Stability Assessment,5,human-readable output only,,no,Full-text check by the model (2026-12-07)
 YCV6TZMG,2026,Modelling continuous-time fault contagion in power grids with a graph neural Hawkes process,2,interpretable by design,,yes,Full-text check by the model (2026-12-07)
 2HFNKE2Y,2027,Streaming self-supervised graph learning for evidence-aware anomaly detection in cyber–physical smart grids,5,human-readable output only,2,yes,Full-text check by the model (2026-12-07)
 ALB43LMN,2025,Research on intelligent auxiliary decision-making method based on knowledge graph in power system,2,interpretable by design,5,yes,Full-text check by the model (2026-12-07)
