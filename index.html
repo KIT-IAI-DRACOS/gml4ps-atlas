@@ -84,7 +84,8 @@
         #sugDlg input[type=text], #sugDlg select, #sugDlg textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
         #sugDlg textarea { resize: vertical; } #sugDlg .row { display: flex; gap: 10px; } #sugDlg .row > div { flex: 1; } #sugDlg details { margin-top: 10px; } #sugDlg summary { cursor: pointer; color: var(--accent); }
         #sugDlg .kind { display: flex; gap: 16px; margin-bottom: 4px; } #sugDlg .kind label { font-weight: 400; margin: 0; } #sugDlg .hint { color: var(--muted); font-size: 0.88em; margin: 8px 0 0; }
-        .tb { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.78em; font-weight: 700; margin-right: 4px; cursor: help; }
+        .tb { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.78em; font-weight: 700; margin-right: 4px; cursor: default; position: relative; }
+        .tb:hover::after { content: attr(data-tip); position: absolute; left: 50%; top: -26px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 2px 8px; border-radius: 4px; font-size: 0.95em; font-weight: 500; white-space: nowrap; z-index: 5; pointer-events: none; }
         dialog::backdrop { background: rgba(0,0,0,0.25); }
         dialog pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px; overflow-x: auto; font-size: 0.82em; margin: 10px 0; }
         dialog button { font: inherit; color: var(--text); padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); cursor: pointer; margin-right: 8px; }
@@ -1577,7 +1578,7 @@
                 else { td.textContent = none; td.className = 'unk'; } tr.appendChild(td); };
             const TB = { dataset: ['D', '#0077BB'], benchmark: ['B', '#EE7733'], generator: ['G', '#009988'], toolkit: ['T', '#CC3311'], code: ['C', '#33BBEE'], weights: ['W', '#EE3377'] };
             const typeCell = (tr, v) => { const td = document.createElement('td'); td.style.whiteSpace = 'nowrap';
-                v.split('+').map(x => x.trim()).filter(Boolean).forEach(t => { const b = TB[t] || ['?', '#888']; const e = document.createElement('span'); e.className = 'tb'; e.textContent = b[0]; e.style.background = b[1]; e.title = t; td.appendChild(e); }); tr.appendChild(td); };
+                v.split('+').map(x => x.trim()).filter(Boolean).forEach(t => { const b = TB[t] || ['?', '#888']; const e = document.createElement('span'); e.className = 'tb'; e.textContent = b[0]; e.style.background = b[1]; e.dataset.tip = t; td.appendChild(e); }); tr.appendChild(td); };
             const links = (tr, r) => { const td = document.createElement('td'), seen = new Set(), parts = [];
                 [['data', r.link], ['code', r.code_link], ['weights', r.weights_link]].forEach(([lab, v]) => { const u = (v || '').split(' ; ')[0].trim(); if (/^https?:/.test(u) && !seen.has(u)) { seen.add(u); parts.push([lab, u]); } });
                 if (!parts.length) { td.textContent = 'unchecked'; td.className = 'unk'; }
