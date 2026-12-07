@@ -1,0 +1,388 @@
+{
+ "date": "2026-12-07",
+ "queries": [
+  "power system graph neural network dataset open source",
+  "power grid benchmark machine learning dataset github",
+  "AC OPF dataset machine learning OPF-Learn",
+  "power flow dataset graph neural network huggingface",
+  "cascading failure dataset power grid machine learning public",
+  "synthetic power grid generator open source tool",
+  "power grid simulation environment reinforcement learning open source gym distribution network",
+  "transient stability assessment dataset public graph neural network IEEE 39 download",
+  "distribution grid dataset machine learning open feeder models",
+  "power system foundation model weights huggingface gridfm",
+  "fault location dataset power distribution machine learning open data",
+  "state estimation dataset PMU synthetic open machine learning power system",
+  "Hugging Face API search: gridfm, gridsfm, power-grid",
+  "GitHub API search: PPTopoGym"
+ ],
+ "included": [
+  {
+   "resource_name": "PSML",
+   "type": "dataset + benchmark",
+   "what_it_contains": "Multi-scale time series (minute and millisecond) of simulated transmission and distribution grids with ML benchmark tasks",
+   "graph_usable": "partly: bus-level time series of simulated grids, grid model files unchecked",
+   "links": [
+    "https://github.com/tamu-engineering-research/Open-source-power-dataset",
+    "https://doi.org/10.5281/zenodo.5663995"
+   ],
+   "quote": "we present PSML, a first-of-its-kind open-access multi-scale time-series dataset, to aid in the development of data-driven machine learning (ML) based approaches towards reliable operation of future electric grids",
+   "quote_url": "https://raw.githubusercontent.com/tamu-engineering-research/Open-source-power-dataset/HEAD/README.md",
+   "license": "unchecked (GitHub license field empty)",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07. Zenodo DOI from the README badge, not opened.",
+   "decision": "include"
+  },
+  {
+   "resource_name": "OPF-Learn and OPFLearnData",
+   "type": "generator + dataset",
+   "what_it_contains": "Julia package that samples representative AC OPF datasets, and NREL datasets for PGLib cases 5, 14, 30, 57 and 118",
+   "graph_usable": "yes: PGLib bus systems",
+   "links": [
+    "https://github.com/NREL/OPFLearn.jl",
+    "https://doi.org/10.7799/1827404",
+    "https://www.osti.gov/biblio/1827404"
+   ],
+   "quote": "A Julia package that efficiently creates representative datasets for machine learning approaches to AC optimal power flow",
+   "quote_url": "https://github.com/NREL/OPFLearn.jl",
+   "license": "Code BSD-3-Clause (GitHub API). Data license unchecked (data.nrel.gov did not resolve)",
+   "year": "2021",
+   "link_check": "GitHub API 200 on 2026-12-07 (archived). OSTI page 200. data.nrel.gov/submissions/177 did not resolve and data.nlr.gov answered 503.",
+   "decision": "include"
+  },
+  {
+   "resource_name": "PowerDiT Dataset",
+   "type": "dataset",
+   "what_it_contains": "Graph-structured PF and OPF samples for PGLib cases (case3 to larger cases, about 1.3 million samples per case) generated with gridfm-datakit",
+   "graph_usable": "yes: bus, generator and edge tensors (edge_index, edge_attr)",
+   "links": [
+    "https://huggingface.co/datasets/Helmholtz-AI-Energy/PowerDiT-Dataset"
+   ],
+   "quote": "This repository contains processed power-system graph data for machine learning experiments on power-flow- and optimal-power-flow-related tasks.",
+   "quote_url": "https://huggingface.co/datasets/Helmholtz-AI-Energy/PowerDiT-Dataset/raw/main/README.md",
+   "license": "MIT (dataset card)",
+   "year": "unchecked",
+   "link_check": "Hugging Face API 200, not gated",
+   "decision": "include"
+  },
+  {
+   "resource_name": "Gym-ANM",
+   "type": "toolkit",
+   "what_it_contains": "Framework to design RL environments for active network management in distribution networks, with the ANM6-Easy example",
+   "graph_usable": "yes: distribution network buses and branches",
+   "links": [
+    "https://github.com/robinhenry/gym-anm"
+   ],
+   "quote": "A framework to design Reinforcement Learning environments that model Active Network Management (ANM) tasks in electricity distribution networks.",
+   "quote_url": "https://github.com/robinhenry/gym-anm",
+   "license": "MIT",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "PowerGym",
+   "type": "toolkit",
+   "what_it_contains": "Gym-like RL environment for Volt-Var control in distribution systems",
+   "graph_usable": "yes: distribution feeders",
+   "links": [
+    "https://github.com/siemens/powergym"
+   ],
+   "quote": "A Gym-like environment for Volt-Var control in power distribution systems.",
+   "quote_url": "https://github.com/siemens/powergym",
+   "license": "MIT",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "PowerGridworld",
+   "type": "toolkit",
+   "what_it_contains": "Framework for multi-agent Gym environments in power systems with OpenDSS power flow",
+   "graph_usable": "yes: distribution feeder models",
+   "links": [
+    "https://github.com/NREL/PowerGridworld"
+   ],
+   "quote": "PowerGridworld provides users with a lightweight, modular, and customizable framework for creating power-systems-focused, multi-agent Gym environments",
+   "quote_url": "https://github.com/NREL/PowerGridworld",
+   "license": "BSD-3-Clause",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "MAPDN",
+   "type": "toolkit",
+   "what_it_contains": "Environment for multi-agent active voltage control on power distribution networks",
+   "graph_usable": "yes: distribution network buses",
+   "links": [
+    "https://github.com/Future-Power-Networks/MAPDN"
+   ],
+   "quote": "This repository is for an open-source environment for multi-agent active voltage control on power distribution networks (MAPDN).",
+   "quote_url": "https://github.com/Future-Power-Networks/MAPDN",
+   "license": "MIT",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "RL-ADN",
+   "type": "toolkit",
+   "what_it_contains": "DRL environments for energy storage scheduling in distribution networks",
+   "graph_usable": "yes: distribution networks",
+   "links": [
+    "https://github.com/ShengrenHou/RL-ADN"
+   ],
+   "quote": "DRL-based ESSs scheduling environments in distribution networks.",
+   "quote_url": "https://github.com/ShengrenHou/RL-ADN",
+   "license": "MIT",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "ding0",
+   "type": "generator",
+   "what_it_contains": "Distribution network generator from open data (open_eGo project)",
+   "graph_usable": "yes: generated MV and LV grid graphs",
+   "links": [
+    "https://github.com/openego/ding0"
+   ],
+   "quote": "DIstribution Network Generat0r",
+   "quote_url": "https://github.com/openego/ding0",
+   "license": "AGPL-3.0",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "pylovo",
+   "type": "generator",
+   "what_it_contains": "Python tool that generates synthetic low-voltage distribution grids",
+   "graph_usable": "yes: LV grid graphs",
+   "links": [
+    "https://github.com/tum-ens/pylovo"
+   ],
+   "quote": "Python tool for generating synthetic low-voltage distribution grids",
+   "quote_url": "https://github.com/tum-ens/pylovo",
+   "license": "MIT",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07",
+   "decision": "include"
+  },
+  {
+   "resource_name": "bayesgrid",
+   "type": "generator",
+   "what_it_contains": "Toolbox that generates probabilistic synthetic transmission-distribution grids for any location from OpenStreetMap",
+   "graph_usable": "yes: three-phase radial networks with nodal demand",
+   "links": [
+    "https://github.com/HenriqueCaetano1/bayesgrid",
+    "https://arxiv.org/abs/2603.04393"
+   ],
+   "quote": "we present bayesgrid, an open-source python toolbox for generating synthetic power transmission-distribution systems for any geographical location worldwide",
+   "quote_url": "https://arxiv.org/abs/2603.04393",
+   "license": "MIT",
+   "year": "2026",
+   "link_check": "GitHub API 200 on 2026-12-07. arXiv abstract 200",
+   "decision": "include"
+  },
+  {
+   "resource_name": "SING (Synthetic dIstribution Network Generator)",
+   "type": "generator",
+   "what_it_contains": "Module that creates synthetic OpenDSS distribution models from OpenStreetMap roads and buildings",
+   "graph_usable": "yes: OpenDSS feeder models",
+   "links": [
+    "https://github.com/NREL/SING"
+   ],
+   "quote": "Synthetic dIstribution Network Generator is a standalone python module that is able to create synthetic distribution models for OpenDSS using GIS datasets.",
+   "quote_url": "https://raw.githubusercontent.com/NREL/SING/HEAD/README.md",
+   "license": "BSD 3-Clause (README text, GitHub license field empty)",
+   "year": "unchecked",
+   "link_check": "GitHub API 200 on 2026-12-07 (archived)",
+   "decision": "include"
+  },
+  {
+   "resource_name": "SMART-DS",
+   "type": "dataset",
+   "what_it_contains": "Synthetic detailed distribution network models (OpenDSS, CYME) with time-series loads for San Francisco, Greensboro and Austin",
+   "graph_usable": "yes: feeder models organized by region, substation and feeder",
+   "links": [
+    "https://catalog.data.gov/dataset/smart-ds-synthetic-electrical-network-data-opendss-models-for-sfo-gso-and-aus",
+    "https://github.com/openEDI/documentation/tree/main/SMART-DS",
+    "https://data.openei.org/submissions/2981"
+   ],
+   "quote": "Time series data is provided in the \"profiles\" folder including real and reactive power at 15 minute resolution",
+   "quote_url": "https://catalog.data.gov/dataset/smart-ds-synthetic-electrical-network-data-opendss-models-for-sfo-gso-and-aus",
+   "license": "unchecked (OEDI footer says CC BY 4.0 unless otherwise noted)",
+   "year": "unchecked",
+   "link_check": "data.gov catalog 200, OEDI documentation on GitHub 200. data.openei.org/submissions/2981 rendered \"No data found\" in headless Chromium on 2026-12-07.",
+   "decision": "include"
+  },
+  {
+   "resource_name": "GridSFM (Grid Small Foundation Model)",
+   "type": "weights + dataset",
+   "what_it_contains": "Graph attention model weights for AC-OPF surrogates and the GridSFM US power grid dataset (state grid models with AC and DC results)",
+   "graph_usable": "yes: graph representations derived from JSON grid data",
+   "links": [
+    "https://huggingface.co/microsoft/GridSFM_Open",
+    "https://huggingface.co/datasets/microsoft/GridSFM_US_power_grid",
+    "https://github.com/microsoft/GridSFM"
+   ],
+   "quote": "Inputs must be preprocessed into structured graph representations derived from JSON grid data",
+   "quote_url": "https://huggingface.co/microsoft/GridSFM_Open/raw/main/README.md",
+   "license": "MIT (model card, dataset card, GitHub)",
+   "year": "2026",
+   "link_check": "Hugging Face API 200 (gridsfm_open_v1.1.pt), dataset 200, GitHub 200",
+   "decision": "include"
+  },
+  {
+   "resource_name": "gridfm-graphkit and GENCO checkpoints",
+   "type": "toolkit + weights + dataset",
+   "what_it_contains": "Toolkit to train and fine-tune a grid foundation model, GENCO checkpoints (PF-delta, OPFData, datakit) and gridfm PF and OPF datasets per PGLib case on Hugging Face",
+   "graph_usable": "yes: bus graphs",
+   "links": [
+    "https://github.com/gridfm/gridfm-graphkit",
+    "https://huggingface.co/gridfm/genco-pfdelta",
+    "https://huggingface.co/datasets/gridfm/pf_small_case118_ieee"
+   ],
+   "quote": "GENCO power-flow checkpoints on PFΔ",
+   "quote_url": "https://huggingface.co/gridfm/genco-pfdelta/raw/main/README.md",
+   "license": "Apache-2.0 (GitHub, model card, dataset card)",
+   "year": "2026",
+   "link_check": "GitHub API 200, Hugging Face API 200 for model and dataset",
+   "decision": "include"
+  },
+  {
+   "resource_name": "IEEE 39-bus transient stability datasets (Sarajcev et al.)",
+   "type": "dataset",
+   "what_it_contains": "PMU-type signals from 9,360 MATLAB/Simulink transient simulations of the IEEE New England 39-bus system, plus an engineered feature set",
+   "graph_usable": "yes: bus-level measurements of a known test grid",
+   "links": [
+    "https://doi.org/10.5281/zenodo.4521886",
+    "https://doi.org/10.5281/zenodo.7350829"
+   ],
+   "quote": "It was prepared to serve as a convenient and open database for experimenting with different types of machine learning (including deep learning) techniques for transient stability assessment",
+   "quote_url": "https://zenodo.org/records/4521886",
+   "license": "CC BY 4.0",
+   "year": "2021",
+   "link_check": "Zenodo API 200 for both records",
+   "decision": "include"
+  },
+  {
+   "resource_name": "GridSTAGE and synthetic PMU data (PNNL)",
+   "type": "generator + dataset",
+   "what_it_contains": "Generator of spatio-temporal PMU and SCADA data with faults and cyber-attacks on IEEE 9, 39, 68 and 145 bus systems, and the generated nominal and adversarial dataset",
+   "graph_usable": "yes: IEEE bus systems with sensor data at buses",
+   "links": [
+    "https://github.com/pnnl/GridSTAGE",
+    "https://data.pnnl.gov/publication/grid_prediction",
+    "https://doi.org/10.25584/DataHub/1788186",
+    "https://github.com/pnnl/grid_prediction"
+   ],
+   "quote": "GridSTAGE (Spatio-Temporal Adversarial scenario GEneration) is a multivariate spatio-temporal data generation framework for simulation of adversarial scenarios in cyber-physical systems.",
+   "quote_url": "https://raw.githubusercontent.com/pnnl/GridSTAGE/HEAD/README.md",
+   "license": "unchecked (GitHub returns NOASSERTION)",
+   "year": "unchecked",
+   "link_check": "GitHub API 200, PNNL DataHub page 200 (download through Globus)",
+   "decision": "include"
+  },
+  {
+   "resource_name": "DER-Fault",
+   "type": "dataset",
+   "what_it_contains": "OpenDSS fault simulations on the Iowa 240-bus system with PV, EV and V2G, 19,800 cases, ten fault classes, phasor measurements",
+   "graph_usable": "yes: distribution grid with measurements at selected buses",
+   "links": [
+    "https://doi.org/10.5281/zenodo.22904220",
+    "https://arxiv.org/abs/2609.36247"
+   ],
+   "quote": "This paper presents DER-Fault, a simulation-based dataset generated in OpenDSS using the Iowa 240-bus distribution system",
+   "quote_url": "https://arxiv.org/abs/2609.36247",
+   "license": "CC BY 4.0",
+   "year": "2026",
+   "link_check": "Zenodo API 200, arXiv 200",
+   "decision": "include"
+  },
+  {
+   "resource_name": "SoCal 28-Bus dataset",
+   "type": "dataset",
+   "what_it_contains": "Phasor and waveform measurements of a real distribution network where all buses with non-zero injections are measured, with topology changes",
+   "graph_usable": "yes: real feeder with bus-level PMU data",
+   "links": [
+    "https://github.com/caltech-netlab/digital-twin-dataset",
+    "https://arxiv.org/abs/2504.06588"
+   ],
+   "quote": "We provide an open-access dataset of phasor & waveform measurement units (PMUs/WMUs) of a real-world electrical distribution network.",
+   "quote_url": "https://arxiv.org/abs/2504.06588",
+   "license": "BSD-3-Clause (GitHub repository)",
+   "year": "2025",
+   "link_check": "GitHub API 200, arXiv 200",
+   "decision": "include"
+  },
+  {
+   "resource_name": "LIPS power grid benchmark weights",
+   "type": "weights",
+   "what_it_contains": "Trained baseline models of the LIPS power grid benchmarks on Hugging Face (merged into the LIPS row)",
+   "graph_usable": "yes: l2rpn_case14_sandbox grid",
+   "links": [
+    "https://huggingface.co/lips-poc/powergrid-benchmark1-tf_leapnet"
+   ],
+   "quote": "weights.h5 (file list of the model repository)",
+   "quote_url": "https://huggingface.co/lips-poc/powergrid-benchmark1-tf_leapnet",
+   "license": "MIT (model card)",
+   "year": "unchecked",
+   "link_check": "Hugging Face API 200",
+   "decision": "include"
+  }
+ ],
+ "near_misses": [
+  {
+   "name": "IEEE 9-bus transient stability graph dataset (Suprême et al.)",
+   "url": "https://doi.org/10.21227/d10j-5b27",
+   "reason": "Criterion 2: IEEE DataPort page says \"Subscription Required\". Generation code is public (github.com/drsup509/ieee9-transient-stability-assessment-graph-dataset) but the dataset is behind a fee.",
+   "decision": "exclude"
+  },
+  {
+   "name": "PROTECT-90",
+   "url": "https://doi.org/10.5281/zenodo.21109169",
+   "reason": "Criterion 3: EMT waveforms on a single 90 kV double-line topology, no grid graph.",
+   "decision": "exclude"
+  },
+  {
+   "name": "Synthetic Grid Generator (SGG, Dande et al.)",
+   "url": "https://arxiv.org/abs/2408.04923",
+   "reason": "Criterion 2: no code or platform link found in the arXiv abstract or HTML full text.",
+   "decision": "exclude"
+  },
+  {
+   "name": "GeoDistNet",
+   "url": "https://arxiv.org/abs/2603.29523",
+   "reason": "Criterion 2: described as open source but no repository link found in the arXiv abstract or HTML full text.",
+   "decision": "exclude"
+  },
+  {
+   "name": "Power system grid reconfiguration datasets (panaschristou)",
+   "url": "https://huggingface.co/datasets/panaschristou/power-system-grid-reconfiguration-processed",
+   "reason": "Unchecked: gated Hugging Face dataset, the card could not be read without login, so origin and content are not verified.",
+   "decision": "exclude"
+  },
+  {
+   "name": "OpenGridGym",
+   "url": "https://par.nsf.gov/servlets/purl/10451506",
+   "reason": "Not opened. Per the search result it is a distribution-level electricity market simulator, so criterion 3 is doubtful.",
+   "decision": "exclude"
+  },
+  {
+   "name": "SafePowerGraph (yamizi/SafePowerGraph)",
+   "url": "https://github.com/yamizi/SafePowerGraph",
+   "reason": "Duplicate: older repository of SafePowerGraph, which is already listed with the LISTEnergyIntelligence repository.",
+   "decision": "exclude"
+  },
+  {
+   "name": "pandapower, PowerModels.jl, PyPSA",
+   "url": "",
+   "reason": "Criterion 1: general-purpose power system solvers, not introduced as ML resources. Not opened. MATPOWER stays because its case library is the standard data source.",
+   "decision": "exclude"
+  }
+ ],
+ "notes": "Every include has a URL opened on 2026-12-07 that answered (status in link_check). Skipped as already curated: PowerGraph, PF-delta, OPFData, PGLearn, Grid2Op, RL2Grid, LIPS, SafePowerGraph, EvEMTBench, gridfm-datakit, SimBench, ACTIVSg, MATPOWER, PGLib-OPF."
+}
