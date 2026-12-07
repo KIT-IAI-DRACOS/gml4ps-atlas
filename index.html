@@ -16,7 +16,7 @@
         * { box-sizing: border-box; }
         html, body { height: 100%; margin: 0; }
         body { font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px;
-               color: var(--text); background: var(--bg); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+               color: var(--text); background: var(--bg); display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
         a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
         header { display: flex; align-items: center; gap: 20px; padding: 8px 24px; border-bottom: 1px solid var(--border); white-space: nowrap; }
         header .logo { flex: none; display: block; line-height: 0; } header .logo img { height: 72px; width: auto; display: block; }
@@ -28,6 +28,8 @@
         header .btns > * { font: inherit; font-size: 0.93em; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; line-height: 1.4; }
         header .btns > .ghost:hover { background: var(--panel); text-decoration: none; }
         header .btns > .solid { background: var(--accent); border-color: var(--accent); color: #fff; } header .btns > .solid:hover { filter: brightness(1.1); }
+        #citeBar { padding: 5px 24px; font-size: 0.86em; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--border); white-space: normal; line-height: 1.45; }
+        #citeBar b { color: var(--text); font-weight: 600; } #citeBar .ph { border-bottom: 1px dotted var(--muted); }
         main { display: grid; grid-template-columns: 440px 1fr; min-height: 0; }
         #left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
         .tabs { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
@@ -120,6 +122,8 @@
         </span>
     </div>
 </header>
+<div id="citeBar"><b>Cite:</b> Sadric, Pütz, Nauck, Hagenmeyer, Hellmann, Witthaut and Schäfer (2026), <i>Graph Machine Learning: An Opportunity for Power Systems</i>, <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">arXiv:2608.16494</a>.
+    <b>Atlas:</b> same authors (2026), <i>GML4PS Atlas</i>, version v2026.12, Zenodo, <span class="ph" title="Placeholder until the first Zenodo release">doi:10.5281/zenodo.XXXXXXX</span>. <a href="#" onclick="document.getElementById('citeDlg').showModal(); return false;">BibTeX</a></div>
 
 <main>
     <aside id="right">
@@ -1588,7 +1592,7 @@
         document.getElementById('yearMin').textContent = y0; document.getElementById('yearMax').textContent = y1;
         // growth rings: one sector per category, radius = publication year (centre = oldest), ring areas follow the number of papers so the density is even
         const cats = [...new Set(MAP.nodes.map(p => p.category))], N = MAP.nodes.length, cx = MAP.W / 2, cy = MAP.H / 2;
-        const Rmax = Math.max(120, Math.min(MAP.W / 2 - 120, MAP.H / 2 - 62)), R0 = 0.09 * Rmax, GAP = 0.05, WEDGE = 0.30;
+        const Rmax = Math.max(120, Math.min(MAP.W / 2 - 120, MAP.H / 2 - 82)), R0 = 0.09 * Rmax, GAP = 0.05, WEDGE = 0.30;
         const yrs = d3.range(y0, y1 + 1), cntY = y => MAP.nodes.filter(n => n.year === y).length, wY = yrs.map(y => cntY(y) + 0.03 * N), Wt = d3.sum(wY);
         let acc = 0; const rin = {}, rout = {};
         yrs.forEach((y, i) => { rin[y] = Math.sqrt(R0 * R0 + (Rmax * Rmax - R0 * R0) * acc / Wt); acc += wY[i]; rout[y] = Math.sqrt(R0 * R0 + (Rmax * Rmax - R0 * R0) * acc / Wt); });
