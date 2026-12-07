@@ -188,3 +188,4 @@
 2027,OpenEI residential and commercial load profiles,https://openei.org/datasets/dataset/,remove (library),duplicate of row 28 (OpenEI submission 153); link was cut off,2026-12-07
 2041,Zenodo 17567104,https://doi.org/10.5281/zenodo.17567104,remove (library),"Zenodo 17567104/17567105 is a finance paper (financial risk propagation with stability-aware GNNs), not power",2026-12-07
 2043,Zenodo 8127025,https://zenodo.org/record/8127025,remove (library),"Zenodo 8127025 resolves to the Gymnasium RL software record (records/23160138), not a power resource; redirect seen after slow load",2026-12-07
+2043,Gymnasium (standard interface for RL environments),https://zenodo.org/records/23160138,keep (library),kept by Martin (reverses the earlier removal): RL interface behind the RL environments; Zenodo API did not answer (The read operation timed out); record 23160138 seen in Chrome,2026-12-07
