@@ -77,6 +77,10 @@
         .paper a.t:hover { color: var(--accent); text-decoration: none; }
         .paper .m { color: var(--muted); font-size: 0.86em; }
         dialog { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; max-width: 640px; width: 92vw; }
+        #sugDlg label { display: block; margin: 9px 0 2px; font-weight: 600; font-size: 0.92em; } #sugDlg label span { font-weight: 400; color: var(--muted); }
+        #sugDlg input[type=text], #sugDlg select, #sugDlg textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+        #sugDlg textarea { resize: vertical; } #sugDlg .row { display: flex; gap: 10px; } #sugDlg .row > div { flex: 1; } #sugDlg details { margin-top: 10px; } #sugDlg summary { cursor: pointer; color: var(--accent); }
+        #sugDlg .kind { display: flex; gap: 16px; margin-bottom: 4px; } #sugDlg .kind label { font-weight: 400; margin: 0; } #sugDlg .hint { color: var(--muted); font-size: 0.88em; margin: 8px 0 0; }
         dialog::backdrop { background: rgba(0,0,0,0.25); }
         dialog pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px; overflow-x: auto; font-size: 0.82em; margin: 10px 0; }
         dialog button { font: inherit; color: var(--text); padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); cursor: pointer; margin-right: 8px; }
@@ -110,7 +114,7 @@
         <button type="button" onclick="document.getElementById('methodDlg').showModal()">Method</button>
         <button type="button" onclick="document.getElementById('citeDlg').showModal()">Cite</button>
         <a href="./DRACOS.csv" download>CSV</a>
-        <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/issues/new/choose" target="_blank" rel="noopener">Missing or wrongly sorted paper?</a>
+        <button type="button" onclick="openSuggest()">Missing or wrongly sorted paper?</button>
     </span>
 </header>
 
@@ -1243,6 +1247,22 @@
     <button type="button" onclick="this.closest('dialog').close()">Close</button>
 </dialog>
 
+<dialog id="sugDlg">
+    <h3 style="margin:0 0 6px">Missing or wrongly sorted paper</h3>
+    <div class="kind"><label><input type="radio" name="sugKind" value="missing" checked> Missing paper</label><label><input type="radio" name="sugKind" value="wrong"> Wrongly sorted paper</label></div>
+    <label>Title</label><input type="text" id="sugTitle">
+    <div class="row"><div><label>Authors <span>(optional)</span></label><input type="text" id="sugAuthors"></div><div><label>DOI or link <span>(optional if the title is exact)</span></label><input type="text" id="sugLink"></div></div>
+    <details id="sugProto"><summary>Fill in our protocol (optional)</summary>
+        <div id="sugCurrentBox"><label>Current category</label><select id="sugCurrent"></select></div>
+        <div class="row"><div><label>Proposed category</label><select id="sugCat"></select></div><div><label>Proposed subcategory</label><select id="sugSub"></select></div></div>
+        <label>Task of the graph model <span>(what does the graph model itself do? parts solved by other methods do not count)</span></label><textarea id="sugTask" rows="2"></textarea>
+        <label>Evidence <span>(sentence from the abstract or full text, with section or page)</span></label><textarea id="sugEvidence" rows="3"></textarea>
+        <label><input type="checkbox" id="sugGnn"> The paper uses a graph model for a power system application</label>
+    </details>
+    <p class="hint">The button opens a prefilled GitHub issue. You review the text there and submit it with your GitHub account.</p>
+    <button type="button" id="sugSend">Open issue on GitHub</button><button type="button" id="sugCopy">Copy text</button><button type="button" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
 <dialog id="citeDlg">
     <strong>How to cite</strong>
 <pre id="bibtex">@misc{sadric2026graph,
@@ -1390,6 +1410,39 @@
     document.querySelectorAll('.tab').forEach(t => t.onclick = () => showView(t.dataset.view));
     let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (chart) renderChart(S.view); }, 200); });
 
+
+
+    // ------------------------------------------------ suggest a paper: form to prefilled GitHub issue ------------------------------------------------
+    const SUG_SUBS = { 'Forecasting': ['Load', 'Wind', 'Solar/PV', 'Others'], 'Grid Topology & State': ['State estimation & monitoring', 'Power flow', 'Topology & parameter identification', 'Other'],
+        'Optimization & Control': ['Energy management & scheduling', 'OPF', 'Unit commitment', 'Other'],
+        'Stability & Reliability': ['Fault detection & localization', 'Stability assessment', 'Security & contingency assessment', 'Cascading failures', 'Resilience & restoration', 'Other'],
+        'Cybersecurity': ['False data injection', 'Intrusion detection', 'Other'], 'Data Management': ['Missing data & imputation', 'Knowledge graphs', 'Digital twins', 'Generation', 'Other'],
+        'Emerging Apps': ['Communication networks', 'Other'], 'Foundational & Surveys': ['Survey', 'Methodology', 'Datasets & benchmarks'] };
+    function openSuggest() {
+        const fill = (el, items, blank) => { el.innerHTML = ''; if (blank) el.add(new Option(blank, '')); items.forEach(i => el.add(new Option(i, i))); };
+        const cats = Object.keys(SUG_SUBS), sel = document.getElementById('sugCat');
+        if (!sel.options.length) { fill(sel, cats, 'not sure'); fill(document.getElementById('sugCurrent'), cats, 'not sure'); fill(document.getElementById('sugSub'), [], 'not sure'); }
+        document.getElementById('sugDlg').showModal(); syncSuggest();
+    }
+    function syncSuggest() {
+        const kind = document.querySelector('input[name=sugKind]:checked').value; document.getElementById('sugCurrentBox').style.display = kind === 'wrong' ? 'block' : 'none';
+    }
+    function suggestText() {
+        const v = id => document.getElementById(id).value.trim(), kind = document.querySelector('input[name=sugKind]:checked').value, rows = [];
+        rows.push('**Title:** ' + v('sugTitle')); if (v('sugAuthors')) rows.push('**Authors:** ' + v('sugAuthors')); if (v('sugLink')) rows.push('**DOI or link:** ' + v('sugLink'));
+        if (kind === 'wrong' && v('sugCurrent')) rows.push('**Current category:** ' + v('sugCurrent'));
+        if (v('sugCat')) rows.push('**Proposed category:** ' + v('sugCat')); if (v('sugSub')) rows.push('**Proposed subcategory:** ' + v('sugSub'));
+        if (v('sugTask')) rows.push('**Task of the graph model:** ' + v('sugTask')); if (v('sugEvidence')) rows.push('**Evidence:** ' + v('sugEvidence'));
+        if (document.getElementById('sugGnn').checked) rows.push('**Scope:** the paper uses a graph model for a power system application.');
+        return { title: (kind === 'wrong' ? 'Wrongly sorted: ' : 'Missing paper: ') + v('sugTitle'), body: rows.join('\n\n'), label: kind === 'wrong' ? 'wrong-category' : 'missing-paper' };
+    }
+    document.querySelectorAll('input[name=sugKind]').forEach(r => r.onchange = syncSuggest);
+    document.getElementById('sugCat').onchange = e => { const el = document.getElementById('sugSub'); el.innerHTML = ''; el.add(new Option('not sure', '')); (SUG_SUBS[e.target.value] || []).forEach(i => el.add(new Option(i, i))); };
+    document.getElementById('sugSend').onclick = () => {
+        if (!document.getElementById('sugTitle').value.trim()) { document.getElementById('sugTitle').focus(); return; }
+        const t = suggestText(); window.open('https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/issues/new?labels=' + encodeURIComponent(t.label) + '&title=' + encodeURIComponent(t.title) + '&body=' + encodeURIComponent(t.body), '_blank', 'noopener');
+    };
+    document.getElementById('sugCopy').onclick = e => { const t = suggestText(); navigator.clipboard.writeText(t.title + '\n\n' + t.body); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy text', 1500); };
 
     // ------------------------------------------------ trends: publications per subcategory and year ------------------------------------------------
     const TREND_SECTIONS = [
