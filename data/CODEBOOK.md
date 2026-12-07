@@ -1,6 +1,6 @@
 # GML4PS Atlas codebook (draft)
 
-Version v1.0.0. This file defines the eight categories and the subcategories of the GML4PS Atlas (Graph Machine Learning for Power Systems). Counts come from `papers.csv` (1081 papers). A paper that serves two categories carries two category tags, so the category counts add up to more than 1081 (58 papers carry two category tags).
+Version v1.0.0. This file defines the eight categories and the subcategories of the GML4PS Atlas (Graph Machine Learning for Power Systems). Counts come from `papers.csv` (1080 papers). A paper that serves two categories carries two category tags, so the category counts add up to more than 1080 (58 papers carry two category tags).
 
 ## Rule for assigning a category
 
@@ -29,12 +29,12 @@ Graph models that solve or accelerate optimization problems or learn control pol
 - Energy management & scheduling (68): energy management, demand response, EV and storage scheduling, microgrids, markets.
 - Other (69): network control such as voltage control, topology control, reconfiguration, restoration, emergency control, congestion, load shedding and expansion planning.
 
-### 4. Stability & Reliability (tag `#faults-reliability`, 302 papers)
+### 4. Stability & Reliability (tag `#faults-reliability`, 301 papers)
 Graph models that detect, assess or predict faults, instability, contingencies and failures.
 - Fault detection & localization (101): fault detection, classification and location, protection, islanding.
 - Stability assessment (77): transient, voltage, frequency and small-signal stability.
 - Security & contingency assessment (46): N-1 screening, risk and reliability evaluation.
-- Cascading failures (44): cascades, failure propagation, vulnerability and blackout risk.
+- Cascading failures (43): cascades, failure propagation, vulnerability and blackout risk.
 - Resilience & restoration (11): restoration, recovery and resilience decisions around extreme events.
 - Other (19): equipment condition, event classification, power quality.
 
@@ -62,7 +62,7 @@ Key (internal Zotero key), Item Type, Publication Year, Author, Title, Publicati
 
 ## Papers removed as out of scope
 
-During curation we removed 48 papers after reading them. We do not publish the list. The reasons are counted here.
+During curation we removed 49 papers after reading them. We do not publish the list. The reasons are counted here.
 
 | Reason | Papers |
 |---|---|
@@ -70,6 +70,6 @@ During curation we removed 48 papers after reading them. We do not publish the l
 | No graph machine learning (no learning on a graph, or the graph model is only mentioned) | 12 |
 | Conceptual paper without experiments or data | 7 |
 | Content could not be validated (unrelated reference lists, results from other fields, unfinished manuscript) | 6
-| Duplicate (preprint of a published paper in the collection) | 1 |
+| Duplicate (preprint of a published paper in the collection) | 2 |
 
 We did not rank papers by venue, citation count or impact.
