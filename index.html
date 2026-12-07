@@ -1405,7 +1405,7 @@
         document.getElementById('chartView').style.display = isMap || isHtml ? 'none' : 'block';
         document.getElementById('htmlView').style.display = isHtml ? 'block' : 'none';
         document.getElementById('mapTip').style.display = 'none';
-        if (isMap) { buildMap(MAP.edges || []); applyMapFilter(); } else if (v === 'trends') renderTrends(); else if (v === 'datasets') renderDatasets(); else renderChart(v);
+        if (isMap) { buildMap(MAP.edges || []); applyMapFilter(); startMapAnim(); } else if (v === 'trends') renderTrends(); else if (v === 'datasets') renderDatasets(); else renderChart(v);
     }
     document.querySelectorAll('.tab').forEach(t => t.onclick = () => showView(t.dataset.view));
     let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (chart) renderChart(S.view); }, 200); });
@@ -1529,7 +1529,7 @@
     }
 
     // ------------------------------------------------ map ------------------------------------------------
-    const MAP = { nodes: [], links: [], fields: [], t: d3.zoomIdentity, matched: null, hover: null, built: false, W: 0, H: 0, edges: [] };
+    const MAP = { nodes: [], links: [], fields: [], t: d3.zoomIdentity, matched: null, hover: null, built: false, W: 0, H: 0, edges: [], anim: 1 };
     const CATCOL = { 'Forecasting': '#0077BB', 'Grid Topology & State': '#009988', 'Optimization & Control': '#EE7733', 'Stability & Reliability': '#33BBEE', 'Cybersecurity': '#CC3311', 'Data Management': '#EE3377', 'Emerging Apps': '#228833', 'Foundational & Surveys': '#BBBBBB' };   // same hue per category as the paper (Tol vibrant here, Tol muted there)
     const hexA = (h, a) => { const c = d3.color(h); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')'; };
     const rampFn = () => d3.interpolateLab('#c3dcee', '#0b4f7c');       // one hue (the accent blue): oldest = faint, newest = strongest
@@ -1591,6 +1591,14 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMap);
     }
 
+    // the rings grow outward year by year when the map opens
+    function startMapAnim() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { MAP.anim = 1; return; }
+        const t0 = performance.now(); MAP.anim = 0; MAP.hover = null;
+        const step = now => { MAP.anim = Math.min(1, (now - t0) / 2400); drawMap(); if (MAP.anim < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+    }
+
     function drawMap() {
         if (!MAP.built || S.view !== 'map') return;
         const canvas = document.getElementById('mapCanvas'), ctx = canvas.getContext('2d'), dpr = window.devicePixelRatio || 1, k = MAP.t.k;
@@ -1599,18 +1607,22 @@
         const on = n => !MAP.matched || MAP.matched.has(n), h = MAP.hover && MAP.hover.x !== undefined ? MAP.hover : null;
         const nb = new Set(); if (h) MAP.links.forEach(l => { if (l.target === h) nb.add(l.source); });
         // 1. rings and sectors
-        const G = MAP.rings, CAT = css('--border'); ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(120,120,120,0.22)';
+        const G = MAP.rings, CAT = css('--border'); ctx.globalAlpha = Math.min(1, MAP.anim * 3); ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(120,120,120,0.22)';
         G.yrs.forEach(y => { ctx.beginPath(); ctx.arc(G.cx, G.cy, G.rout[y], 0, 2 * Math.PI); ctx.stroke(); });
         MAP.sectors.forEach(f => { ctx.fillStyle = hexA(CATCOL[f.cat] || '#888888', 0.07); ctx.beginPath(); ctx.arc(G.cx, G.cy, G.Rmax, f.a0, f.a1); ctx.arc(G.cx, G.cy, G.R0, f.a1, f.a0, true); ctx.closePath(); ctx.fill(); });
         ctx.fillStyle = css('--muted'); ctx.font = (10.5 / k) + 'px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         G.yrs.forEach(y => { if (y % 2 === 0 || y === G.yrs[G.yrs.length - 1]) { const r = (G.rin[y] + G.rout[y]) / 2, t = -Math.PI / 2 + G.WEDGE / 2; ctx.fillText(y, G.cx + r * Math.cos(t), G.cy + r * Math.sin(t)); } });
+        ctx.globalAlpha = 1;
         // 2. citation lines of the hovered paper, UNDER the dots
         if (h) { ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(70,70,70,0.40)'; ctx.beginPath();
             nb.forEach(n => { ctx.moveTo(n.x, n.y); ctx.lineTo(h.x, h.y); }); ctx.stroke(); }
         // 3. dots (with a hover: only the hovered paper and the papers citing it stay strong)
+        const A = MAP.anim, y0a = G.yrs[0], span = Math.max(1, G.yrs[G.yrs.length - 1] - y0a);
         MAP.nodes.slice().sort((a, b) => b.cites - a.cites).forEach(n => {
-            ctx.globalAlpha = h ? (n === h || nb.has(n) ? 0.97 : 0.22) : (on(n) ? 0.95 : 0.07);
-            ctx.beginPath(); ctx.arc(n.x, n.y, radius(n), 0, 2 * Math.PI); ctx.fillStyle = CATCOL[n.category] || '#888888'; ctx.fill();
+            let e = 1; if (A < 1) { const tn = (n.yy - y0a) / span * 0.62 + ((n.key.charCodeAt(0) * 7 + n.key.charCodeAt(1)) % 10) / 100, q = Math.max(0, Math.min(1, (A - tn) / 0.3)); if (q <= 0) return; e = 1 - Math.pow(1 - q, 3); }
+            const px = e < 1 ? G.cx + (n.x - G.cx) * e : n.x, py = e < 1 ? G.cy + (n.y - G.cy) * e : n.y;
+            ctx.globalAlpha = (h ? (n === h || nb.has(n) ? 0.97 : 0.22) : (on(n) ? 0.95 : 0.07)) * Math.min(1, e * 1.6);
+            ctx.beginPath(); ctx.arc(px, py, radius(n) * (0.4 + 0.6 * e), 0, 2 * Math.PI); ctx.fillStyle = CATCOL[n.category] || '#888888'; ctx.fill();
             ctx.lineWidth = 0.7 / k; ctx.strokeStyle = css('--bg'); ctx.stroke(); });
         ctx.globalAlpha = 1;
         if (h) { ctx.strokeStyle = css('--text'); ctx.lineWidth = 1.3 / k;
@@ -1618,16 +1630,18 @@
             ctx.lineWidth = 2.2 / k; ctx.beginPath(); ctx.arc(h.x, h.y, radius(h) + 2.2, 0, 2 * Math.PI); ctx.stroke(); }
         // 4. category names around the rings
         ctx.lineJoin = 'round'; const TXT = css('--text'), MUT = css('--muted'), BG = css('--bg');
+        ctx.globalAlpha = Math.max(0, Math.min(1, (MAP.anim - 0.45) * 3));
         const labs = MAP.sectors.map(f => { const t = (f.a0 + f.a1) / 2, r = G.Rmax + 16; return { f, right: Math.cos(t) >= 0, x: G.cx + r * Math.cos(t), y: G.cy + r * Math.sin(t) }; });
         [true, false].forEach(side => { const L = labs.filter(l => l.right === side).sort((a, b) => b.y - a.y); for (let i = 1; i < L.length; i++) if (L[i - 1].y - L[i].y < 36) L[i].y = L[i - 1].y - 36; });
         labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
             ctx.font = '600 14px "Source Sans 3", sans-serif'; ctx.fillStyle = CATCOL[l.f.cat] || TXT; ctx.fillText(l.f.cat, l.x, l.y);
             ctx.font = '12px "Source Sans 3", sans-serif'; ctx.fillStyle = MUT; ctx.fillText(l.f.n + ' papers', l.x, l.y + 15); });
-        ctx.textBaseline = 'alphabetic';
+        ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
         ctx.restore();
     }
 
     function onMapMove(ev) {
+        if (MAP.anim < 1) return;
         const rect = ev.target.getBoundingClientRect(), mx = (ev.clientX - rect.left - MAP.t.x) / MAP.t.k, my = (ev.clientY - rect.top - MAP.t.y) / MAP.t.k;
         let best = null, bd = 1e9;
         MAP.nodes.forEach(n => { if (MAP.matched && !MAP.matched.has(n)) return; const d = Math.hypot(n.x - mx, n.y - my); if (d < radius(n) + 2 && d < bd) { bd = d; best = n; } });
