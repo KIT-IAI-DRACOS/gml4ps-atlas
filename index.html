@@ -143,7 +143,7 @@
             <button class="tab" data-view="share">Categories</button>
             <button class="tab" data-view="trends">Trends</button>
             <button class="tab" data-view="years">Publication types</button>
-            <button class="tab" data-view="datasets">Resources</button>
+            <button class="tab" data-view="datasets">Public resources</button>
         </div>
         <div id="view">
             <div id="loading">Loading…</div>
@@ -1555,7 +1555,10 @@
     let datasetRows = null;
     function renderDatasets() {
         const host = document.getElementById('htmlView');
-        const draw = rows => {
+        const draw = all => {
+            // only what anyone can download: a web link is given and the link check did not find it dead or empty
+            const hasLink = r => ['link', 'code_link', 'weights_link'].some(k => /^https?:/.test(((r[k] || '').split(' ; ')[0] || '').trim()));
+            const rows = all.filter(r => hasLink(r) && !/dead|empty/.test(r.link_status || ''));
             host.innerHTML = '';
             const av = document.createElement('div'); host.appendChild(av); renderAvailability(av);
             const src = document.createElement('div'); host.appendChild(src);
@@ -1564,7 +1567,7 @@
                 const wrap = document.createElement('div'); wrap.innerHTML = '<p class="note">Number of papers that name the source, from the second reading of the data statements (approximate, one paper counts once per source).</p>';
                 const t = document.createElement('table'); t.style.maxWidth = '560px'; t.innerHTML = '<tr><th>Source</th><th>Papers</th></tr>' + d.map(r => '<tr><td>' + r.source + '</td><td>' + r.papers + '</td></tr>').join(''); wrap.appendChild(t);
                 src.appendChild(wrap); foldable(src, 'Show most used public data sources', wrap); src.appendChild(wrap); } });
-            const h = document.createElement('h3'); h.textContent = 'Datasets, code and model weights'; host.appendChild(h);
+            const h = document.createElement('h3'); h.textContent = 'Public datasets, code and model weights'; host.appendChild(h);
             const n = document.createElement('p'); n.className = 'note'; host.appendChild(n);
             const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:10px;margin:6px 0'; host.appendChild(bar);
             const q = document.createElement('input'); q.type = 'text'; q.placeholder = 'Filter by name or area'; q.style.cssText = 'flex:1;max-width:340px;font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
@@ -1589,7 +1592,7 @@
             const fill = () => {
                 const f = q.value.trim().toLowerCase(), k = ty.value;
                 const sel = rows.filter(r => (k === 'all types' || (r.type || 'dataset').includes(k)) && (!f || [r.name, r.tasks, r.platform].join(' ').toLowerCase().includes(f)));
-                n.innerHTML = sel.length + ' of ' + rows.length + ' rows. Types: D dataset, B benchmark, G generator, T toolkit, C code, W weights. The first ' + nCur + ' are curated datasets, benchmarks, generators, toolkits and model sets that pass our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md#curated-resources-datasets-benchmarks-toolkits-inclusion-rule" target="_blank" rel="noopener">inclusion rule</a>. The others are the code, datasets and weights that the surveyed papers release (from our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">availability survey</a>, links checked by request). "unchecked" marks a field that is not verified yet and "-" means there is none. Full table: <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.';
+                n.innerHTML = sel.length + ' of ' + rows.length + ' public resources (without a public link a resource is not listed). Types: D dataset, B benchmark, G generator, T toolkit, C code, W weights. The first ' + nCur + ' are curated datasets, benchmarks, generators, toolkits and model sets that pass our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md#curated-resources-datasets-benchmarks-toolkits-inclusion-rule" target="_blank" rel="noopener">inclusion rule</a>. The others are the code, datasets and weights that the surveyed papers release (from our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">availability survey</a>, links checked by request). "unchecked" marks a field that is not verified yet and "-" means there is none. Full table: <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.';
                 if (sortKey) sel.sort((a, b) => { const x = (a[sortKey] || '').trim(), y = (b[sortKey] || '').trim(); const ux = !x || x === 'unchecked', uy = !y || y === 'unchecked'; if (ux !== uy) return ux ? 1 : -1;
                     return sortKey === 'year' ? (parseInt(x) - parseInt(y)) * sortDir : x.localeCompare(y, undefined, { numeric: true }) * sortDir; });
                 t.innerHTML = ''; const hr = t.insertRow();
