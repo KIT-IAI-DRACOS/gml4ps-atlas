@@ -1285,7 +1285,7 @@
     };
     // Paul Tol "vibrant" for screens
     const TOL = ['#0077BB', '#EE7733', '#009988', '#CC3311', '#33BBEE', '#EE3377', '#BBBBBB'];
-    const TREND_YEARS = [2021, 2022, 2023, 2024, 2025];
+    const TREND_YEARS = [2022, 2023, 2024, 2025, 2026];
     const TRENDS = {
         'Reinforcement Learning': /\breinforcement[\s-]?learn|\bRL\b/i,
         'Physics-Informed Neural Networks': /physics[\s-]inform|physics[\s-]guid|physics[\s-]constrain|physics[\s-]embed|physics[\s-]aware|physics[\s-]bas|\bPINN\b/i,
@@ -1458,8 +1458,20 @@
         trendCharts.forEach(c => c.destroy()); trendCharts = [];
         const host = document.getElementById('htmlView'); host.innerHTML = '';
         const note = document.createElement('p'); note.className = 'note';
-        note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars.'; host.appendChild(note);
+        note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars. Method shares are listed first.'; host.appendChild(note);
         const bin = y => y <= 2020 ? 0 : y - 2020;
+        {   // cross-cutting methods: share of the papers of each year whose title names the method
+            const h = document.createElement('h3'); h.textContent = 'Methods over time'; host.appendChild(h);
+            const sub = document.createElement('p'); sub.className = 'note'; sub.textContent = 'Share of the papers of each year whose title names reinforcement learning, physics-informed methods or explainability. Years before 2022 have too few papers, and 2026 is a partial year.'; host.appendChild(sub);
+            const box = document.createElement('div'); box.style.maxWidth = '860px'; host.appendChild(box);
+            const tot = {}; TREND_YEARS.forEach(y => tot[y] = rawPapers.filter(p => p.year === y).length);
+            const c = new ApexCharts(box, { chart: { type: 'line', height: 250, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
+                stroke: { width: 3, curve: 'straight' }, markers: { size: 4 }, dataLabels: { enabled: false }, grid: { borderColor: css('--border') }, legend: { position: 'bottom', fontSize: '12px' },
+                series: Object.entries(TRENDS).map(([name, re]) => ({ name, data: TREND_YEARS.map(y => tot[y] ? +(100 * rawPapers.filter(p => p.year === y && re.test(p.title)).length / tot[y]).toFixed(1) : 0) })),
+                xaxis: { categories: TREND_YEARS, labels: { style: { fontSize: '11px' } } }, yaxis: { min: 0, title: { text: 'Share of annual publications (%)', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' }, formatter: x => x.toFixed(0) } },
+                colors: [TOL[0], TOL[1], TOL[2]], tooltip: { y: { formatter: x => x.toFixed(1) + '%' } } });
+            c.render(); trendCharts.push(c);
+        }
         TREND_SECTIONS.forEach(([cat, tag, col, subs]) => {
             const cnt = subs.map(sub => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.tags.includes(tag) && p.subs.includes(sub)) a[bin(p.year)]++; }); return a; });
             const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.color(col).brighter(1.6).formatHex(), d3.color(col).darker(0.8).formatHex());
