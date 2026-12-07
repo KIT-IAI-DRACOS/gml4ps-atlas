@@ -59,3 +59,15 @@ The curated list of the Resources tab holds a resource only if all of the follow
 Candidates come from two searches: (a) the papers of the Atlas that release their own data or carry a dataset keyword in the title, and (b) a web search outside the library (Google, Google Scholar, Hugging Face, GitHub, Zenodo, arXiv) with at least these queries: power system graph neural network dataset, power grid benchmark machine learning, AC OPF dataset, power flow dataset, cascading failure dataset, synthetic grid generator, power grid simulation environment. Every candidate gets a verdict (include or exclude) with the reason, and the exclusions are kept in `data/resources_excluded.csv`.
 
 How criterion 1 is read for papers of the Atlas: a release passes when the paper offers its data, generator or trained models as a contribution for others (abstract, contributions or highlights say so) or when the data sits in its own citable data archive (Zenodo, figshare, ORNL Constellation). A code repository that only holds what is needed to rerun the paper does not pass. The verdicts with quotes are in `data/resources_review_library.json` and `data/resources_discovery_external.json`, and the sources of the table values are in `data/resources_sources.json`.
+
+## Types of resources (badges on the page and wording in the paper)
+| Badge | Type | Definition | Test |
+|---|---|---|---|
+| D | Dataset | Downloadable data files to train or evaluate on, such as grids, scenarios, time series or waveforms | Can you open files that hold data? |
+| B | Benchmark | A defined evaluation with tasks, splits, metrics and usually baselines, maybe with a leaderboard | Is there a protocol that makes results comparable? |
+| G | Generator | Code that creates data or scenarios on demand | Can you produce new data with it? |
+| T | Toolkit | Software to simulate or work with grids, including simulators, RL environments and libraries | Do you run it rather than read data from it? |
+| C | Code | The repository of one paper that only reproduces its experiments | Is it the code of a single paper? |
+| W | Weights | Trained model files | Can you load a checkpoint? |
+
+A resource can have several badges. A benchmark that ships its data is D and B. A benchmark that uses data of others is B. An environment is T.
