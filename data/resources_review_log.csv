@@ -228,3 +228,4 @@
 0,Distribution-Aware Graph Representation Learning for Transient Stability Assessment of Power System,,audit-change,graph class other -> grid data,2026-12-07
 0,Fault localization method for power distribution systems based on gated graph neural networks,,audit-change,graph class other -> grid data,2026-12-07
 0,Missing Data Recovery in Large Power Systems Using Network Embedding,,audit-change,graph class other -> grid data,2026-12-07
+0,(graph audit),,audit,10 code-only rows set back to other: a few data files in a paper repo do not make the paper a grid data resource,2026-12-07
