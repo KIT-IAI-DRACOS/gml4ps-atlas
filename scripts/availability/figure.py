@@ -8,7 +8,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--csv", default=str(ROOT / "dat
 R = [r for r in csv.DictReader(open(a.csv, encoding="utf-8-sig")) if r["code_level"] != "unchecked"]
 N = len(R)
 ROWS = [("Code", "code_level", [("C3", "public link", "117733"), ("C2", "link dead", "DDCC77"), ("C1", "on request or planned", "CC6677"), ("C0", "not mentioned", "BBBBBB")]),
-        ("Data", "data_level", [("D4", "public link", "117733"), ("D3", "public third-party source", "44AA99"), ("D2", "link dead", "DDCC77"), ("D1", "on request or restricted", "CC6677"), ("D0", "not mentioned", "BBBBBB")]),
+        ("Data", "data_level", [("D4", "public link", "117733"), ("D3", "public third-party dataset", "44AA99"), ("D5", "standard test grid, data simulated", "88CCEE"), ("D2", "link dead", "DDCC77"), ("D1", "on request or restricted", "CC6677"), ("D0", "not mentioned", "BBBBBB")]),
         ("Weights", "weights_level", [("W1", "public link", "117733"), ("W0", "not mentioned", "BBBBBB")])]
 summary = {"papers": N, "rows": {}}
 W = 13.0
@@ -37,8 +37,8 @@ for _, _, segs in ROWS:
     for _, lab, c in segs: seen.setdefault(lab if lab != "link dead" else "link dead", c)
 order = ["public link", "public third-party source", "on request or restricted", "on request or planned", "link dead", "not mentioned"]
 cl = {"public link": "117733", "public third-party source": "44AA99", "on request or restricted": "CC6677", "on request or planned": "CC6677", "link dead": "DDCC77", "not mentioned": "BBBBBB"}
-items = [("public link", "117733"), ("public third-party source (data)", "44AA99"), ("on request, restricted or planned", "CC6677"), ("link dead", "DDCC77"), ("not mentioned", "BBBBBB")]
-pos = [(0, 0), (2.0, 0), (7.4, 0), (0, 0.5), (3.0, 0.5)]
+items = [("public link", "117733"), ("public third-party dataset", "44AA99"), ("standard test grid, data simulated", "88CCEE"), ("on request, restricted or planned", "CC6677"), ("link dead", "DDCC77"), ("not mentioned", "BBBBBB")]
+pos = [(0, 0), (2.0, 0), (6.4, 0), (0, 0.5), (6.2, 0.5), (9.2, 0.5)]
 for (lab, c), (x0, dy) in zip(items, pos):
     L.append(f"\\fill[av{c}] ({x0},{ly+dy}) rectangle ({x0+0.3},{ly+dy+0.3}); \\node[anchor=west,font=\\footnotesize] at ({x0+0.4},{ly+dy+0.15}) {{{lab}}};")
 L += ["\\end{tikzpicture}", "\\end{document}"]
@@ -46,7 +46,7 @@ out = Path(a.out); out.mkdir(parents=True, exist_ok=True); f = out / "availabili
 import collections
 bc = collections.defaultdict(lambda: collections.Counter())
 for r in R:
-    c = bc[r["Category"]]; c["papers"] += 1; c["code_public"] += r["code_level"] == "C3"; c["data_own"] += r["data_level"] == "D4"; c["data_third_party"] += r["data_level"] == "D3"
+    c = bc[r["Category"]]; c["papers"] += 1; c["code_public"] += r["code_level"] == "C3"; c["data_own"] += r["data_level"] == "D4"; c["data_third_party"] += r["data_level"] == "D3"; c["data_test_grid"] += r["data_level"] == "D5"
     c["data_restricted"] += r["data_level"] == "D1"; c["weights_public"] += r["weights_level"] == "W1"
 summary["by_category"] = {k: dict(v) for k, v in bc.items()}
 (ROOT / "data/availability_summary.json").write_text(json.dumps(summary, indent=1))

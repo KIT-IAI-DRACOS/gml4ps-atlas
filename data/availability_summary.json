@@ -9,10 +9,11 @@
   },
   "Data": {
    "public link": 44,
-   "public third-party source": 534,
+   "public third-party dataset": 212,
+   "standard test grid, data simulated": 315,
    "link dead": 2,
    "on request or restricted": 207,
-   "not mentioned": 284
+   "not mentioned": 291
   },
   "Weights": {
    "public link": 10,
@@ -24,7 +25,8 @@
    "papers": 294,
    "code_public": 28,
    "data_own": 23,
-   "data_third_party": 149,
+   "data_third_party": 41,
+   "data_test_grid": 107,
    "data_restricted": 57,
    "weights_public": 3
   },
@@ -32,7 +34,8 @@
    "papers": 147,
    "code_public": 10,
    "data_own": 6,
-   "data_third_party": 84,
+   "data_third_party": 12,
+   "data_test_grid": 71,
    "data_restricted": 25,
    "weights_public": 2
   },
@@ -40,7 +43,8 @@
    "papers": 29,
    "code_public": 0,
    "data_own": 0,
-   "data_third_party": 6,
+   "data_third_party": 2,
+   "data_test_grid": 4,
    "data_restricted": 7,
    "weights_public": 0
   },
@@ -48,7 +52,8 @@
    "papers": 244,
    "code_public": 12,
    "data_own": 3,
-   "data_third_party": 92,
+   "data_third_party": 82,
+   "data_test_grid": 6,
    "data_restricted": 61,
    "weights_public": 1
   },
@@ -56,7 +61,8 @@
    "papers": 206,
    "code_public": 20,
    "data_own": 7,
-   "data_third_party": 123,
+   "data_third_party": 31,
+   "data_test_grid": 92,
    "data_restricted": 29,
    "weights_public": 3
   },
@@ -64,7 +70,8 @@
    "papers": 35,
    "code_public": 3,
    "data_own": 1,
-   "data_third_party": 10,
+   "data_third_party": 6,
+   "data_test_grid": 4,
    "data_restricted": 12,
    "weights_public": 0
   },
@@ -72,7 +79,8 @@
    "papers": 17,
    "code_public": 4,
    "data_own": 1,
-   "data_third_party": 8,
+   "data_third_party": 3,
+   "data_test_grid": 4,
    "data_restricted": 2,
    "weights_public": 1
   },
@@ -80,19 +88,10 @@
    "papers": 99,
    "code_public": 4,
    "data_own": 3,
-   "data_third_party": 62,
+   "data_third_party": 35,
+   "data_test_grid": 27,
    "data_restricted": 14,
    "weights_public": 0
   }
- },
- "second_reader": {
-  "fresh_sample": 60,
-  "agreement": {
-   "code": 0.97,
-   "data": 0.77,
-   "weights": 1.0
-  },
-  "reviewed_papers": 245,
-  "note": "Second reader is an AI model (Claude) reading full texts independently; its decisions replace the first verdict on the 245 reviewed papers. 145 papers carry the first-version prompt verdicts because the daily quota of the local model ran out."
  }
 }

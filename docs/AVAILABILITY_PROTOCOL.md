@@ -17,7 +17,8 @@ Code (what the paper's own method needs to run)
 
 Data
 - `D4` the paper releases its own dataset and the link answers.
-- `D3` the paper uses only public third-party data and names the source (for example IEEE test cases, ERCOT, NREL, PecanStreet, a named benchmark).
+- `D3` the paper uses a public third-party dataset with a named source (for example ERCOT, NREL, PecanStreet, a named benchmark dataset).
+- `D5` the paper only uses a standard test grid (IEEE bus systems, MATPOWER or pandapower cases, SimBench grids) and simulates the data itself. These give the topology and parameters, not a dataset, so they do not count as public data. Set from the source names by a rule, not by a second reading.
 - `D2` link given but dead or empty.
 - `D1` on request or restricted (utility data, NDA).
 - `D0` no statement.

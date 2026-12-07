@@ -10,6 +10,7 @@ for l in open(sys.argv[3]):
     if l.strip(): r = json.loads(l); L[r["url"]] = r
 M = json.load(open(sys.argv[sys.argv.index("--manual") + 1])) if "--manual" in sys.argv else {}   # manual decisions: {key: {code_url:..., code_status:..., note:...}}
 norm = lambda u: (u or "").replace("\\_", "_").replace("\xad", "").replace(" ", "").rstrip(".,;:)")
+TESTS = re.compile(r"ieee|matpower|pglib|power grid lib|\\bbus\\b|bus system|case\\d|pandapower|simbench|texas|activsg|cigre|nordic|new england|\\brts\\b|kundur|wecc|polish|pegase|synthetic|simulat|opendss|test (?:system|feeder|case)|feeder|grid2op|l2rpn", re.I)
 papers = list(csv.DictReader(open(ROOT / "DRACOS.csv", encoding="utf-8-sig")))
 CATS = {'#forecasting': 'Forecasting', '#grid-analysis': 'Grid Topology & State', '#optimization-control': 'Optimization & Control', '#faults-reliability': 'Stability & Reliability', '#cybersecurity': 'Cybersecurity', '#data-management': 'Data Management', '#survey': 'Foundational & Surveys', '#datasets': 'Foundational & Surveys', '#methodology': 'Foundational & Surveys', '#emerging-apps': 'Emerging Apps'}
 def status(u):
@@ -25,6 +26,9 @@ for p in papers:
     if k not in E or not E[k].get("md"): out.update({"code_level": "unchecked", "data_level": "unchecked", "weights_level": "unchecked", "checked_by": "no full text"}); rows.append(out); continue
     for kind, lvl_key, url_key, pre in (("code", "code", "code_url", "C"), ("data", "data", "data_url", "D"), ("weights", "weights", "weights_url", "W")):
         lvl = m.get(f"{kind}_level") or c.get(lvl_key) or ("W0" if kind == "weights" else pre + "0"); url = norm(m.get(url_key) or c.get(url_key)); st, r = status(url) if url else ("", {})
+        if kind == "data" and lvl == "D3":   # standard test grids give topology and parameters only, the data is simulated by the authors: not a public dataset
+            srcs = [x.strip() for x in (c.get("data_sources") or []) if x.strip()]
+            lvl = "D0" if not srcs else ("D5" if all(TESTS.search(x) for x in srcs) else "D3")
         if lvl in ("C3", "D4", "W1") and not re.match(r"https?://|(?:www\\.)?(?:github|gitlab)\\.com", url or "", re.I):
             lvl = {"C": "C1", "D": "D0", "W": "W0"}[pre]; url = ""; out["evidence"] = (out.get("evidence") or "") + f" [{kind}: no usable URL]"
         if url and lvl in ("C3", "D4", "W1"):
