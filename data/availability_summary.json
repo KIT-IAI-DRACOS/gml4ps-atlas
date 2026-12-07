@@ -2,17 +2,17 @@
  "papers": 1071,
  "rows": {
   "Code": {
-   "public link": 80,
+   "public link": 81,
    "link dead": 12,
-   "on request or planned": 20,
+   "on request or planned": 19,
    "not mentioned": 959
   },
   "Data": {
-   "public link": 42,
+   "public link": 44,
    "public third-party source": 534,
    "link dead": 2,
-   "on request or restricted": 208,
-   "not mentioned": 285
+   "on request or restricted": 207,
+   "not mentioned": 284
   },
   "Weights": {
    "public link": 10,
@@ -22,10 +22,10 @@
  "by_category": {
   "Stability & Reliability": {
    "papers": 294,
-   "code_public": 27,
-   "data_own": 22,
-   "data_third_party": 148,
-   "data_restricted": 58,
+   "code_public": 28,
+   "data_own": 23,
+   "data_third_party": 149,
+   "data_restricted": 57,
    "weights_public": 3
   },
   "Grid Topology & State": {
@@ -40,7 +40,7 @@
    "papers": 29,
    "code_public": 0,
    "data_own": 0,
-   "data_third_party": 7,
+   "data_third_party": 6,
    "data_restricted": 7,
    "weights_public": 0
   },
@@ -48,16 +48,16 @@
    "papers": 244,
    "code_public": 12,
    "data_own": 3,
-   "data_third_party": 91,
-   "data_restricted": 63,
+   "data_third_party": 92,
+   "data_restricted": 61,
    "weights_public": 1
   },
   "Optimization & Control": {
    "papers": 206,
    "code_public": 20,
    "data_own": 7,
-   "data_third_party": 124,
-   "data_restricted": 27,
+   "data_third_party": 123,
+   "data_restricted": 29,
    "weights_public": 3
   },
   "Data Management": {
@@ -79,10 +79,20 @@
   "Cybersecurity": {
    "papers": 99,
    "code_public": 4,
-   "data_own": 2,
+   "data_own": 3,
    "data_third_party": 62,
    "data_restricted": 14,
    "weights_public": 0
   }
+ },
+ "second_reader": {
+  "fresh_sample": 60,
+  "agreement": {
+   "code": 0.97,
+   "data": 0.77,
+   "weights": 1.0
+  },
+  "reviewed_papers": 245,
+  "note": "Second reader is an AI model (Claude) reading full texts independently; its decisions replace the first verdict on the 245 reviewed papers. 145 papers carry the first-version prompt verdicts because the daily quota of the local model ran out."
  }
 }
