@@ -1355,8 +1355,10 @@
             div.appendChild(head);
             if (S.openCat === cat) {
                 const body = document.createElement('div'); body.className = 'cat-body';
-                const subCount = d3.rollup(list.flatMap(p => p.subs.map(x => [x, p])), v => v.length, x => x[0]);
-                const subNames = [...subCount.entries()].sort((a, b) => (a[0] === 'Other' || a[0] === 'Others') - (b[0] === 'Other' || b[0] === 'Others') || b[1] - a[1]);
+                const defs = SUBTAGS[cat];
+                const subCount = defs ? new Map(defs.map(([name, tag]) => [name, m.filter(p => p.stags.includes(tag)).length])) : d3.rollup(list.flatMap(p => p.subs.map(x => [x, p])), v => v.length, x => x[0]);
+                const subNames = [...subCount.entries()].filter(e => e[1] > 0 || !searching).sort((a, b) => (a[0] === 'Other' || a[0] === 'Others') - (b[0] === 'Other' || b[0] === 'Others') || b[1] - a[1]);
+                const subList = name => (defs ? m.filter(p => inSub(p, cat, name)) : list.filter(p => p.subs.includes(name))).sort(S.sort === 'cites' ? (a, b) => b.cites - a.cites || b.year - a.year : (a, b) => b.year - a.year || b.cites - a.cites);
                 const addPaper = (p, host) => {
                     const row = document.createElement('div'); row.className = 'paper';
                     const a = document.createElement('a'); a.className = 't'; a.textContent = p.title; if (p.url) { a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; }
@@ -1370,10 +1372,10 @@
                     subNames.forEach(([name]) => {
                         const sub = document.createElement('div'); sub.className = 'subcat' + (S.openSub === name ? ' open' : '');
                         const h = document.createElement('div'); h.className = 'subcat-head'; h.innerHTML = '<span class="sname"></span><span class="n"></span>';
-                        h.firstChild.textContent = name; h.lastChild.textContent = list.filter(p => p.subs.includes(name)).length;
+                        h.firstChild.textContent = name; h.lastChild.textContent = subList(name).length;
                         h.onclick = () => { S.openSub = S.openSub === name ? null : name; renderPanel(); applyMapFilter(); };
                         sub.appendChild(h);
-                        if (S.openSub === name) { const sb = document.createElement('div'); sb.className = 'subcat-body'; list.filter(p => p.subs.includes(name)).forEach(p => addPaper(p, sb)); sub.appendChild(sb); }
+                        if (S.openSub === name) { const sb = document.createElement('div'); sb.className = 'subcat-body'; subList(name).forEach(p => addPaper(p, sb)); sub.appendChild(sb); }
                         body.appendChild(sub);
                     });
                 } else list.forEach(p => addPaper(p, body));
@@ -1386,7 +1388,7 @@
 
     function applyMapFilter() {
         const m = matches(), searching = S.q.trim() !== '';
-        const set = S.openCat ? m.filter(p => p.category === S.openCat && (!S.openSub || p.subs.includes(S.openSub))) : (searching ? m : null);
+        const set = S.openCat ? (S.openSub && SUBTAGS[S.openCat] ? m.filter(p => inSub(p, S.openCat, S.openSub)) : m.filter(p => p.category === S.openCat && (!S.openSub || p.subs.includes(S.openSub)))) : (searching ? m : null);
         MAP.matched = set ? new Set(set) : null; drawMap();
     }
 
@@ -1452,6 +1454,12 @@
         ['Stability & Reliability', '#33BBEE', [['Fault detection & localization', '#sr-fault'], ['Stability assessment', '#sr-stability'], ['Security & contingency assessment', '#sr-security'], ['Cascading failures', '#sr-cascade'], ['Resilience & restoration', '#sr-resilience'], ['Other', '#sr-other']]],
         ['Cybersecurity', '#CC3311', [['False data injection', '#cy-fdia'], ['Intrusion detection', '#cy-intrusion'], ['Other', '#cy-other']]]
     ];
+    // subcategories of every category with their tags: the side panel uses the same tags as the figures
+    const SUBTAGS = Object.fromEntries(TREND_SECTIONS.map(([cat, , defs]) => [cat, defs]));
+    SUBTAGS['Data Management'] = [['Missing data & imputation', '#dm-impute'], ['Knowledge graphs', '#dm-kg'], ['Digital twins', '#dm-twin'], ['Generation', '#dm-generation'], ['Other', '#dm-other']];
+    SUBTAGS['Emerging Apps'] = [['Communication networks', '#ea-comm'], ['Other', '#ea-other']];
+    const subTag = (cat, name) => ((SUBTAGS[cat] || []).find(d => d[0] === name) || [])[1];
+    const inSub = (p, cat, name) => { const t = subTag(cat, name); return t ? p.stags.includes(t) : p.subs.includes(name); };
     const BIN_LABELS = ['≤2020', '2021', '2022', '2023', '2024', '2025', '2026'];
     let trendCharts = [];
     function renderTrends() {
