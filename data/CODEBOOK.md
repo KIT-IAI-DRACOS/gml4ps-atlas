@@ -34,9 +34,9 @@ Graph models that detect, assess or predict faults, instability, contingencies a
 - Fault detection & localization (101): fault detection, classification and location, protection, islanding.
 - Stability assessment (77): transient, voltage, frequency and small-signal stability.
 - Security & contingency assessment (46): N-1 screening, risk and reliability evaluation.
-- Cascading failures (46): cascades, failure propagation, vulnerability and blackout risk.
+- Cascading failures (45): cascades, failure propagation, vulnerability and blackout risk.
 - Resilience & restoration (11): restoration, recovery and resilience decisions around extreme events.
-- Other (18): equipment condition, event classification, power quality.
+- Other (19): equipment condition, event classification, power quality.
 
 ### 5. Cybersecurity (tag `#cybersecurity`, 105 papers)
 Split by what the detector reads.
