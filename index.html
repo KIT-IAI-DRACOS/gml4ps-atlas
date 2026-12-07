@@ -1560,13 +1560,6 @@
             const hasLink = r => ['link', 'code_link', 'weights_link'].some(k => /^https?:/.test(((r[k] || '').split(' ; ')[0] || '').trim()));
             const rows = all.filter(r => hasLink(r) && !/dead|empty/.test(r.link_status || ''));
             host.innerHTML = '';
-            const av = document.createElement('div'); host.appendChild(av); renderAvailability(av);
-            const src = document.createElement('div'); host.appendChild(src);
-            Papa.parse('./data/named_data_sources.csv', { download: true, header: true, skipEmptyLines: true, complete: res => {
-                const d = res.data.filter(r => r.source).slice(0, 14); if (!d.length) return;
-                const wrap = document.createElement('div'); wrap.innerHTML = '<p class="note">Number of papers that name the source, from the second reading of the data statements (approximate, one paper counts once per source).</p>';
-                const t = document.createElement('table'); t.style.maxWidth = '560px'; t.innerHTML = '<tr><th>Source</th><th>Papers</th></tr>' + d.map(r => '<tr><td>' + r.source + '</td><td>' + r.papers + '</td></tr>').join(''); wrap.appendChild(t);
-                src.appendChild(wrap); foldable(src, 'Show most used public data sources', wrap); src.appendChild(wrap); } });
             const h = document.createElement('h3'); h.textContent = 'Public datasets, code and model weights'; host.appendChild(h);
             const n = document.createElement('p'); n.className = 'note'; host.appendChild(n);
             const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:10px;margin:6px 0'; host.appendChild(bar);
