@@ -1,30 +1,30 @@
 ﻿source,papers
-IEEE 118-bus,181
-IEEE 39-bus (New England),119
-MATPOWER cases,70
-IEEE 14-bus,69
-IEEE 30-bus,64
-IEEE 33-bus,55
+IEEE 118-bus,188
+IEEE 39-bus (New England),132
+MATPOWER cases,73
+IEEE 14-bus,73
+IEEE 30-bus,68
+IEEE 33-bus,58
+NREL,35
 IEEE 123-bus,34
 IEEE 300-bus,34
-NREL,32
 IEEE 57-bus,30
-IEEE 24-bus (RTS),26
-IEEE 9-bus,17
+IEEE 24-bus (RTS),27
+IEEE 9-bus,20
+Texas 2000-bus (ACTIVSg),15
+IEEE 13-bus,14
+PGLib-OPF,13
 "SDWPF (wind power, Baidu)",13
-PGLib-OPF,12
-IEEE 13-bus,12
-Texas 2000-bus (ACTIVSg),11
-IEEE 69-bus,10
-ERCOT,9
-PowerGraph,9
+IEEE 69-bus,11
+ERCOT,10
+SimBench,8
 PJM,8
-SimBench,7
-UCI household power,7
-Grid2Op / L2RPN,7
+Grid2Op / L2RPN,8
+UCI household power,8
+PowerGraph,8
+GEFCom,7
 ENTSO-E,6
-GEFCom,6
 NYISO,5
 Pecan Street,4
+Kaggle datasets,3
 ISO-NE,2
-Kaggle datasets,2
