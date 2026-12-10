@@ -16,9 +16,9 @@
         * { box-sizing: border-box; }
         html, body { height: 100%; margin: 0; }
         body { font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px;
-               color: var(--text); background: var(--bg); display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
+               color: var(--text); background: var(--bg); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
         a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
-        header { display: flex; align-items: center; gap: 20px; padding: 6px 24px 4px; white-space: nowrap; }
+        header { display: flex; align-items: center; gap: 20px; padding: 6px 24px; white-space: nowrap; border-bottom: 1px solid var(--border); }
         header .logo { flex: none; display: block; line-height: 0; } header .logo img { height: 64px; width: auto; display: block; }
         header .titleblock { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
         header h1 { font-size: 1.35em; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
@@ -28,9 +28,7 @@
         header .btns > * { font: inherit; font-size: 0.93em; padding: 4px 12px; border-radius: 0; border: 1px solid var(--border); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; line-height: 1.4; }
         header .btns > .ghost:hover { background: var(--panel); text-decoration: none; }
         header .btns > .solid { background: var(--accent); border-color: var(--accent); color: #fff; } header .btns > .solid:hover { filter: brightness(1.1); }
-        #citeBar { padding: 0 24px 8px 24px; font-size: 0.84em; color: var(--muted); border-bottom: 1px solid var(--border); white-space: normal; line-height: 1.45; }
         @media (max-width: 1250px) { header .meta { display: none; } }
-        #citeBar b { color: var(--text); font-weight: 600; } #citeBar .ph { border-bottom: 1px dotted var(--muted); }
         main { display: grid; grid-template-columns: 360px 1fr; min-height: 0; }
         main.noside { grid-template-columns: 1fr; } main.noside #right { display: none; }
         #left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -100,13 +98,26 @@
             .cat-body { display: block !important; } .paper a.t { color: #000; }
         }
         noscript table { border-collapse: collapse; font-size: 0.9em; width: 100%; } noscript td, noscript th { border-bottom: 1px solid var(--hair); padding: 4px 8px; text-align: left; vertical-align: top; }
+        .cat-head::before { display: none; }
         @media (max-width: 900px) {
+            html, body { height: auto; }
             body { overflow: auto; display: block; }
-            main { grid-template-columns: 1fr; display: flex; flex-direction: column; }
-            #left { height: 62vh; }
+            header { flex-wrap: wrap; white-space: normal; gap: 8px 14px; padding: 10px 16px; }
+            header .logo img { height: 48px; }
+            header .titleblock { flex: 1; } header h1 { font-size: 1.1em; }
+            header .links { width: 100%; margin-left: 0; } header .btns { flex-wrap: wrap; }
+            main { display: flex; flex-direction: column; }
             #left { order: -1; }
+            .tabs { flex-wrap: wrap; gap: 2px; padding: 8px 10px; } .tab { padding: 5px 9px; }
+            #view { flex: none; }
+            main[data-view="map"] #view { height: min(112vw, 640px); } main[data-view="years"] #view { height: 420px; }
+            #htmlView { position: static; overflow: visible; padding: 14px 16px; } #chartView { padding: 14px 10px; }
+            .map-legend { left: 0; right: 0; padding: 4px 16px; }
             #right { border-right: none; border-top: 1px solid var(--border); }
-            #cats { max-height: 70vh; }
+            #cats { flex: none; overflow: visible; }
+            /* the map has no room for the category names, so the list below it carries the colors */
+            .cat-head { align-items: center; } .cat-head .name { flex: 1; }
+            .cat-head::before { display: block; content: ''; width: 10px; height: 10px; margin-right: 8px; background: var(--c); }
         }
     </style>
 </head>
@@ -128,8 +139,6 @@
         </span>
     </div>
 </header>
-<div id="citeBar"><b>Cite:</b> Sadric, Pütz, Nauck, Hagenmeyer, Hellmann, Witthaut and Schäfer (2026), <i>Graph Machine Learning: An Opportunity for Power Systems</i>, <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">arXiv:2608.16494</a>.
-    <b>Atlas:</b> same authors (2026), <i>GML4PS Atlas</i>, version v2026.12, Zenodo (DOI to follow). <a href="#" onclick="document.getElementById('citeDlg').showModal(); return false;">BibTeX</a></div>
 
 <main>
     <aside id="right">
@@ -1276,6 +1285,7 @@
     <strong>How to cite</strong>
     <p class="hint" style="margin:8px 0 0">Please cite the article, and the Atlas version you used.</p>
     <p style="margin:12px 0 0"><strong>1. The article</strong></p>
+    <p style="margin:2px 0 0">Sadric, Pütz, Nauck, Hagenmeyer, Hellmann, Witthaut and Schäfer (2026), <i>Graph Machine Learning: An Opportunity for Power Systems</i>, <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">arXiv:2608.16494</a>.</p>
 <pre id="bibArticle">@misc{sadric2026graph,
   title         = {Graph Machine Learning: An Opportunity for Power Systems},
   author        = {Sadric, Martin and P{\"u}tz, Sebastian and Nauck, Christian and Hagenmeyer, Veit and Hellmann, Frank and Witthaut, Dirk and Sch{\"a}fer, Benjamin},
@@ -1286,6 +1296,7 @@
 }</pre>
     <button type="button" class="copyBib" data-src="bibArticle">Copy BibTeX</button>
     <p style="margin:14px 0 0"><strong>2. The Atlas (data, listing and webpage)</strong></p>
+    <p style="margin:2px 0 0">Sadric, Pütz, Nauck, Hagenmeyer, Hellmann, Witthaut and Schäfer (2026), <i>GML4PS Atlas</i>, version v2026.12, Zenodo.</p>
     <p class="hint" style="margin:2px 0 0">The DOI follows with the first Zenodo release. Each monthly version has its own DOI, and the concept DOI always points to the latest one.</p>
 <pre id="bibAtlas">@dataset{gml4ps_atlas_2026,
   title     = {{GML4PS Atlas: Graph Machine Learning for Power Systems}},
@@ -1380,7 +1391,7 @@
         const box = document.getElementById('cats'); box.innerHTML = '';
         [...totals.entries()].sort((a, b) => b[1] - a[1]).forEach(([cat, total]) => {
             const list = (byCat.get(cat) || []).slice().sort(S.sort === 'cites' ? (a, b) => b.cites - a.cites || b.year - a.year : (a, b) => b.year - a.year || b.cites - a.cites);
-            const div = document.createElement('div'); div.className = 'cat' + (S.openCat === cat ? ' open' : '') + (searching && !list.length ? ' empty' : '');
+            const div = document.createElement('div'); div.className = 'cat' + (S.openCat === cat ? ' open' : '') + (searching && !list.length ? ' empty' : ''); div.style.setProperty('--c', CATCOL[cat] || '#888888');
             const head = document.createElement('div'); head.className = 'cat-head';
             head.innerHTML = '<span class="name"></span><span class="n"></span>'; head.firstChild.textContent = cat; head.lastChild.textContent = searching ? list.length + ' / ' + total : total;
             head.onclick = () => { S.openCat = S.openCat === cat ? null : cat; S.openSub = null; renderPanel(); applyMapFilter(); };
@@ -1433,7 +1444,7 @@
         S.view = v; writeHash();
         document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
         const isMap = v === 'map';
-        document.querySelector('main').classList.toggle('noside', v === 'datasets');
+        document.querySelector('main').classList.toggle('noside', v === 'datasets'); document.querySelector('main').dataset.view = v;
         document.getElementById('mapBox').style.display = isMap ? 'block' : 'none';
         document.getElementById('mapLegend').style.display = isMap ? 'flex' : 'none';
         const isHtml = v === 'trends' || v === 'datasets' || v === 'share';
@@ -1443,7 +1454,7 @@
         if (isMap) { buildMap(MAP.edges || []); applyMapFilter(); startMapAnim(); } else if (v === 'trends') renderTrends(); else if (v === 'share') renderCategories(); else if (v === 'datasets') renderDatasets(); else renderChart(v);
     }
     document.querySelectorAll('.tab').forEach(t => t.onclick = () => showView(t.dataset.view));
-    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (S.view === 'share') renderCategories(); else if (chart) renderChart(S.view); }, 200); });
+    let resizeTimer, lastW = window.innerWidth; window.addEventListener('resize', () => { const w = window.innerWidth; if (w === lastW && w <= 900) return; lastW = w; clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (S.view === 'share') renderCategories(); else if (chart) renderChart(S.view); }, 200); });
 
 
 
@@ -1525,6 +1536,7 @@
     }
 
     function renderCategories() {
+        const narrow = window.innerWidth < 600;
         trendCharts.forEach(c => c.destroy()); trendCharts = [];
         const host = document.getElementById('htmlView'); host.innerHTML = '';
         const h0 = document.createElement('h3'); h0.textContent = 'Papers per category'; host.appendChild(h0);
@@ -1532,7 +1544,7 @@
         const cc = [...d3.rollup(papers, v => v.length, p => p.category).entries()].sort((a, b) => b[1] - a[1]);
         const c0 = new ApexCharts(b0, { chart: { type: 'bar', height: 60 + 34 * cc.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
             plotOptions: { bar: { horizontal: true, barHeight: '60%', distributed: true } }, legend: { show: false }, grid: { borderColor: css('--border') }, dataLabels: { enabled: true },
-            series: [{ name: 'Papers', data: cc.map(x => x[1]) }], xaxis: { categories: cc.map(x => x[0]) }, yaxis: { labels: { minWidth: 170, maxWidth: 220, style: { fontSize: '12px' } } }, colors: cc.map(x => CATCOL[x[0]] || TOL[0]) });
+            series: [{ name: 'Papers', data: cc.map(x => x[1]) }], xaxis: { categories: cc.map(x => x[0]) }, yaxis: { labels: { minWidth: narrow ? 130 : 170, maxWidth: narrow ? 150 : 220, style: { fontSize: narrow ? '11px' : '12px' } } }, colors: cc.map(x => CATCOL[x[0]] || TOL[0]) });
         c0.render(); trendCharts.push(c0);
         const note = document.createElement('p'); note.className = 'note'; note.style.marginTop = '14px';
         note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars.'; host.appendChild(note);
@@ -1547,7 +1559,7 @@
                 plotOptions: { bar: { horizontal: true, barHeight: '70%' } }, dataLabels: { enabled: false }, grid: { borderColor: css('--border'), padding: { left: 0, right: 16 } },
                 stroke: { width: 1, colors: ['#fff'] }, legend: { position: 'bottom', fontSize: '11px', offsetY: -6, itemMargin: { horizontal: 6, vertical: 0 } }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
                 series: BIN_LABELS.map((n, i) => ({ name: n, data: cnt.map(a => a[i]) })),
-                xaxis: { min: 0, max: 120, tickAmount: 6, categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' } } }, yaxis: { labels: { minWidth: 260, maxWidth: 260, style: { fontSize: '12px' } } }, tooltip: { shared: false } });
+                xaxis: { min: 0, max: 120, tickAmount: narrow ? 3 : 6, categories: subs.map((s, i) => s + ' (' + tot[i] + ')'), title: { text: 'Number of publications', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' } } }, yaxis: { labels: { minWidth: narrow ? 195 : 260, maxWidth: narrow ? 195 : 260, style: { fontSize: narrow ? '10px' : '12px' } } }, tooltip: { shared: false } });
             c.render(); trendCharts.push(c);
         });
     }
@@ -1564,9 +1576,9 @@
                 secs.forEach(sec => { const only = sec.querySelector('.gmlonly'); sec.querySelectorAll('tr').forEach(tr => { if (!tr.querySelector('td')) return;
                     const txt = (tr.textContent + ' ' + [...tr.querySelectorAll('a')].map(a => a.href + ' ' + (a.title || '')).join(' ')).toLowerCase();
                     tr.style.display = (!f || txt.includes(f)) && (!only || !only.checked || tr.classList.contains('gmlrow')) ? '' : 'none'; }); }); };
-            const show = (id, gml) => { secs.forEach(x => x.classList.toggle('on', x.dataset.sec === id)); tabs.forEach(t => t.classList.toggle('on', t.dataset.sec === id));
+            const show = (id, gml, jump = true) => { secs.forEach(x => x.classList.toggle('on', x.dataset.sec === id)); tabs.forEach(t => t.classList.toggle('on', t.dataset.sec === id));
                 const sec = secs.find(x => x.dataset.sec === id), only = sec && sec.querySelector('.gmlonly'); if (only && gml !== undefined) only.checked = gml; filter();
-                const bar = host.querySelector('#pr .prtabs'); if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+                const bar = host.querySelector('#pr .prtabs'); if (bar && jump) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
             tabs.forEach(t => t.onclick = () => show(t.dataset.sec));
             host.querySelectorAll('#pr .gmlonly').forEach(c => c.onchange = filter);
             host.querySelectorAll('#pr a[href^="#pr-"]').forEach(a => a.onclick = e => { e.preventDefault(); const h = a.getAttribute('href').slice(4); const [id, opt] = h.split('?'); show(id, opt === 'gml'); });
@@ -1576,7 +1588,7 @@
                 const rows = [...tb.querySelectorAll('tr')].slice(1), key = tr => { const c = tr.children[ci]; const m = c && c.textContent.match(/^(\d+) papers/); return m ? +m[1] : (c ? c.textContent.trim().toLowerCase() : ''); };
                 rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === 'number' || typeof y === 'number' ? ((typeof y === 'number' ? y : 1) - (typeof x === 'number' ? x : 1)) : x.localeCompare(y)) * dir; }); dir = -dir; rows.forEach(r => tb.appendChild(r)); }; }); });
             host.querySelectorAll('#pr table.res a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
-            if (secs.length) show(secs[0].dataset.sec);
+            if (secs.length) show(secs[0].dataset.sec, undefined, false);
             window.scrollTo && host.scrollTo(0, 0);
         };
         if (prHtml) return draw(prHtml);
@@ -1637,7 +1649,8 @@
         document.getElementById('yearMin').textContent = y0; document.getElementById('yearMax').textContent = y1;
         // growth rings: one sector per category, radius = publication year (centre = oldest), ring areas follow the number of papers so the density is even
         const cats = [...new Set(MAP.nodes.map(p => p.category))], N = MAP.nodes.length, cx = MAP.W / 2, cy = MAP.H / 2;
-        const Rmax = Math.max(120, Math.min(MAP.W / 2 - 120, MAP.H / 2 - 82)), R0 = 0.09 * Rmax, GAP = 0.05, WEDGE = 0.30;
+        MAP.narrow = MAP.W < 560;
+        const Rmax = MAP.narrow ? Math.max(60, Math.min(MAP.W / 2 - 8, MAP.H / 2 - 40)) : Math.max(120, Math.min(MAP.W / 2 - 120, MAP.H / 2 - 82)), R0 = 0.09 * Rmax, GAP = 0.05, WEDGE = 0.30;
         const yrs = d3.range(y0, y1 + 1), cntY = y => MAP.nodes.filter(n => n.year === y).length, wY = yrs.map(y => cntY(y) + 0.03 * N), Wt = d3.sum(wY);
         let acc = 0; const rin = {}, rout = {};
         yrs.forEach((y, i) => { rin[y] = Math.sqrt(R0 * R0 + (Rmax * Rmax - R0 * R0) * acc / Wt); acc += wY[i]; rout[y] = Math.sqrt(R0 * R0 + (Rmax * Rmax - R0 * R0) * acc / Wt); });
@@ -1695,7 +1708,7 @@
                 if (f.a1 - f.a0 > 0.22) { ctx.fillStyle = "#fff"; ctx.font = '600 ' + (pct >= 10 ? 15 : 12) + 'px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pct + '%', G.cx + rr * Math.cos(t), G.cy + rr * Math.sin(t)); } });
             const labs = MAP.sectors.map(f => { const t = (f.a0 + f.a1) / 2, r = G.Rmax + 16; return { f, right: Math.cos(t) >= 0, x: G.cx + r * Math.cos(t), y: G.cy + r * Math.sin(t) }; });
             [true, false].forEach(side => { const L = labs.filter(l => l.right === side).sort((a, b) => b.y - a.y); for (let i = 1; i < L.length; i++) if (L[i - 1].y - L[i].y < 36) L[i].y = L[i - 1].y - 36; });
-            labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.font = '600 14px "Source Sans 3", sans-serif'; ctx.fillStyle = CATCOL[l.f.cat] || css('--text'); ctx.fillText(l.f.cat, l.x, l.y);
+            if (!MAP.narrow) labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.font = '600 14px "Source Sans 3", sans-serif'; ctx.fillStyle = CATCOL[l.f.cat] || css('--text'); ctx.fillText(l.f.cat, l.x, l.y);
                 ctx.font = '12px "Source Sans 3", sans-serif'; ctx.fillStyle = css('--muted'); ctx.fillText(l.f.n + ' papers', l.x, l.y + 15); });
             ctx.restore(); return;
         }
@@ -1726,7 +1739,7 @@
         ctx.globalAlpha = Math.max(0, Math.min(1, (MAP.anim - 0.45) * 3));
         const labs = MAP.sectors.map(f => { const t = (f.a0 + f.a1) / 2, r = G.Rmax + 16; return { f, right: Math.cos(t) >= 0, x: G.cx + r * Math.cos(t), y: G.cy + r * Math.sin(t) }; });
         [true, false].forEach(side => { const L = labs.filter(l => l.right === side).sort((a, b) => b.y - a.y); for (let i = 1; i < L.length; i++) if (L[i - 1].y - L[i].y < 36) L[i].y = L[i - 1].y - 36; });
-        labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
+        if (!MAP.narrow) labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
             ctx.font = '600 14px "Source Sans 3", sans-serif'; ctx.fillStyle = CATCOL[l.f.cat] || TXT; ctx.fillText(l.f.cat, l.x, l.y);
             ctx.font = '12px "Source Sans 3", sans-serif'; ctx.fillStyle = MUT; ctx.fillText(l.f.n + ' papers', l.x, l.y + 15); });
         ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
