@@ -12,7 +12,7 @@
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/source-sans-3-latin-400.woff2') format('woff2'); }
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/source-sans-3-latin-600.woff2') format('woff2'); }
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/source-sans-3-latin-700.woff2') format('woff2'); }
-        :root { --bg: #ffffff; --panel: #fafafa; --card: #ffffff; --border: #e6e6e6; --hair: #ececec; --hover: #f1f1f1; --text: #222222; --muted: #6b6b6b; --accent: #0077BB; --veil: rgba(255,255,255,0.88); }
+        :root { --bg: #ffffff; --panel: #fafafa; --card: #ffffff; --border: #e6e6e6; --hair: #e6e6e6; --hover: #f1f1f1; --text: #222222; --muted: #6b6b6b; --accent: #0077BB; --veil: rgba(255,255,255,0.88); }
         * { box-sizing: border-box; }
         html, body { height: 100%; margin: 0; }
         body { font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px;
@@ -24,11 +24,10 @@
         header h1 { font-size: 1.35em; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
         header .sub { color: var(--muted); } header .companion { overflow: hidden; text-overflow: ellipsis; font-size: 0.93em; }
         header .links { margin-left: auto; flex: none; display: flex; align-items: center; gap: 16px; }
-        header .meta { font-size: 0.88em; } header .btns { display: flex; gap: 8px; align-items: center; }
+        header .meta { font-size: 0.87em; } header .btns { display: flex; gap: 8px; align-items: center; }
         header .btns > * { font: inherit; font-size: 0.93em; padding: 4px 12px; border-radius: 0; border: 1px solid var(--border); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; line-height: 1.4; }
         header .btns > .ghost:hover { background: var(--panel); text-decoration: none; }
-        header .btns > .solid { background: var(--accent); border-color: var(--accent); color: #fff; } header .btns > .solid:hover { filter: brightness(1.1); }
-        @media (max-width: 1250px) { header .meta { display: none; } }
+        @media (max-width: 1340px) { header .meta { display: none; } }
         main { display: grid; grid-template-columns: 360px 1fr; min-height: 0; }
         main.noside { grid-template-columns: 1fr; } main.noside #right { display: none; }
         #left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -45,20 +44,20 @@
         #chartView { position: absolute; inset: 0; padding: 18px 22px; display: none; }
         #chartHost { height: 100%; }
         #htmlView { position: absolute; inset: 0; padding: 18px 22px; overflow-y: auto; display: none; }
-        #htmlView h3 { font-size: 0.98em; margin: 12px 0 0; } #htmlView h3:first-child { margin-top: 0; }
-        #htmlView .note { color: var(--muted); margin: 0 0 6px; font-size: 0.92em; }
+        #htmlView h3 { font-size: 1em; margin: 12px 0 0; } #htmlView h3:first-child { margin-top: 0; }
+        #htmlView .note { color: var(--muted); margin: 0 0 6px; font-size: 0.93em; }
         #htmlView table { border-collapse: collapse; width: 100%; font-size: 0.93em; } #htmlView th { text-align: left; border-bottom: 2px solid var(--border); padding: 6px 8px; }
         #htmlView td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; } #htmlView .unk { color: var(--muted); }
-        .map-legend { position: absolute; left: 14px; bottom: 8px; display: flex; gap: 28px; align-items: flex-end; font-size: 0.82em; color: var(--muted);
+        .map-legend { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; text-align: center; font-size: 0.87em; color: var(--muted);
                       background: var(--veil); padding: 6px 10px; border-radius: 0; pointer-events: none; }
         .map-legend .grad { display: inline-block; width: 130px; height: 9px; border-radius: 0; vertical-align: middle; margin: 0 6px; }
         .map-tip { position: absolute; pointer-events: none; display: none; max-width: 320px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 0;
-                   padding: 8px 10px; font-size: 0.88em; box-shadow: 0 2px 10px rgba(0,0,0,0.12); z-index: 5; }
+                   padding: 8px 10px; font-size: 0.87em; box-shadow: 0 2px 10px rgba(0,0,0,0.12); z-index: 5; }
         #right { border-right: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
         .search-row { padding: 12px 14px 8px; }
         #searchInput { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 0; font: inherit; background: var(--card); color: var(--text); }
         #searchInput:focus { outline: 2px solid rgba(0,119,187,0.25); border-color: var(--accent); }
-        .meta-row { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 8px; color: var(--muted); font-size: 0.88em; }
+        .meta-row { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 8px; color: var(--muted); font-size: 0.87em; }
         #cats { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--border); scrollbar-width: thin; }
         .cat { border-bottom: 1px solid var(--border); }
         .cat.empty { opacity: 0.4; }
@@ -69,26 +68,26 @@
         .cat-head .n { color: var(--muted); font-variant-numeric: tabular-nums; }
         .cat-body { display: none; padding: 0 14px 10px; }
         .cat.open .cat-body { display: block; }
-        .desc { color: var(--muted); font-size: 0.9em; margin: 0 0 6px; }
+        .desc { color: var(--muted); font-size: 0.93em; margin: 0 0 6px; }
         .subcat-head { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0 6px 2px; cursor: pointer; user-select: none; border-top: 1px solid var(--hair); }
         .subcat-head:hover .sname { color: var(--accent); }
         .subcat-head .sname::before { content: '\25B8'; display: inline-block; width: 14px; color: var(--muted); }
         .subcat.open .subcat-head .sname::before { content: '\25BE'; }
-        .subcat-head .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+        .subcat-head .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.93em; }
         .subcat-body { padding-left: 16px; }
         .paper { padding: 7px 0; border-top: 1px solid var(--hair); }
         .paper a.t { color: var(--text); font-weight: 600; line-height: 1.25; display: block; }
         .paper a.t:hover { color: var(--accent); text-decoration: none; }
-        .paper .m { color: var(--muted); font-size: 0.86em; }
+        .paper .m { color: var(--muted); font-size: 0.87em; }
         dialog { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 0; padding: 16px 18px; max-width: 640px; width: 92vw; }
-        #sugDlg label { display: block; margin: 9px 0 2px; font-weight: 600; font-size: 0.92em; } #sugDlg label span { font-weight: 400; color: var(--muted); }
+        #sugDlg label { display: block; margin: 9px 0 2px; font-weight: 600; font-size: 0.93em; } #sugDlg label span { font-weight: 400; color: var(--muted); }
         #sugDlg input[type=text], #sugDlg select, #sugDlg textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 0; padding: 5px 8px; }
         #sugDlg textarea { resize: vertical; } #sugDlg .row { display: flex; gap: 10px; } #sugDlg .row > div { flex: 1; } #sugDlg details { margin-top: 10px; } #sugDlg summary { cursor: pointer; color: var(--accent); }
-        #sugDlg .kind { display: flex; gap: 16px; margin-bottom: 4px; } #sugDlg .kind label { font-weight: 400; margin: 0; } #sugDlg .hint { color: var(--muted); font-size: 0.88em; margin: 8px 0 0; }
+        #sugDlg .kind { display: flex; gap: 16px; margin-bottom: 4px; } #sugDlg .kind label { font-weight: 400; margin: 0; } #sugDlg .hint { color: var(--muted); font-size: 0.87em; margin: 8px 0 0; }
         .tb { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.78em; font-weight: 700; margin-right: 4px; cursor: default; position: relative; }
-        .tb:hover::after { content: attr(data-tip); position: absolute; left: 50%; top: -26px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 2px 8px; border-radius: 0; font-size: 0.95em; font-weight: 500; white-space: nowrap; z-index: 5; pointer-events: none; }
+        .tb:hover::after { content: attr(data-tip); position: absolute; left: 50%; top: -26px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 2px 8px; border-radius: 0; font-size: 0.93em; font-weight: 500; white-space: nowrap; z-index: 5; pointer-events: none; }
         dialog::backdrop { background: rgba(0,0,0,0.25); }
-        dialog pre { background: var(--panel); border: 1px solid var(--border); border-radius: 0; padding: 10px; overflow-x: auto; font-size: 0.82em; margin: 10px 0; }
+        dialog pre { background: var(--panel); border: 1px solid var(--border); border-radius: 0; padding: 10px; overflow-x: auto; font-size: 0.87em; margin: 10px 0; }
         dialog button { font: inherit; color: var(--text); padding: 4px 12px; border: 1px solid var(--border); border-radius: 0; background: var(--card); cursor: pointer; margin-right: 8px; }
         #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
         @media print {
@@ -97,7 +96,7 @@
             .tabs, .seg, #searchInput, header .links button, header .links a, dialog { display: none !important; }
             .cat-body { display: block !important; } .paper a.t { color: #000; }
         }
-        noscript table { border-collapse: collapse; font-size: 0.9em; width: 100%; } noscript td, noscript th { border-bottom: 1px solid var(--hair); padding: 4px 8px; text-align: left; vertical-align: top; }
+        noscript table { border-collapse: collapse; font-size: 0.93em; width: 100%; } noscript td, noscript th { border-bottom: 1px solid var(--hair); padding: 4px 8px; text-align: left; vertical-align: top; }
         .cat-head::before { display: none; }
         @media (max-width: 900px) {
             html, body { height: auto; }
@@ -112,7 +111,7 @@
             #view { flex: none; }
             main[data-view="map"] #view { height: min(112vw, 640px); } main[data-view="years"] #view { height: 420px; }
             #htmlView { position: static; overflow: visible; padding: 14px 16px; } #chartView { padding: 14px 10px; }
-            .map-legend { left: 0; right: 0; padding: 4px 16px; }
+            .map-legend { padding: 4px 16px; }
             #right { border-right: none; border-top: 1px solid var(--border); }
             #cats { flex: none; overflow: visible; }
             /* the map has no room for the category names, so the list below it carries the colors */
@@ -135,7 +134,7 @@
             <button type="button" class="ghost" onclick="document.getElementById('methodDlg').showModal()">Method</button>
             <button type="button" class="ghost" onclick="document.getElementById('citeDlg').showModal()">Cite</button>
             <a class="ghost" href="./DRACOS.csv" download>CSV</a>
-            <button type="button" class="solid" onclick="openSuggest()">Missing or wrongly sorted paper?</button>
+            <button type="button" class="ghost" onclick="openSuggest()">Missing or wrongly sorted paper?</button>
         </span>
     </div>
 </header>
@@ -1552,7 +1551,7 @@
         TREND_SECTIONS.forEach(([cat, col, subDefs]) => {
             const subs = subDefs.map(d => d[0]);
             const cnt = subDefs.map(([, tag]) => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.stags.includes(tag)) a[bin(p.year)]++; }); return a; });
-            const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.color(col).brighter(1.6).formatHex(), d3.color(col).darker(0.8).formatHex());
+            const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.interpolateRgb('#ffffff', col)(0.3), d3.color(col).darker(0.8).formatHex());
             const h = document.createElement('h3'); h.textContent = cat; host.appendChild(h);
             const box = document.createElement('div'); host.appendChild(box);
             const c = new ApexCharts(box, { chart: { type: 'bar', stacked: true, height: 84 + 28 * subs.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
@@ -1658,6 +1657,7 @@
         const avail = 2 * Math.PI - WEDGE - GAP * order.length; let ang = -Math.PI / 2 + WEDGE; MAP.sectors = [];
         order.forEach(c => { const span = avail * catCount(c) / N; MAP.sectors.push({ cat: c, a0: ang + GAP / 2, a1: ang + GAP / 2 + span, n: catCount(c) }); ang += span + GAP; });
         MAP.rings = { cx, cy, Rmax, R0, rin, rout, yrs, WEDGE };
+        document.getElementById('mapLegend').style.top = (canvas.parentElement.offsetTop + cy + Rmax + (MAP.narrow ? 6 : 22)) + 'px';   // caption right under the circle
         const Rs = {}; MAP.sectors.forEach(f => { Rs[f.cat] = f; });
         const rd0 = Math.sqrt(0.40 * (Rmax * Rmax - R0 * R0) / Wt);
         let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
