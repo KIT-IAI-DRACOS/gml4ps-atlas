@@ -1501,12 +1501,27 @@
         const host = document.getElementById('htmlView'); host.innerHTML = '';
         const note = document.createElement('p'); note.className = 'note';
         note.textContent = 'Share of the papers of each publication year that mention a method at least five times in the main text, as in the review paper.'; host.appendChild(note);
-        const FIGS = [['Reinforcement learning', 'rl_papers.svg', 'The share of RL publications grows from about seven percent in 2022 to 16.2 percent in 2026.'],
-                      ['Physics-informed methods', 'pinn_papers.svg', 'The share of physics-informed publications rises from about two percent in 2022 to 13.8 percent in 2026.'],
-                      ['Explainability', 'xai_papers.svg', 'Share of research papers per publication year with at least five mentions of explainability terms in the main text.']];
+        // values of the review figures (full-text counts, main text without introduction, conclusion, future work and references)
+        const FIGS = [
+            ['Reinforcement learning', CATCOL['Optimization & Control'], ['2021', '2022', '2023', '2024', '2025', '2026'], [0, 4, 5, 15, 41, 54], [17, 54, 87, 172, 306, 333], [0.0, 7.3, 5.6, 9.0, 13.4, 16.2], 'Share of annual publications (%)',
+             'The share of RL publications grows from about seven percent in 2022 to 16.2 percent in 2026.'],
+            ['Physics-informed methods', CATCOL['Grid Topology & State'], ['2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 14, 46], [17, 54, 87, 172, 306, 333], [5.6, 1.8, 2.2, 4.5, 4.6, 13.8], 'Share of annual publications (%)',
+             'The share of physics-informed publications rises from about two percent in 2022 to 13.8 percent in 2026.'],
+            ['Explainability', '#882255', ['≤2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 16, 36], [32, 53, 87, 172, 303, 326], [3.1, 1.9, 2.3, 4.7, 5.3, 11.0], 'Share of research papers (%)',
+             'Share of research papers (reviews and surveys excluded) with at least five mentions of explainability terms in the main text.']];
         const grid = document.createElement('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:6px'; host.appendChild(grid);
-        FIGS.forEach(([t, f, cap]) => { const fig = document.createElement('figure'); fig.style.margin = '0';
-            fig.innerHTML = '<h3 style="margin:0 0 4px">' + t + '</h3><img src="./assets/trends/' + f + '" alt="' + t + ' share of publications per year" style="width:100%;max-width:420px;display:block"><figcaption class="note" style="margin-top:4px">' + cap + '</figcaption>'; grid.appendChild(fig); });
+        FIGS.forEach(([t, col, yrs, cnt, den, pct, ylab, cap]) => {
+            const fig = document.createElement('div'); fig.style.cssText = 'min-width:0;overflow:hidden'; const h = document.createElement('h3'); h.style.margin = '0 0 2px'; h.textContent = t; fig.appendChild(h);
+            const box = document.createElement('div'); fig.appendChild(box);
+            const c = document.createElement('p'); c.className = 'note'; c.style.marginTop = '2px'; c.textContent = cap; fig.appendChild(c); grid.appendChild(fig);
+            const ch = new ApexCharts(box, { chart: { type: 'bar', height: 260, width: '100%', toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text'), animations: { enabled: true, speed: 700 } },
+                plotOptions: { bar: { columnWidth: '58%', dataLabels: { position: 'top' } } }, colors: [col], grid: { borderColor: css('--border'), strokeDashArray: 3 },
+                dataLabels: { enabled: true, offsetY: -18, formatter: v => (Number.isInteger(v) && v !== 0 ? v.toFixed(1) : v) + '%', style: { fontSize: '11px', fontWeight: 600, colors: [css('--text')] } },
+                series: [{ name: t, data: pct }], xaxis: { categories: yrs, title: { text: 'Year', style: { fontSize: '11px', fontWeight: 400 } } },
+                yaxis: { min: 0, max: Math.ceil((Math.max(...pct) + 3) / 5) * 5, tickAmount: Math.ceil((Math.max(...pct) + 3) / 5), title: { text: ylab, style: { fontSize: '11px', fontWeight: 400 } }, labels: { formatter: v => Math.round(v) } },
+                tooltip: { y: { formatter: (v, o) => v + '% (' + cnt[o.dataPointIndex] + ' of ' + den[o.dataPointIndex] + ' papers)' } } });
+            requestAnimationFrame(() => ch.render()); trendCharts.push(ch);
+        });
         host.appendChild(document.getElementById('fullTextTopicMethod').content.cloneNode(true));
     }
 
@@ -1550,7 +1565,7 @@
                 host.querySelectorAll('#pr table.res tr').forEach((tr, i) => { if (!tr.querySelector('td')) return;
                     const txt = (tr.textContent + ' ' + Array.from(tr.querySelectorAll('a')).map(a => a.href + ' ' + (a.title || '')).join(' ')).toLowerCase();
                     tr.style.display = !f || txt.includes(f) ? '' : 'none'; }); };
-            host.querySelectorAll('#pr a[href^="#pr-"]').forEach(a => a.onclick = e => { e.preventDefault(); const t = host.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+            host.querySelectorAll('#pr a[href^="#pr-"]').forEach(a => a.onclick = e => { e.preventDefault(); const t = host.querySelector(a.getAttribute('href')); if (!t) return; if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior: 'smooth' }); });
             host.querySelectorAll('#pr table.res a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
         };
         if (prHtml) return draw(prHtml);
