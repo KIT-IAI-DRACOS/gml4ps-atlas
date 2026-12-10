@@ -39,6 +39,9 @@
         #view { position: relative; flex: 1; min-height: 0; }
         #mapBox { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: calc(100% - 28px); height: calc(100% - 54px); }
         #mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .map-mode { position: absolute; top: 10px; left: 14px; display: flex; border: 1px solid var(--border); }
+        .map-mode button { font: inherit; font-size: 0.88em; padding: 4px 12px; border: none; background: var(--card); color: var(--muted); cursor: pointer; }
+        .map-mode button.on { background: var(--accent); color: #fff; }
         #chartView { position: absolute; inset: 0; padding: 18px 22px; display: none; }
         #chartHost { height: 100%; }
         #htmlView { position: absolute; inset: 0; padding: 18px 22px; overflow-y: auto; display: none; }
@@ -147,9 +150,9 @@
         </div>
         <div id="view">
             <div id="loading">Loading…</div>
-            <div id="mapBox"><canvas id="mapCanvas"></canvas><div class="map-tip" id="mapTip"></div></div>
+            <div id="mapBox"><canvas id="mapCanvas"></canvas><div class="map-tip" id="mapTip"></div><div class="map-mode" id="mapMode"><button type="button" data-mode="dots" class="on">Papers</button><button type="button" data-mode="pie">Pie chart</button></div></div>
             <div class="map-legend" id="mapLegend">
-                <span>Rings are publication years, <span id="yearMin"></span> in the centre to <span id="yearMax"></span> at the rim. Color is the category, dot size the citations. Click the centre to switch to a pie chart.</span>
+                <span>Rings are publication years, <span id="yearMin"></span> in the centre to <span id="yearMax"></span> at the rim. Color is the category, dot size the citations.</span>
             </div>
             <div id="chartView"><div id="chartHost"></div></div>
             <div id="htmlView"></div>
@@ -1640,8 +1643,11 @@
         canvas.onmousemove = onMapMove;
         canvas.onmouseleave = () => { MAP.hover = null; document.getElementById('mapTip').style.display = 'none'; drawMap(); };
         // a click in the centre switches between the dots and a plain pie chart with the shares of the categories
+        const setPie = on => { MAP.pie = on; MAP.hover = null; document.getElementById('mapTip').style.display = 'none';
+            document.querySelectorAll('#mapMode button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'pie') === on)); drawMap(); };
+        document.querySelectorAll('#mapMode button').forEach(b => b.onclick = () => setPie(b.dataset.mode === 'pie'));
         canvas.onclick = ev => { const r = ev.target.getBoundingClientRect(), G = MAP.rings, d = Math.hypot(ev.clientX - r.left - G.cx, ev.clientY - r.top - G.cy);
-            if (d < Math.max(G.R0, 34)) { MAP.pie = !MAP.pie; MAP.hover = null; document.getElementById('mapTip').style.display = 'none'; drawMap(); return; }
+            if (d < Math.max(G.R0, 34)) { setPie(!MAP.pie); return; }
             if (!MAP.pie && MAP.hover && MAP.hover.url) window.open(MAP.hover.url, '_blank', 'noopener'); };
         MAP.built = true;
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMap);
