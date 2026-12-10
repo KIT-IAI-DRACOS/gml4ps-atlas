@@ -149,7 +149,7 @@
             <div id="loading">Loading…</div>
             <div id="mapBox"><canvas id="mapCanvas"></canvas><div class="map-tip" id="mapTip"></div></div>
             <div class="map-legend" id="mapLegend">
-                <span>Rings are publication years, <span id="yearMin"></span> in the centre to <span id="yearMax"></span> at the rim. Color is the category, dot size the citations.</span>
+                <span>Rings are publication years, <span id="yearMin"></span> in the centre to <span id="yearMax"></span> at the rim. Color is the category, dot size the citations. Click the centre to switch to a pie chart.</span>
             </div>
             <div id="chartView"><div id="chartHost"></div></div>
             <div id="htmlView"></div>
@@ -1624,7 +1624,10 @@
         MAP.t = d3.zoomIdentity;                           // fixed view, no zoom or pan
         canvas.onmousemove = onMapMove;
         canvas.onmouseleave = () => { MAP.hover = null; document.getElementById('mapTip').style.display = 'none'; drawMap(); };
-        canvas.onclick = () => { if (MAP.hover && MAP.hover.url) window.open(MAP.hover.url, '_blank', 'noopener'); };
+        // a click in the centre switches between the dots and a plain pie chart with the shares of the categories
+        canvas.onclick = ev => { const r = ev.target.getBoundingClientRect(), G = MAP.rings, d = Math.hypot(ev.clientX - r.left - G.cx, ev.clientY - r.top - G.cy);
+            if (d < Math.max(G.R0, 34)) { MAP.pie = !MAP.pie; MAP.hover = null; document.getElementById('mapTip').style.display = 'none'; drawMap(); return; }
+            if (!MAP.pie && MAP.hover && MAP.hover.url) window.open(MAP.hover.url, '_blank', 'noopener'); };
         MAP.built = true;
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMap);
     }
@@ -1633,7 +1636,7 @@
     function startMapAnim() {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { MAP.anim = 1; return; }
         const t0 = performance.now(); MAP.anim = 0; MAP.hover = null;
-        const step = now => { MAP.anim = Math.min(1, (now - t0) / 2400); drawMap(); if (MAP.anim < 1) requestAnimationFrame(step); };
+        const step = now => { MAP.anim = Math.min(1, (now - t0) / 900); drawMap(); if (MAP.anim < 1) requestAnimationFrame(step); };
         requestAnimationFrame(step);
     }
 
@@ -1644,8 +1647,20 @@
         ctx.save(); ctx.translate(MAP.t.x, MAP.t.y); ctx.scale(k, k);
         const on = n => !MAP.matched || MAP.matched.has(n), h = MAP.hover && MAP.hover.x !== undefined ? MAP.hover : null;
         const nb = new Set(); if (h) MAP.links.forEach(l => { if (l.target === h) nb.add(l.source); });
+        const G = MAP.rings;
+        if (MAP.pie) {   // plain pie chart: filled sectors with the share of papers per category
+            const N = d3.sum(MAP.sectors, f => f.n);
+            MAP.sectors.forEach(f => { ctx.fillStyle = CATCOL[f.cat] || '#888888'; ctx.beginPath(); ctx.moveTo(G.cx, G.cy); ctx.arc(G.cx, G.cy, G.Rmax, f.a0, f.a1); ctx.closePath(); ctx.fill();
+                const t = (f.a0 + f.a1) / 2, rr = G.Rmax * 0.68, pct = Math.round(100 * f.n / N);
+                if (f.a1 - f.a0 > 0.22) { ctx.fillStyle = "#fff"; ctx.font = '600 ' + (pct >= 10 ? 15 : 12) + 'px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pct + '%', G.cx + rr * Math.cos(t), G.cy + rr * Math.sin(t)); } });
+            const labs = MAP.sectors.map(f => { const t = (f.a0 + f.a1) / 2, r = G.Rmax + 16; return { f, right: Math.cos(t) >= 0, x: G.cx + r * Math.cos(t), y: G.cy + r * Math.sin(t) }; });
+            [true, false].forEach(side => { const L = labs.filter(l => l.right === side).sort((a, b) => b.y - a.y); for (let i = 1; i < L.length; i++) if (L[i - 1].y - L[i].y < 36) L[i].y = L[i - 1].y - 36; });
+            labs.forEach(l => { ctx.textAlign = l.right ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.font = '600 14px "Source Sans 3", sans-serif'; ctx.fillStyle = CATCOL[l.f.cat] || css('--text'); ctx.fillText(l.f.cat, l.x, l.y);
+                ctx.font = '12px "Source Sans 3", sans-serif'; ctx.fillStyle = css('--muted'); ctx.fillText(l.f.n + ' papers', l.x, l.y + 15); });
+            ctx.restore(); return;
+        }
         // 1. rings and sectors
-        const G = MAP.rings, CAT = css('--border'); ctx.globalAlpha = Math.min(1, MAP.anim * 3); ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(120,120,120,0.22)';
+        const CAT0 = 0, CAT = css('--border'); ctx.globalAlpha = Math.min(1, MAP.anim * 3); ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(120,120,120,0.22)';
         G.yrs.forEach(y => { ctx.beginPath(); ctx.arc(G.cx, G.cy, G.rout[y], 0, 2 * Math.PI); ctx.stroke(); });
         MAP.sectors.forEach(f => { ctx.fillStyle = hexA(CATCOL[f.cat] || '#888888', 0.07); ctx.beginPath(); ctx.arc(G.cx, G.cy, G.Rmax, f.a0, f.a1); ctx.arc(G.cx, G.cy, G.R0, f.a1, f.a0, true); ctx.closePath(); ctx.fill(); });
         ctx.fillStyle = css('--muted'); ctx.font = (10.5 / k) + 'px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1680,6 +1695,8 @@
 
     function onMapMove(ev) {
         if (MAP.anim < 1) return;
+        { const r0 = ev.target.getBoundingClientRect(), G = MAP.rings; if (Math.hypot(ev.clientX - r0.left - G.cx, ev.clientY - r0.top - G.cy) < Math.max(G.R0, 34)) { ev.target.style.cursor = 'pointer'; ev.target.title = MAP.pie ? 'Show the papers as dots' : 'Show as pie chart'; if (MAP.hover) { MAP.hover = null; drawMap(); } document.getElementById('mapTip').style.display = 'none'; return; } ev.target.title = ''; }
+        if (MAP.pie) { ev.target.style.cursor = 'default'; return; }
         const rect = ev.target.getBoundingClientRect(), mx = (ev.clientX - rect.left - MAP.t.x) / MAP.t.k, my = (ev.clientY - rect.top - MAP.t.y) / MAP.t.k;
         let best = null, bd = 1e9;
         MAP.nodes.forEach(n => { if (MAP.matched && !MAP.matched.has(n)) return; const d = Math.hypot(n.x - mx, n.y - my); if (d < radius(n) + 2 && d < bd) { bd = d; best = n; } });
