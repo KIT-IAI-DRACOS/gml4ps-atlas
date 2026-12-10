@@ -129,7 +129,7 @@
     </div>
 </header>
 <div id="citeBar"><b>Cite:</b> Sadric, Pütz, Nauck, Hagenmeyer, Hellmann, Witthaut and Schäfer (2026), <i>Graph Machine Learning: An Opportunity for Power Systems</i>, <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">arXiv:2608.16494</a>.
-    <b>Atlas:</b> same authors (2026), <i>GML4PS Atlas</i>, version v2026.12, Zenodo, <span class="ph" title="Placeholder until the first Zenodo release">doi:10.5281/zenodo.XXXXXXX</span>. <a href="#" onclick="document.getElementById('citeDlg').showModal(); return false;">BibTeX</a></div>
+    <b>Atlas:</b> same authors (2026), <i>GML4PS Atlas</i>, version v2026.12, Zenodo (DOI follows with the first release). <a href="#" onclick="document.getElementById('citeDlg').showModal(); return false;">BibTeX</a></div>
 
 <main>
     <aside id="right">
@@ -1286,15 +1286,13 @@
 }</pre>
     <button type="button" class="copyBib" data-src="bibArticle">Copy BibTeX</button>
     <p style="margin:14px 0 0"><strong>2. The Atlas (data, listing and webpage)</strong></p>
-    <p class="hint" style="margin:2px 0 0">Placeholder until the first Zenodo release. Each monthly version has its own DOI, and the concept DOI always points to the latest one.</p>
+    <p class="hint" style="margin:2px 0 0">The DOI follows with the first Zenodo release. Each monthly version has its own DOI, and the concept DOI always points to the latest one.</p>
 <pre id="bibAtlas">@dataset{gml4ps_atlas_2026,
   title     = {{GML4PS Atlas: Graph Machine Learning for Power Systems}},
   author    = {Sadric, Martin and P{\"u}tz, Sebastian and Nauck, Christian and Hagenmeyer, Veit and Hellmann, Frank and Witthaut, Dirk and Sch{\"a}fer, Benjamin},
   year      = {2026},
   version   = {v2026.12},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.XXXXXXX},
-  url       = {https://doi.org/10.5281/zenodo.XXXXXXX}
+  publisher = {Zenodo}
 }</pre>
     <button type="button" class="copyBib" data-src="bibAtlas">Copy BibTeX</button><button type="button" onclick="this.closest('dialog').close()">Close</button>
 </dialog>
@@ -1533,7 +1531,7 @@
         const cc = [...d3.rollup(papers, v => v.length, p => p.category).entries()].sort((a, b) => b[1] - a[1]);
         const c0 = new ApexCharts(b0, { chart: { type: 'bar', height: 60 + 34 * cc.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
             plotOptions: { bar: { horizontal: true, barHeight: '60%', distributed: true } }, legend: { show: false }, grid: { borderColor: css('--border') }, dataLabels: { enabled: true },
-            series: [{ name: 'Papers', data: cc.map(x => x[1]) }], xaxis: { categories: cc.map(x => x[0]) }, colors: cc.map(x => CATCOL[x[0]] || TOL[0]) });
+            series: [{ name: 'Papers', data: cc.map(x => x[1]) }], xaxis: { categories: cc.map(x => x[0]) }, yaxis: { labels: { minWidth: 170, maxWidth: 220, style: { fontSize: '12px' } } }, colors: cc.map(x => CATCOL[x[0]] || TOL[0]) });
         c0.render(); trendCharts.push(c0);
         const note = document.createElement('p'); note.className = 'note'; note.style.marginTop = '14px';
         note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars.'; host.appendChild(note);
