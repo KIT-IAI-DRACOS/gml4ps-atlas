@@ -1527,88 +1527,13 @@
         });
     }
 
-    // ------------------------------------------------ availability of code, data and weights
-    // a button that opens or closes a block, closed by default
-    function foldable(host, label, inner) {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = label + ' ▸'; b.style.cssText = 'font:inherit;font-size:0.93em;padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--accent);cursor:pointer;margin:10px 8px 0 0';
-        inner.style.display = 'none'; b.onclick = () => { const open = inner.style.display === 'none'; inner.style.display = open ? 'block' : 'none'; b.textContent = label + (open ? ' ▾' : ' ▸'); };
-        host.append(b); return inner;
-    }
-    function renderAvailability(host) {
-        fetch('./data/availability_summary.json').then(r => r.ok ? r.json() : null).then(S => {
-            if (!S) return;
-            const h = document.createElement('h3'); h.textContent = 'How many papers share code, data and weights?'; host.appendChild(h);
-            const n = document.createElement('p'); n.className = 'note';
-            n.innerHTML = 'Share of the ' + S.papers + ' papers with a full text. Levels follow our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">written protocol</a>: a local language model reads the availability statements and links of each paper, every link is checked by request, and a second AI model reads the full texts of a sample independently, which gives the error rate. On a fresh sample of 60 papers the two readers agree on 97% of the code, 77% of the data and all of the weights judgments, and the second reading replaces the first on 245 papers. Papers that only simulate on standard test grids such as IEEE bus systems have their own group, because those grids give the topology and parameters, not a dataset. The numbers are model-assisted, not hand-verified, and data availability is the least certain of the three. The table is <a href="./data/availability.csv">data/availability.csv</a>.'; host.appendChild(n);
-            const COL = { 'public link': '#228833', 'public third-party dataset': '#009988', 'standard test grid, data simulated': '#33BBEE', 'link dead': '#CCBB44', 'on request or restricted': '#CC3311', 'on request or planned': '#CC3311', 'not mentioned': '#BBBBBB' };
-            const box = document.createElement('div'); host.appendChild(box);
-            const cats = Object.keys(S.rows), names = [...new Set(cats.flatMap(c => Object.keys(S.rows[c])))];
-            const ord = ['public link', 'public third-party dataset', 'standard test grid, data simulated', 'on request or restricted', 'on request or planned', 'link dead', 'not mentioned'].filter(x => names.includes(x));
-            const c = new ApexCharts(box, { chart: { type: 'bar', stacked: true, stackType: '100%', height: 190, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
-                plotOptions: { bar: { horizontal: true, barHeight: '62%' } }, stroke: { width: 1, colors: ['#fff'] }, legend: { position: 'bottom', fontSize: '12px' }, grid: { borderColor: css('--border') },
-                dataLabels: { enabled: true, formatter: (v, o) => { const x = o.w.config.series[o.seriesIndex].data[o.dataPointIndex]; return v > 6 ? x + ' (' + Math.round(v) + '%)' : ''; }, style: { fontSize: '11px' } },
-                colors: ord.map(x => COL[x]), xaxis: { categories: cats, labels: { show: false } }, yaxis: { labels: { style: { fontSize: '13px', fontWeight: 600 } } },
-                series: ord.map(o => ({ name: o, data: cats.map(cn => S.rows[cn][o] || 0) })), tooltip: { y: { formatter: (v, o) => v + ' papers' } } });
-            c.render();
-            if (S.by_category) {
-                const t = document.createElement('table'); t.style.marginTop = '8px'; t.innerHTML = '<tr><th>Category</th><th>Papers</th><th>Public code</th><th>Own dataset</th><th>Public third-party dataset</th><th>Standard test grid only</th><th>On request or restricted</th></tr>';
-                Object.entries(S.by_category).sort((a, b) => b[1].papers - a[1].papers).forEach(([k, v]) => { const tr = document.createElement('tr'); const pc = x => (x || 0) + ' (' + Math.round(100 * (x || 0) / v.papers) + '%)';
-                    tr.innerHTML = '<td><b>' + k + '</b></td><td>' + v.papers + '</td><td>' + pc(v.code_public) + '</td><td>' + pc(v.data_own) + '</td><td>' + pc(v.data_third_party) + '</td><td>' + pc(v.data_test_grid) + '</td><td>' + pc(v.data_restricted) + '</td>'; t.appendChild(tr); });
-                const wrap = document.createElement('div'); wrap.appendChild(t); host.appendChild(wrap); foldable(host, 'Show breakdown by category', wrap); host.appendChild(wrap);
-            }
-        }).catch(() => {});
-    }
-
-    // ------------------------------------------------ datasets and benchmarks ------------------------------------------------
-    let datasetRows = null;
+    // ------------------------------------------------ public resources ------------------------------------------------
+    // being rebuilt from the new availability check (2026-12)
     function renderDatasets() {
         const host = document.getElementById('htmlView');
-        const draw = all => {
-            // only what anyone can download: a web link is given and the link check did not find it dead or empty
-            const hasLink = r => ['link', 'code_link', 'weights_link'].some(k => /^https?:/.test(((r[k] || '').split(' ; ')[0] || '').trim()));
-            const rows = all.filter(r => hasLink(r) && !/dead|empty/.test(r.link_status || ''));
-            host.innerHTML = '';
-            const h = document.createElement('h3'); h.textContent = 'Public datasets, code and model weights'; host.appendChild(h);
-            const n = document.createElement('p'); n.className = 'note'; host.appendChild(n);
-            const defs = document.createElement('div'); defs.innerHTML = '<table style="max-width:820px"><tr><th></th><th>Type</th><th>Definition</th><th>Test</th></tr>' + [['D','dataset','Downloadable data files to train or evaluate on, such as grids, scenarios, time series or waveforms','Can you open files that hold data?'],['B','benchmark','A defined evaluation with tasks, splits, metrics and usually baselines, maybe with a leaderboard','Is there a protocol that makes results comparable?'],['G','generator','Code that creates data or scenarios on demand','Can you produce new data with it?'],['T','toolkit','Software to simulate or work with grids, including simulators, RL environments and libraries','Do you run it rather than read data from it?'],['C','code','The repository of one paper that only reproduces its experiments','Is it the code of a single paper?'],['W','weights','Trained model files','Can you load a checkpoint?']].map(r => '<tr><td><span class="tb" style="background:' + ({D:'#0077BB',B:'#EE7733',G:'#009988',T:'#CC3311',C:'#33BBEE',W:'#EE3377'})[r[0]] + '">' + r[0] + '</span></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</table><p class="note">Checked: by hand means a person opened the page, API or browser means the record was read through an API or in a browser, link live (API) means only that the link answers. A resource can have several badges. A benchmark that ships its data is D and B. A benchmark that uses data of others is B. An environment is T.</p><p class="note"><b>Graph column.</b> ready for GNN: graph-structured samples or trained GNN checkpoints that you can use without building anything. grid data: grid data that can become a graph, but you have to build it (MATPOWER, OpenDSS or pandapower files, csv or parquet tables). other: not graph, for example RL environments, plain time series or location data. A generator counts as ready for GNN only if it can output GNN-ready data. Only the first reviewed rows are classified so far, the others show unchecked.</p>';
-            foldable(host, 'What do the type badges mean?', defs); host.appendChild(defs);
-            const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:10px;margin:6px 0'; host.appendChild(bar);
-            const q = document.createElement('input'); q.type = 'text'; q.placeholder = 'Filter by name or area'; q.style.cssText = 'flex:1;max-width:340px;font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
-            const ty = document.createElement('select'); ty.style.cssText = 'font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)';
-            ['all types', 'dataset', 'benchmark', 'generator', 'toolkit', 'code', 'weights'].forEach(x => ty.add(new Option(x, x)));
-            const gr = document.createElement('select'); gr.style.cssText = ty.style.cssText; ['all graph classes', 'ready for GNN', 'grid data', 'other'].forEach(x => gr.add(new Option(x, x))); bar.append(q, ty, gr);
-            const nCur = rows.filter(r => r.origin !== 'survey').length;
-            const t = document.createElement('table'); host.appendChild(t);
-            const cell = (tr, v) => { const td = document.createElement('td'); const x = (v || '').trim(); td.textContent = x || 'unchecked'; if (!x || x === 'unchecked') td.className = 'unk'; tr.appendChild(td); return td; };
-            const link = (tr, v, none) => { const td = document.createElement('td'), u = (v || '').split(' ; ')[0].trim();
-                if (/^https?:/.test(u)) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 30); td.appendChild(a); }
-                else { td.textContent = none; td.className = 'unk'; } tr.appendChild(td); };
-            const TB = { dataset: ['D', '#0077BB'], benchmark: ['B', '#EE7733'], generator: ['G', '#009988'], toolkit: ['T', '#CC3311'], code: ['C', '#33BBEE'], weights: ['W', '#EE3377'] };
-            const typeCell = (tr, v) => { const td = document.createElement('td'); td.style.whiteSpace = 'nowrap';
-                v.split('+').map(x => x.trim()).filter(Boolean).forEach(t => { const b = TB[t] || ['?', '#888']; const e = document.createElement('span'); e.className = 'tb'; e.textContent = b[0]; e.style.background = b[1]; e.dataset.tip = t; td.appendChild(e); }); tr.appendChild(td); };
-            const links = (tr, r) => { const td = document.createElement('td'), seen = new Set(), parts = [];
-                [['data', r.link], ['code', r.code_link], ['weights', r.weights_link]].forEach(([lab, v]) => { const u = (v || '').split(' ; ')[0].trim(); if (/^https?:/.test(u) && !seen.has(u)) { seen.add(u); parts.push([lab, u]); } });
-                if (!parts.length) { td.textContent = 'unchecked'; td.className = 'unk'; }
-                parts.forEach(([lab, u], i) => { if (i) td.append(' · '); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = parts.length > 1 ? lab : u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 30); td.appendChild(a); });
-                tr.appendChild(td); };
-            let sortKey = null, sortDir = 1;
-            const COLS = [['Resource', 'name'], ['Type', 'type'], ['Graph', 'graph'], ['Area or tasks', 'tasks'], ['Year', 'year'], ['License', 'license_data'], ['Link', 'link'], ['Checked', 'verified']];
-            const fill = () => {
-                const f = q.value.trim().toLowerCase(), k = ty.value;
-                const sel = rows.filter(r => (k === 'all types' || (r.type || 'dataset').includes(k)) && (gr.value === 'all graph classes' || r.graph === gr.value) && (!f || [r.name, r.tasks, r.platform].join(' ').toLowerCase().includes(f)));
-                n.innerHTML = sel.length + ' of ' + rows.length + ' public resources (without a public link a resource is not listed). The first ' + nCur + ' are curated datasets, benchmarks, generators, toolkits and model sets that pass our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md#curated-resources-datasets-benchmarks-toolkits-inclusion-rule" target="_blank" rel="noopener">inclusion rule</a>. The others are the code, datasets and weights that the surveyed papers release (from our <a href="https://github.com/KIT-IAI-DRACOS/gml4ps-atlas/blob/main/docs/AVAILABILITY_PROTOCOL.md" target="_blank" rel="noopener">availability survey</a>, links checked by request). "unchecked" marks a field that is not verified yet and "-" means there is none. Full table: <a href="./data/datasets_benchmarks.csv">data/datasets_benchmarks.csv</a>.';
-                if (sortKey) sel.sort((a, b) => { const x = (a[sortKey] || '').trim(), y = (b[sortKey] || '').trim(); const ux = !x || x === 'unchecked', uy = !y || y === 'unchecked'; if (ux !== uy) return ux ? 1 : -1;
-                    return sortKey === 'year' ? (parseInt(x) - parseInt(y)) * sortDir : x.localeCompare(y, undefined, { numeric: true }) * sortDir; });
-                t.innerHTML = ''; const hr = t.insertRow();
-                COLS.forEach(([lab, key]) => { const th = document.createElement('th'); th.textContent = lab + (sortKey === key ? (sortDir > 0 ? ' ▲' : ' ▼') : ''); th.style.cursor = 'pointer'; th.title = 'Sort by ' + lab.toLowerCase();
-                    th.onclick = () => { if (sortKey === key) sortDir = -sortDir; else { sortKey = key; sortDir = key === 'year' ? -1 : 1; } fill(); }; hr.appendChild(th); });
-                sel.forEach(r => { const tr = document.createElement('tr'); cell(tr, r.name).style.fontWeight = '600'; typeCell(tr, r.type || 'dataset'); cell(tr, r.graph); cell(tr, (r.tasks || '').replace(/\s*\((from )?(the )?review table\)/i, '')); cell(tr, r.year); cell(tr, r.license_data);
-                    links(tr, r); cell(tr, (r.verified || '').replace(/ 20\d\d-\d\d-\d\d$/, '')); t.appendChild(tr); });
-            };
-            q.oninput = fill; ty.onchange = fill; gr.onchange = fill; fill();
-        };
-        if (datasetRows) return draw(datasetRows);
-        Papa.parse('./data/datasets_benchmarks.csv', { download: true, header: true, skipEmptyLines: true, complete: res => { datasetRows = res.data.filter(r => r.name); draw(datasetRows); }, error: () => { host.textContent = 'Could not load the resources table.'; } });
+        host.innerHTML = '';
+        const h = document.createElement('h3'); h.textContent = 'Public resources'; host.appendChild(h);
+        const n = document.createElement('p'); n.className = 'note'; n.textContent = 'This tab is being rebuilt.'; host.appendChild(n);
     }
 
     // ------------------------------------------------ special figures ------------------------------------------------
