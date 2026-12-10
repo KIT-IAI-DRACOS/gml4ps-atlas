@@ -1560,12 +1560,12 @@
         requestAnimationFrame(() => ch.render()); trendCharts.push(ch);
     }
     function renderTrends() {
-        const grid = startFigs('Share of the papers of each publication year that mention a method at least five times in the main text.');
+        const grid = startFigs('Share of the papers of each publication year that mention a method at least five times in the main text. The Atlas counts mentions in the full text, so its shares differ from those in the paper.');
         // values of the review figures (full-text counts, main text without introduction, conclusion, future work and references)
         const FIGS = [
-            ['Reinforcement learning', CATCOL['Optimization & Control'], ['2021', '2022', '2023', '2024', '2025', '2026'], [0, 4, 5, 15, 41, 54], [17, 54, 87, 172, 306, 333], [0.0, 7.3, 5.6, 9.0, 13.4, 16.2], 'Share of papers (%)',
+            ['Reinforcement learning', CATCOL['Optimization & Control'], ['≤2021', '2022', '2023', '2024', '2025', '2026'], [0, 4, 5, 15, 41, 54], [32, 54, 87, 172, 306, 333], [0.0, 7.3, 5.6, 9.0, 13.4, 16.2], 'Share of papers (%)',
              'The share of RL publications grows from about seven percent in 2022 to 16.2 percent in 2026.'],
-            ['Physics-informed methods', CATCOL['Grid Topology & State'], ['2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 14, 46], [17, 54, 87, 172, 306, 333], [5.6, 1.8, 2.2, 4.5, 4.6, 13.8], 'Share of papers (%)',
+            ['Physics-informed methods', CATCOL['Grid Topology & State'], ['≤2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 14, 46], [32, 54, 87, 172, 306, 333], [3.1, 1.8, 2.2, 4.5, 4.6, 13.8], 'Share of papers (%)',
              'The share of physics-informed publications rises from about two percent in 2022 to 13.8 percent in 2026.'],
             ['Explainability', isDark() ? '#CC6699' : '#882255', ['≤2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 16, 36], [32, 53, 87, 172, 303, 326], [3.1, 1.9, 2.3, 4.7, 5.3, 11.0], 'Share of papers (%)',
              'The share of explainability publications rises from about two percent in 2022 to 11.0 percent in 2026, without reviews and surveys.']];
