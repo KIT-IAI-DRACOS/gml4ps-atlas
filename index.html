@@ -142,7 +142,7 @@
             <button class="tab active" data-view="map">Map</button>
             <button class="tab" data-view="share">Categories</button>
             <button class="tab" data-view="trends">Trends</button>
-            <button class="tab" data-view="years">Publication types</button>
+            <button class="tab" data-view="years">Growth</button>
             <button class="tab" data-view="datasets">Public resources</button>
         </div>
         <div id="view">
@@ -1434,14 +1434,14 @@
         const isMap = v === 'map';
         document.getElementById('mapBox').style.display = isMap ? 'block' : 'none';
         document.getElementById('mapLegend').style.display = isMap ? 'flex' : 'none';
-        const isHtml = v === 'trends' || v === 'datasets';
+        const isHtml = v === 'trends' || v === 'datasets' || v === 'share';
         document.getElementById('chartView').style.display = isMap || isHtml ? 'none' : 'block';
         document.getElementById('htmlView').style.display = isHtml ? 'block' : 'none';
         document.getElementById('mapTip').style.display = 'none';
-        if (isMap) { buildMap(MAP.edges || []); applyMapFilter(); startMapAnim(); } else if (v === 'trends') renderTrends(); else if (v === 'datasets') renderDatasets(); else renderChart(v);
+        if (isMap) { buildMap(MAP.edges || []); applyMapFilter(); startMapAnim(); } else if (v === 'trends') renderTrends(); else if (v === 'share') renderCategories(); else if (v === 'datasets') renderDatasets(); else renderChart(v);
     }
     document.querySelectorAll('.tab').forEach(t => t.onclick = () => showView(t.dataset.view));
-    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (chart) renderChart(S.view); }, 200); });
+    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.view === 'map' && papers.length) { buildMap(MAP.edges || []); applyMapFilter(); } else if (S.view === 'trends') renderTrends(); else if (S.view === 'share') renderCategories(); else if (chart) renderChart(S.view); }, 200); });
 
 
 
@@ -1497,8 +1497,7 @@
         trendCharts.forEach(c => c.destroy()); trendCharts = [];
         const host = document.getElementById('htmlView'); host.innerHTML = '';
         const note = document.createElement('p'); note.className = 'note';
-        note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars. Method shares are listed first.'; host.appendChild(note);
-        const bin = y => y <= 2020 ? 0 : y - 2020;
+        note.textContent = 'How often reinforcement learning, physics-informed methods and explainability appear in the papers, by publication year.'; host.appendChild(note);
         {   // cross-cutting methods: share of the papers of each year whose title names the method
             const h = document.createElement('h3'); h.textContent = 'Methods named in paper titles'; host.appendChild(h);
             const sub = document.createElement('p'); sub.className = 'note'; sub.textContent = 'Share of the papers of each year whose title names reinforcement learning, physics-informed methods or explainability. Years before 2022 have too few papers, and 2026 is a partial year.'; host.appendChild(sub);
@@ -1512,6 +1511,22 @@
             c.render(); trendCharts.push(c);
             host.appendChild(document.getElementById('fullTextTopicMethod').content.cloneNode(true));
         }
+    }
+
+    // categories: papers per category, then the subcategories of each category split by publication year
+    function renderCategories() {
+        trendCharts.forEach(c => c.destroy()); trendCharts = [];
+        const host = document.getElementById('htmlView'); host.innerHTML = '';
+        const h0 = document.createElement('h3'); h0.textContent = 'Papers per category'; host.appendChild(h0);
+        const b0 = document.createElement('div'); host.appendChild(b0);
+        const cc = [...d3.rollup(papers, v => v.length, p => p.category).entries()].sort((a, b) => b[1] - a[1]);
+        const c0 = new ApexCharts(b0, { chart: { type: 'bar', height: 60 + 34 * cc.length, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
+            plotOptions: { bar: { horizontal: true, barHeight: '60%', distributed: true } }, legend: { show: false }, grid: { borderColor: css('--border') }, dataLabels: { enabled: true },
+            series: [{ name: 'Papers', data: cc.map(x => x[1]) }], xaxis: { categories: cc.map(x => x[0]) }, colors: cc.map(x => CATCOL[x[0]] || TOL[0]) });
+        c0.render(); trendCharts.push(c0);
+        const note = document.createElement('p'); note.className = 'note'; note.style.marginTop = '14px';
+        note.textContent = 'Publications per subcategory, split by publication year (light = early, dark = recent). A paper with two subcategory tags counts in both bars.'; host.appendChild(note);
+        const bin = y => y <= 2020 ? 0 : y - 2020;
         TREND_SECTIONS.forEach(([cat, col, subDefs]) => {
             const subs = subDefs.map(d => d[0]);
             const cnt = subDefs.map(([, tag]) => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.stags.includes(tag)) a[bin(p.year)]++; }); return a; });
