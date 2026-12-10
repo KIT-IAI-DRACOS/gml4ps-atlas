@@ -47,6 +47,8 @@
         .map-mode { position: absolute; top: 8px; left: 10px; display: flex; gap: 6px; }
         #htmlView { position: absolute; inset: 0; padding: 18px 24px 24px; overflow-y: auto; display: none; }
         .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 26px 24px; margin-top: 14px; }
+        main[data-view="trends"] .figs { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+        .figs .fig > div { min-height: 335px !important; }
         .figs .fig { min-width: 0; } .figs .fig.wide { grid-column: 1 / -1; } #htmlView .fig h3 { margin: 0; } #htmlView .fig .note { margin: 2px 0 0; }
         #htmlView h3 { font-size: 1em; margin: 12px 0 0; } #htmlView h3:first-child { margin-top: 0; }
         #htmlView .note { color: var(--muted); margin: 0 0 6px; font-size: 0.93em; }
@@ -102,7 +104,7 @@
         }
         noscript table { border-collapse: collapse; font-size: 0.93em; width: 100%; } noscript td, noscript th { border-bottom: 1px solid var(--hair); padding: 4px 8px; text-align: left; vertical-align: top; }
         .cmp { margin-left: auto; } .cmp, #cmpClose { font: inherit; font-size: 0.93em; padding: 4px 12px; border: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--accent); cursor: pointer; } .cmp:hover, #cmpClose:hover { background: var(--panel); }
-        #cmpBox { border-left: 1px solid var(--border); overflow-y: auto; min-height: 0; padding: 18px 24px; } @media (min-width: 901px) { main.cmpon, main.cmpon.noside { grid-template-columns: 1fr minmax(360px, 37%); } main.cmpon[data-view="years"] { grid-template-columns: 1fr 46%; } main.cmpon #right { display: none; } main.cmpon[data-view="trends"] .figs { grid-template-columns: repeat(3, 1fr); } }
+        #cmpBox { border-left: 1px solid var(--border); overflow-y: auto; min-height: 0; padding: 18px 24px; } @media (min-width: 901px) { main.cmpon, main.cmpon.noside { grid-template-columns: 1fr minmax(360px, 37%); } main.cmpon[data-view="years"] { grid-template-columns: 1fr 46%; } main.cmpon #right { display: none; } }
         #cmpBox[hidden], .cmp[hidden] { display: none; } #cmpBox .cmphead { display: flex; justify-content: space-between; align-items: center; } #cmpBox img { display: block; width: 100%; height: auto; margin: 8px 0; } #cmpBox p { margin: 0; color: var(--muted); font-size: 0.87em; }
         .cat-head::before { display: none; }
         @media (max-width: 900px) {
@@ -1451,7 +1453,7 @@
     document.querySelectorAll('.copyBib').forEach(b => b.onclick = e => { navigator.clipboard.writeText(document.getElementById(b.dataset.src).textContent); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy BibTeX', 1500); });
 
     // ------------------------------------------------ compare a tab with the matching figure of the paper (arXiv version 1) ------------------------------------------------
-    const PAPER_FIGS = { map: [5, 10, 'Papers per application area'], share: [4, 10, 'Papers per category over time'], trends: [6, 18, 'Reinforcement learning, physics-informed and explainable methods'], years: [3, 9, 'Papers per year and publication type'] };
+    const PAPER_FIGS = { map: [5, 10, 'Papers per application area'], share: [4, 10, 'Papers per category over time'], years: [3, 9, 'Papers per year and publication type'] };
     function setCompare(on) { const box = document.getElementById('cmpBox'); if (box.hidden === !on) return;
         box.hidden = !on; document.querySelector('main').classList.toggle('cmpon', on); document.getElementById('cmpBtn').setAttribute('aria-expanded', String(on)); }
     // the tab content gets narrower or wider next to the paper figure, so redraw it
@@ -1560,7 +1562,7 @@
         requestAnimationFrame(() => ch.render()); trendCharts.push(ch);
     }
     function renderTrends() {
-        const grid = startFigs('Share of the papers of each publication year that mention a method at least five times in the main text. The Atlas counts mentions in the full text, so its shares differ from those in the paper.');
+        const grid = startFigs('Share of the papers of each publication year that mention a method at least five times in the main text.');
         // values of the review figures (full-text counts, main text without introduction, conclusion, future work and references)
         const FIGS = [
             ['Reinforcement learning', CATCOL['Optimization & Control'], ['≤2021', '2022', '2023', '2024', '2025', '2026'], [0, 4, 5, 15, 41, 54], [32, 54, 87, 172, 306, 333], [0.0, 7.3, 5.6, 9.0, 13.4, 16.2], 'Share of papers (%)',
@@ -1574,6 +1576,9 @@
             dataLabels: { enabled: true, offsetY: -24, formatter: v => (Number.isInteger(v) && v !== 0 ? v.toFixed(1) : v) + '%', style: { fontSize: '12px', fontWeight: 600, colors: [css('--text')] } },
             series: [{ name: t, data: pct }], xaxis: { categories: yrs }, yaxis: { min: 0, max: 20, tickAmount: 4, title: ylab, labels: { formatter: v => Math.round(v) } },
             tooltip: { y: { formatter: (v, o) => v + '% (' + cnt[o.dataPointIndex] + ' of ' + den[o.dataPointIndex] + ' papers)' } } }, cap));
+        addFig(grid, 'Use of explainability', { chart: { type: 'pie' }, plotOptions: { pie: { customScale: 0.82, expandOnClick: false } }, series: [50, 27, 23], labels: ['Post hoc', 'Intrinsic', 'Claim only'], colors: isDark() ? ['#CC6699', '#7d4a63', '#777777'] : ['#882255', '#C490AA', '#BBBBBB'],
+            stroke: { width: 1, colors: [css('--bg')] }, dataLabels: { formatter: v => Math.round(v) + '%', style: { fontSize: '12px', fontWeight: 600, colors: isDark() ? ['#ffffff'] : ['#ffffff', '#222222', '#222222'] }, dropShadow: { enabled: false } }, tooltip: { y: { formatter: v => v + '%' } } },
+            'Primary use of explainability in the explainability papers.');
         document.getElementById('htmlView').appendChild(document.getElementById('fullTextTopicMethod').content.cloneNode(true));
     }
 
