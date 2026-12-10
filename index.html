@@ -1500,23 +1500,16 @@
         trendCharts.forEach(c => c.destroy()); trendCharts = [];
         const host = document.getElementById('htmlView'); host.innerHTML = '';
         const note = document.createElement('p'); note.className = 'note';
-        note.textContent = 'How often reinforcement learning, physics-informed methods and explainability appear in the papers, by publication year.'; host.appendChild(note);
-        {   // cross-cutting methods: share of the papers of each year whose title names the method
-            const h = document.createElement('h3'); h.textContent = 'Methods named in paper titles'; host.appendChild(h);
-            const sub = document.createElement('p'); sub.className = 'note'; sub.textContent = 'Share of the papers of each year whose title names reinforcement learning, physics-informed methods or explainability. Years before 2022 have too few papers, and 2026 is a partial year.'; host.appendChild(sub);
-            const box = document.createElement('div'); host.appendChild(box);
-            const tot = {}; TREND_YEARS.forEach(y => tot[y] = rawPapers.filter(p => p.year === y).length);
-            const c = new ApexCharts(box, { chart: { type: 'line', height: 250, toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text') },
-                stroke: { width: 3, curve: 'straight' }, markers: { size: 4 }, dataLabels: { enabled: false }, grid: { borderColor: css('--border') }, legend: { position: 'bottom', fontSize: '12px' },
-                series: Object.entries(TRENDS).map(([name, re]) => ({ name, data: TREND_YEARS.map(y => tot[y] ? +(100 * rawPapers.filter(p => p.year === y && re.test(p.title)).length / tot[y]).toFixed(1) : 0) })),
-                xaxis: { categories: TREND_YEARS, labels: { style: { fontSize: '11px' } } }, yaxis: { min: 0, title: { text: 'Share of annual publications (%)', style: { fontSize: '11px', fontWeight: 400 } }, labels: { style: { fontSize: '11px' }, formatter: x => x.toFixed(0) } },
-                colors: [TOL[0], TOL[1], TOL[2]], tooltip: { y: { formatter: x => x.toFixed(1) + '%' } } });
-            c.render(); trendCharts.push(c);
-            host.appendChild(document.getElementById('fullTextTopicMethod').content.cloneNode(true));
-        }
+        note.textContent = 'Share of the papers of each publication year that mention a method at least five times in the main text, as in the review paper.'; host.appendChild(note);
+        const FIGS = [['Reinforcement learning', 'rl_papers.svg', 'The share of RL publications grows from about seven percent in 2022 to 16.2 percent in 2026.'],
+                      ['Physics-informed methods', 'pinn_papers.svg', 'The share of physics-informed publications rises from about two percent in 2022 to 13.8 percent in 2026.'],
+                      ['Explainability', 'xai_papers.svg', 'Share of research papers per publication year with at least five mentions of explainability terms in the main text.']];
+        const grid = document.createElement('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:6px'; host.appendChild(grid);
+        FIGS.forEach(([t, f, cap]) => { const fig = document.createElement('figure'); fig.style.margin = '0';
+            fig.innerHTML = '<h3 style="margin:0 0 4px">' + t + '</h3><img src="./assets/trends/' + f + '" alt="' + t + ' share of publications per year" style="width:100%;max-width:420px;display:block"><figcaption class="note" style="margin-top:4px">' + cap + '</figcaption>'; grid.appendChild(fig); });
+        host.appendChild(document.getElementById('fullTextTopicMethod').content.cloneNode(true));
     }
 
-    // categories: papers per category, then the subcategories of each category split by publication year
     function renderCategories() {
         trendCharts.forEach(c => c.destroy()); trendCharts = [];
         const host = document.getElementById('htmlView'); host.innerHTML = '';
