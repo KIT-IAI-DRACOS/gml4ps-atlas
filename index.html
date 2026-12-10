@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GML4PS Atlas: Graph Machine Learning for Power Systems</title>
     <link rel="icon" type="image/svg+xml" href="./assets/gml4ps-mark.svg">
+    <script>/* light unless the visitor chose dark before */ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
     <script src="./vendor/d3.min.js"></script>
     <script src="./vendor/papaparse.min.js"></script>
     <script src="./vendor/apexcharts.min.js"></script>
@@ -12,7 +13,9 @@
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/source-sans-3-latin-400.woff2') format('woff2'); }
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/source-sans-3-latin-600.woff2') format('woff2'); }
         @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/source-sans-3-latin-700.woff2') format('woff2'); }
-        :root { --bg: #ffffff; --panel: #fafafa; --card: #ffffff; --border: #e6e6e6; --hair: #e6e6e6; --hover: #f1f1f1; --text: #222222; --muted: #6b6b6b; --accent: #0077BB; --veil: rgba(255,255,255,0.88); }
+        :root { --bg: #ffffff; --panel: #fafafa; --card: #ffffff; --border: #e6e6e6; --hair: #e6e6e6; --hover: #f1f1f1; --text: #222222; --muted: #6b6b6b; --accent: #0077BB; --veil: rgba(255,255,255,0.88); --gold-row: #FDF8E6; color-scheme: light; }
+        :root[data-theme="dark"] { --bg: #16191d; --panel: #1c2025; --card: #1c2025; --border: #363c44; --hair: #2c3138; --hover: #272c33; --text: #e8e8e8; --muted: #a3a9b1; --accent: #4DB2EC; --veil: rgba(22,25,29,0.88); --gold-row: #302b18; color-scheme: dark; }
+        header .logo img.dark, :root[data-theme="dark"] header .logo img.light { display: none; } :root[data-theme="dark"] header .logo img.dark { display: block; }
         * { box-sizing: border-box; }
         html, body { height: 100%; margin: 0; }
         body { font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px;
@@ -27,7 +30,7 @@
         header .meta { font-size: 0.87em; } header .btns { display: flex; gap: 8px; align-items: center; }
         header .btns > * { font: inherit; font-size: 0.93em; padding: 4px 12px; border-radius: 0; border: 1px solid var(--border); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; line-height: 1.4; }
         header .btns > .ghost:hover { background: var(--panel); text-decoration: none; }
-        @media (max-width: 1340px) { header .meta { display: none; } }
+        @media (max-width: 1420px) { header .meta { display: none; } }
         main { display: grid; grid-template-columns: 360px 1fr; grid-template-rows: auto 1fr; min-height: 0; }
         main > .tabs { grid-column: 1 / -1; }
         main.noside { grid-template-columns: 1fr; } main.noside #right { display: none !important; }
@@ -127,7 +130,7 @@
 <body>
 
 <header>
-    <a class="logo" href="./" aria-label="GML4PS Atlas, home"><img src="./assets/gml4ps-logo.svg" alt="GML4PS Atlas"></a>
+    <a class="logo" href="./" aria-label="GML4PS Atlas, home"><img class="light" src="./assets/gml4ps-logo.svg" alt="GML4PS Atlas"><img class="dark" src="./assets/gml4ps-logo-dark.svg" alt="GML4PS Atlas"></a>
     <div class="titleblock">
         <h1>Graph Machine Learning for Power Systems</h1>
         <span class="sub companion">Companion to <a href="https://arxiv.org/abs/2608.16494" target="_blank" rel="noopener">Graph Machine Learning: An Opportunity for Power Systems</a></span>
@@ -139,6 +142,7 @@
             <button type="button" class="ghost" onclick="document.getElementById('citeDlg').showModal()">Cite</button>
             <a class="ghost" href="./DRACOS.csv" download>CSV</a>
             <button type="button" class="ghost" onclick="openSuggest()">Missing or wrongly sorted paper?</button>
+            <button type="button" class="ghost" id="themeBtn">Dark</button>
         </span>
     </div>
 </header>
@@ -150,7 +154,7 @@
         <button class="tab" data-view="trends">Trends</button>
         <button class="tab" data-view="years">Growth</button>
         <button class="tab" data-view="datasets">Public resources</button>
-        <button type="button" class="cmp" id="cmpBtn" aria-expanded="false"></button>
+        <button type="button" class="cmp" id="cmpBtn" hidden aria-expanded="false"></button>
     </div>
     <aside id="right">
         <div class="search-row"><input type="text" id="searchInput" placeholder="Search title or author" autocomplete="off"></div>
@@ -164,7 +168,7 @@
         <div id="view">
             <div id="loading">Loading…</div>
             <div id="mapBox"><canvas id="mapCanvas"></canvas><div class="map-tip" id="mapTip"></div><div class="map-mode" id="mapMode"><button type="button" data-mode="dots" class="on">Papers</button><button type="button" data-mode="pie">Pie chart</button></div></div>
-            <div class="map-legend" id="mapLegend">
+            <div class="map-legend" id="mapLegend" style="visibility:hidden">
                 <span>Rings are publication years, <span id="yearMin"></span> in the centre to <span id="yearMax"></span> at the rim. Color is the category, dot size the citations.</span>
             </div>
             <div id="htmlView"></div>
@@ -1460,6 +1464,11 @@
             document.getElementById('cmpTitle').textContent = 'Fig. ' + f[0] + ' in the paper'; document.getElementById('cmpLink').href = 'https://arxiv.org/pdf/2608.16494v1#page=' + f[1];
             setCompare(true); redrawTab(); };
     }
+    // ------------------------------------------------ light or dark: always light until the visitor switches ------------------------------------------------
+    const themeBtn = document.getElementById('themeBtn'), themeLabel = () => { themeBtn.textContent = isDark() ? 'Light' : 'Dark'; themeBtn.title = isDark() ? 'Switch to the light page' : 'Switch to the dark page'; };
+    themeBtn.onclick = () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark';
+        try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch (e) {} themeLabel(); redrawTab(); };
+    themeLabel();
     document.getElementById('cmpClose').onclick = () => { setCompare(false); redrawTab(); };
 
     // ------------------------------------------------ views ------------------------------------------------
@@ -1546,7 +1555,7 @@
         const f12 = { fontSize: '12px' }, t12 = { fontSize: '12px', fontWeight: 400 };
         const lab = (a, extra) => ({ ...a, labels: { ...(a && a.labels), style: { ...f12, ...((a && a.labels && a.labels.style) || {}) } }, title: { text: (a && a.title) || '', style: t12 } });
         const ch = new ApexCharts(box, { ...o, chart: { type: 'bar', height: FIG_H, width: '100%', toolbar: { show: false }, background: 'transparent', fontFamily: '"Source Sans 3", sans-serif', foreColor: css('--text'), animations: { enabled: true, speed: 700 }, ...o.chart },
-            fill: { opacity: 1 }, grid: { borderColor: css('--border'), padding: { left: 4, right: 12, top: -6, bottom: 0 } }, legend: { position: 'bottom', fontSize: '12px', ...o.legend },
+            theme: { mode: isDark() ? 'dark' : 'light' }, tooltip: { ...o.tooltip, theme: isDark() ? 'dark' : 'light' }, fill: { opacity: 1 }, grid: { borderColor: css('--border'), padding: { left: 4, right: 12, top: -6, bottom: 0 } }, legend: { position: 'bottom', fontSize: '12px', ...o.legend },
             xaxis: lab(o.xaxis), yaxis: lab(o.yaxis) });
         requestAnimationFrame(() => ch.render()); trendCharts.push(ch);
     }
@@ -1558,7 +1567,7 @@
              'The share of RL publications grows from about seven percent in 2022 to 16.2 percent in 2026.'],
             ['Physics-informed methods', CATCOL['Grid Topology & State'], ['2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 14, 46], [17, 54, 87, 172, 306, 333], [5.6, 1.8, 2.2, 4.5, 4.6, 13.8], 'Share of papers (%)',
              'The share of physics-informed publications rises from about two percent in 2022 to 13.8 percent in 2026.'],
-            ['Explainability', '#882255', ['≤2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 16, 36], [32, 53, 87, 172, 303, 326], [3.1, 1.9, 2.3, 4.7, 5.3, 11.0], 'Share of papers (%)',
+            ['Explainability', isDark() ? '#CC6699' : '#882255', ['≤2021', '2022', '2023', '2024', '2025', '2026'], [1, 1, 2, 8, 16, 36], [32, 53, 87, 172, 303, 326], [3.1, 1.9, 2.3, 4.7, 5.3, 11.0], 'Share of papers (%)',
              'The share of explainability publications rises from about two percent in 2022 to 11.0 percent in 2026, without reviews and surveys.']];
         FIGS.forEach(([t, col, yrs, cnt, den, pct, ylab, cap]) => addFig(grid, t, {
             plotOptions: { bar: { columnWidth: '58%', dataLabels: { position: 'top' } } }, colors: [col],
@@ -1580,9 +1589,9 @@
         const bin = y => y <= 2020 ? 0 : y - 2020, order = cc.map(x => x[0]);
         TREND_SECTIONS.slice().sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).forEach(([cat, col, subDefs]) => {
             const cnt = subDefs.map(([, tag]) => { const a = [0, 0, 0, 0, 0, 0, 0]; rawPapers.forEach(p => { if (p.year <= 2026 && p.stags.includes(tag)) a[bin(p.year)]++; }); return a; });
-            const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.interpolateRgb('#ffffff', col)(0.3), d3.color(col).darker(0.8).formatHex());
+            const tot = cnt.map(a => d3.sum(a)), ramp = d3.interpolateLab(d3.interpolateRgb('#ffffff', col)(0.3), d3.color(col).darker(isDark() ? 0.4 : 0.8).formatHex());
             addFig(grid, cat, { chart: { stacked: true }, plotOptions: { bar: { horizontal: true, barHeight: thick(subDefs.length) } }, dataLabels: { enabled: false },
-                stroke: { width: 1, colors: ['#fff'] }, legend: { itemMargin: { horizontal: 4, vertical: 0 } }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
+                stroke: { width: 1, colors: [css('--bg')] }, legend: { itemMargin: { horizontal: 4, vertical: 0 } }, colors: BIN_LABELS.map((_, i) => ramp(i / 6)),
                 series: BIN_LABELS.map((n, i) => ({ name: n, data: cnt.map(a => a[i]) })),
                 xaxis: { min: 0, max: 120, tickAmount: 3, categories: subDefs.map((d, i) => d[0] + ' (' + tot[i] + ')'), title: 'Papers' }, yaxis: ylabels, tooltip: { shared: false } });
         });
@@ -1633,6 +1642,7 @@
     const hexA = (h, a) => { const c = d3.color(h); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')'; };
     const rampFn = () => d3.interpolateLab('#c3dcee', '#0b4f7c');       // one hue (the accent blue): oldest = faint, newest = strongest
     const yearColor = d3.scaleSequential(t => rampFn()(t)).clamp(true);
+    function isDark() { return document.documentElement.dataset.theme === 'dark'; }
     const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
     const radius0 = d => 2.5 + 0.9 * Math.sqrt(Math.min(d.cites, 200)), radius = d => d.rr !== undefined ? d.rr : radius0(d);
     const gradientCss = () => 'linear-gradient(to right,' + d3.range(0, 1.01, 0.1).map(t => rampFn()(t)).join(',') + ')';
@@ -1670,7 +1680,7 @@
         const avail = 2 * Math.PI - WEDGE - GAP * order.length; let ang = -Math.PI / 2 + WEDGE; MAP.sectors = [];
         order.forEach(c => { const span = avail * catCount(c) / N; MAP.sectors.push({ cat: c, a0: ang + GAP / 2, a1: ang + GAP / 2 + span, n: catCount(c) }); ang += span + GAP; });
         MAP.rings = { cx, cy, Rmax, R0, rin, rout, yrs, WEDGE };
-        document.getElementById('mapLegend').style.top = (canvas.parentElement.offsetTop + cy + Rmax + (MAP.narrow ? 6 : 22)) + 'px';   // caption right under the circle
+        document.getElementById('mapLegend').style.visibility = ''; document.getElementById('mapLegend').style.top = (canvas.parentElement.offsetTop + cy + Rmax + (MAP.narrow ? 6 : 22)) + 'px';   // caption right under the circle
         const Rs = {}; MAP.sectors.forEach(f => { Rs[f.cat] = f; });
         const rd0 = Math.sqrt(0.40 * (Rmax * Rmax - R0 * R0) / Wt);
         let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -1726,14 +1736,14 @@
             ctx.restore(); return;
         }
         // 1. rings and sectors
-        const CAT0 = 0, CAT = css('--border'); ctx.globalAlpha = Math.min(1, MAP.anim * 3); ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(120,120,120,0.22)';
+        const CAT0 = 0, CAT = css('--border'); ctx.globalAlpha = Math.min(1, MAP.anim * 3); ctx.lineWidth = 1 / k; ctx.strokeStyle = isDark() ? 'rgba(200,200,200,0.20)' : 'rgba(120,120,120,0.22)';
         G.yrs.forEach(y => { ctx.beginPath(); ctx.arc(G.cx, G.cy, G.rout[y], 0, 2 * Math.PI); ctx.stroke(); });
-        MAP.sectors.forEach(f => { ctx.fillStyle = hexA(CATCOL[f.cat] || '#888888', 0.07); ctx.beginPath(); ctx.arc(G.cx, G.cy, G.Rmax, f.a0, f.a1); ctx.arc(G.cx, G.cy, G.R0, f.a1, f.a0, true); ctx.closePath(); ctx.fill(); });
+        MAP.sectors.forEach(f => { ctx.fillStyle = hexA(CATCOL[f.cat] || '#888888', isDark() ? 0.16 : 0.07); ctx.beginPath(); ctx.arc(G.cx, G.cy, G.Rmax, f.a0, f.a1); ctx.arc(G.cx, G.cy, G.R0, f.a1, f.a0, true); ctx.closePath(); ctx.fill(); });
         ctx.fillStyle = css('--muted'); ctx.font = (10.5 / k) + 'px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         G.yrs.forEach(y => { if (y % 2 === 0 || y === G.yrs[G.yrs.length - 1]) { const r = (G.rin[y] + G.rout[y]) / 2, t = -Math.PI / 2 + G.WEDGE / 2; ctx.fillText(y, G.cx + r * Math.cos(t), G.cy + r * Math.sin(t)); } });
         ctx.globalAlpha = 1;
         // 2. citation lines of the hovered paper, UNDER the dots
-        if (h) { ctx.lineWidth = 1 / k; ctx.strokeStyle = 'rgba(70,70,70,0.40)'; ctx.beginPath();
+        if (h) { ctx.lineWidth = 1 / k; ctx.strokeStyle = isDark() ? 'rgba(210,210,210,0.40)' : 'rgba(70,70,70,0.40)'; ctx.beginPath();
             nb.forEach(n => { ctx.moveTo(n.x, n.y); ctx.lineTo(h.x, h.y); }); ctx.stroke(); }
         // 3. dots (with a hover: only the hovered paper and the papers citing it stay strong)
         const A = MAP.anim, y0a = G.yrs[0], span = Math.max(1, G.yrs[G.yrs.length - 1] - y0a);
