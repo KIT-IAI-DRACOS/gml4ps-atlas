@@ -1560,13 +1560,25 @@
         const host = document.getElementById('htmlView');
         const draw = html => {
             host.innerHTML = html;
-            const q = host.querySelector('#prq'); if (!q) return;
-            q.oninput = () => { const f = q.value.trim().toLowerCase();
-                host.querySelectorAll('#pr table.res tr').forEach((tr, i) => { if (!tr.querySelector('td')) return;
-                    const txt = (tr.textContent + ' ' + Array.from(tr.querySelectorAll('a')).map(a => a.href + ' ' + (a.title || '')).join(' ')).toLowerCase();
-                    tr.style.display = !f || txt.includes(f) ? '' : 'none'; }); };
-            host.querySelectorAll('#pr a[href^="#pr-"]').forEach(a => a.onclick = e => { e.preventDefault(); const t = host.querySelector(a.getAttribute('href')); if (!t) return; if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior: 'smooth' }); });
+            const secs = [...host.querySelectorAll('#pr .prsec')], tabs = [...host.querySelectorAll('#pr .prtab')], q = host.querySelector('#prq');
+            const filter = () => { const f = (q && q.value || '').trim().toLowerCase();
+                secs.forEach(sec => { const only = sec.querySelector('.gmlonly'); sec.querySelectorAll('tr').forEach(tr => { if (!tr.querySelector('td')) return;
+                    const txt = (tr.textContent + ' ' + [...tr.querySelectorAll('a')].map(a => a.href + ' ' + (a.title || '')).join(' ')).toLowerCase();
+                    tr.style.display = (!f || txt.includes(f)) && (!only || !only.checked || tr.classList.contains('gmlrow')) ? '' : 'none'; }); }); };
+            const show = (id, gml) => { secs.forEach(x => x.classList.toggle('on', x.dataset.sec === id)); tabs.forEach(t => t.classList.toggle('on', t.dataset.sec === id));
+                const sec = secs.find(x => x.dataset.sec === id), only = sec && sec.querySelector('.gmlonly'); if (only && gml !== undefined) only.checked = gml; filter();
+                const bar = host.querySelector('#pr .prtabs'); if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+            tabs.forEach(t => t.onclick = () => show(t.dataset.sec));
+            host.querySelectorAll('#pr .gmlonly').forEach(c => c.onchange = filter);
+            host.querySelectorAll('#pr a[href^="#pr-"]').forEach(a => a.onclick = e => { e.preventDefault(); const h = a.getAttribute('href').slice(4); const [id, opt] = h.split('?'); show(id, opt === 'gml'); });
+            if (q) q.oninput = filter;
+            // sort a table by clicking its column header (text, or number of papers in the Mentioned in column)
+            host.querySelectorAll('#pr table.res').forEach(tb => { const hr = tb.querySelector('tr'); [...hr.children].forEach((th, ci) => { let dir = 1; th.title = 'Sort'; th.onclick = () => {
+                const rows = [...tb.querySelectorAll('tr')].slice(1), key = tr => { const c = tr.children[ci]; const m = c && c.textContent.match(/^(\d+) papers/); return m ? +m[1] : (c ? c.textContent.trim().toLowerCase() : ''); };
+                rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === 'number' || typeof y === 'number' ? ((typeof y === 'number' ? y : 1) - (typeof x === 'number' ? x : 1)) : x.localeCompare(y)) * dir; }); dir = -dir; rows.forEach(r => tb.appendChild(r)); }; }); });
             host.querySelectorAll('#pr table.res a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+            if (secs.length) show(secs[0].dataset.sec);
+            window.scrollTo && host.scrollTo(0, 0);
         };
         if (prHtml) return draw(prHtml);
         fetch('./data/public_resources.html').then(r => r.ok ? r.text() : Promise.reject()).then(t => { prHtml = t; draw(t); }).catch(() => { host.textContent = 'Could not load the public resources.'; });
