@@ -12,9 +12,9 @@ ap.add_argument("--out", default=str(Path.home() / "git-overleaf/graph-ml-power-
 ROOT = Path(__file__).resolve().parent.parent
 TAG = {'#forecasting': 'Forecasting', '#grid-analysis': 'Grid Topology & State', '#optimization-control': 'Optimization & Control', '#faults-reliability': 'Stability & Reliability',
        '#cybersecurity': 'Cybersecurity', '#data-management': 'Data Management', '#survey': 'Foundational & Surveys', '#datasets': 'Foundational & Surveys',
-       '#methodology': 'Foundational & Surveys', '#emerging-apps': 'Emerging Apps'}
+       '#methodology': 'Foundational & Surveys', '#emerging-apps': 'Emerging Apps', '#markets-emissions': 'Markets & Emissions'}
 MUTED = {'Forecasting': '332288', 'Grid Topology & State': '44AA99', 'Optimization & Control': 'DDCC77', 'Stability & Reliability': '88CCEE', 'Cybersecurity': 'CC6677',
-         'Data Management': 'AA4499', 'Emerging Apps': '117733', 'Foundational & Surveys': 'BBBBBB'}
+         'Data Management': 'AA4499', 'Emerging Apps': '117733', 'Foundational & Surveys': 'BBBBBB', 'Markets & Emissions': '882255'}
 P = []
 for r in csv.DictReader(open(ROOT / "DRACOS.csv", encoding="utf-8-sig")):
     cat = next((TAG[t.strip()] for t in r["Manual Tags"].split(";") if t.strip() in TAG), None)
