@@ -10,11 +10,13 @@ import numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--last-year", type=int, default=2026)
 ap.add_argument("--out", default=str(Path.home() / "git-overleaf/graph-ml-power-systems/revision/tikz")); a = ap.parse_args()
 ROOT = Path(__file__).resolve().parent.parent
-TAG = {'#forecasting': 'Forecasting', '#grid-analysis': 'Grid Topology & State', '#optimization-control': 'Optimization & Control', '#faults-reliability': 'Stability & Reliability',
-       '#cybersecurity': 'Cybersecurity', '#data-management': 'Data Management', '#survey': 'Foundational & Surveys', '#datasets': 'Foundational & Surveys',
-       '#methodology': 'Foundational & Surveys', '#emerging-apps': 'Emerging Apps', '#markets-emissions': 'Markets & Emissions'}
-MUTED = {'Forecasting': '332288', 'Grid Topology & State': '44AA99', 'Optimization & Control': 'DDCC77', 'Stability & Reliability': '88CCEE', 'Cybersecurity': 'CC6677',
-         'Data Management': 'AA4499', 'Emerging Apps': '117733', 'Foundational & Surveys': 'BBBBBB', 'Markets & Emissions': '882255'}
+# Labels match the Section 4 titles of the paper; Data Management is discussed in Section 5; emerging applications, surveys, and methodology are one grey sector
+TAG = {'#grid-analysis': 'Grid Analysis and|State Estimation (4.1)', '#forecasting': 'Forecasting (4.2)', '#optimization-control': 'Optimization and|Control (4.3)',
+       '#faults-reliability': 'Fault Diagnosis, Stability,|and Reliability (4.4)', '#cybersecurity': 'Cybersecurity (4.5)', '#markets-emissions': 'Markets and|Emissions (4.6)',
+       '#data-management': 'Data Management|(Section 5)', '#emerging-apps': 'Other', '#survey': 'Other', '#datasets': 'Other', '#methodology': 'Other'}
+MUTED = {'Grid Analysis and|State Estimation (4.1)': '44AA99', 'Forecasting (4.2)': '332288', 'Optimization and|Control (4.3)': 'DDCC77',
+         'Fault Diagnosis, Stability,|and Reliability (4.4)': '88CCEE', 'Cybersecurity (4.5)': 'CC6677', 'Markets and|Emissions (4.6)': '882255',
+         'Data Management|(Section 5)': 'AA4499', 'Other': 'BBBBBB'}
 P = []
 for r in csv.DictReader(open(ROOT / "DRACOS.csv", encoding="utf-8-sig")):
     cat = next((TAG[t.strip()] for t in r["Manual Tags"].split(";") if t.strip() in TAG), None)
@@ -25,7 +27,7 @@ RMAX, R0, GAP, WEDGE = 6.0, 0.55, 0.05, 0.34
 w = [sum(1 for p in P if p[1] == y) + 0.03 * N for y in yrs]; Wt = sum(w); acc = 0; rin = {}; rout = {}
 for y, wy in zip(yrs, w):
     rin[y] = math.sqrt(R0**2 + (RMAX**2 - R0**2) * acc / Wt); acc += wy; rout[y] = math.sqrt(R0**2 + (RMAX**2 - R0**2) * acc / Wt)
-cnt = {c: sum(1 for p in P if p[0] == c) for c in MUTED}; order = sorted(cnt, key=lambda c: -cnt[c])
+cnt = {c: sum(1 for p in P if p[0] == c) for c in MUTED}; order = sorted(cnt, key=lambda c: (c == 'Other', -cnt[c]))   # grey 'Other' sector last
 avail = 2 * math.pi - WEDGE - GAP * len(order); ang = -math.pi / 2 + WEDGE; sec = {}
 for c in order: span = avail * cnt[c] / N; sec[c] = (ang + GAP / 2, ang + GAP / 2 + span); ang += span + GAP
 rd0 = math.sqrt(0.40 * (RMAX**2 - R0**2) / Wt)
@@ -62,9 +64,9 @@ for c in order:
 for side in (True, False):
     S = sorted([l for l in labs if l[1] == side], key=lambda l: -l[3])
     for i in range(1, len(S)):
-        if S[i - 1][3] - S[i][3] < 0.8: S[i][3] = S[i - 1][3] - 0.8
+        if S[i - 1][3] - S[i][3] < 1.1: S[i][3] = S[i - 1][3] - 1.1
 for c, right, x, y in labs:
-    L.append(f"\\node[anchor={'west' if right else 'east'},align={'left' if right else 'right'},font=\\small\\bfseries,text=black!80] at ({x:.3f},{y:.3f}) {{{c.replace('&', chr(92)+'&')}\\\\[-2pt]\\footnotesize\\mdseries {cnt[c]} papers}};")
+    L.append(f"\\node[anchor={'west' if right else 'east'},align={'left' if right else 'right'},font=\\small\\bfseries,text=black!80] at ({x:.3f},{y:.3f}) {{{c.replace('&', chr(92)+'&').replace('|', chr(92)*2)}\\\\[-2pt]\\footnotesize\\mdseries {cnt[c]} papers}};")
 L.append(f"\\node[anchor=north east,inner sep=0pt] at ({RMAX+3.2:.1f},{-(RMAX+1.6):.1f}) {{\\includegraphics[width=3.4cm]{{gml4ps-logo.pdf}}}};")   # GML4PS Atlas logo, top right
 L += ["\\end{tikzpicture}", "\\end{document}"]
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); shutil.copy(Path(__file__).resolve().parent.parent / "assets" / "gml4ps-logo.pdf", out); f = out / "atlas_rings_tikz.tex"; f.write_text("\n".join(L) + "\n")
