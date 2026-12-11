@@ -3,20 +3,21 @@
 Reads data/gml4ps_atlas_papers.csv (column "Subcategory Tags"), writes standalone TikZ files <section>_years_tikz.tex
 and compiles them with latexmk. No Zotero access is needed.
 Usage: make_figures.py [--csv PATH] [--out DIR] [--no-compile] [--last-year 2026] [section ...]
-Sections: grid forecasting optimization stability cyber. A paper with two subcategory tags of one section counts in both bars.
+Sections: grid forecasting optimization stability cyber markets. A paper with two subcategory tags of one section counts in both bars.
 Papers dated after --last-year (default 2026) are left out."""
 import argparse, csv, collections, re, subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PALETTE = {"Grid": "44AA99", "Forecasting": "332288", "Optimization": "DDCC77", "Faults": "88CCEE", "Cyber": "CC6677"}  # Paul Tol muted
+PALETTE = {"Grid": "44AA99", "Forecasting": "332288", "Optimization": "DDCC77", "Faults": "88CCEE", "Cyber": "CC6677", "Markets": "882255"}  # Paul Tol muted
 SECTIONS = {
     "grid": ("Grid", [("#ga-se", "State estimation"), ("#ga-pf", "Power flow"), ("#ga-topo", "Topology and parameter identification"), ("#ga-other", "Other")]),
-    "forecasting": ("Forecasting", [("#fc-load", "Load"), ("#fc-wind", "Wind"), ("#fc-solar-pv", "Solar and PV"), ("#fc-other", "Other (price and carbon)")]),
+    "forecasting": ("Forecasting", [("#fc-load", "Load"), ("#fc-wind", "Wind"), ("#fc-solar-pv", "Solar and PV"), ("#fc-other", "Other")]),
     "optimization": ("Optimization", [("#oc-energy", "Energy management and scheduling"), ("#oc-opf", "Optimal power flow"), ("#oc-uc", "Unit commitment"), ("#oc-other", "Other")]),
     "stability": ("Faults", [("#sr-fault", "Fault detection and localization"), ("#sr-stability", "Stability assessment"), ("#sr-security", "Security and contingency assessment"),
                              ("#sr-cascade", "Cascading failures"), ("#sr-resilience", "Resilience and restoration"), ("#sr-other", "Other")]),
     "cyber": ("Cyber", [("#cy-fdia", "False data injection"), ("#cy-intrusion", "Intrusion detection"), ("#cy-other", "Other")]),
+    "markets": ("Markets", [("#me-price", "Electricity prices"), ("#me-market", "Market operation"), ("#me-emission", "Carbon emissions")]),
 }
 BINS = ["<=2020", "2021", "2022", "2023", "2024", "2025", "2026"]
 MIX = ["!22!white", "!38!white", "!54!white", "!70!white", "!88!white", "", "!65!black"]  # light = early, dark = recent

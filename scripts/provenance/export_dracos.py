@@ -16,7 +16,8 @@ PRIVATE_DIR = Path.home() / "Library/Mobile Documents/com~apple~CloudDocs/RESEAR
 # category tag -> figure category (same grouping as the webpage's TAG_MAP)
 CATS = {"#forecasting": "Forecasting", "#grid-analysis": "Grid", "#optimization-control": "Optimization",
         "#faults-reliability": "Faults", "#cybersecurity": "Cyber", "#data-management": "Data",
-        "#survey": "Foundational", "#datasets": "Foundational", "#methodology": "Foundational", "#emerging-apps": "Emerging"}
+        "#survey": "Foundational", "#datasets": "Foundational", "#methodology": "Foundational", "#emerging-apps": "Emerging",
+        "#markets-emissions": "Markets"}
 HDR = {"Zotero-API-Version": "3"}
 ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); ap.add_argument("--last-year", type=int, default=2025)
 a = ap.parse_args()
@@ -44,7 +45,7 @@ def norm_doi(doi, url):
 
 
 TOP2CAT = {"Forecasting": "Forecasting", "Grid Analysis": "Grid", "Optimization & Control": "Optimization", "Stability & Reliability": "Faults",
-           "Cybersecurity": "Cyber", "Data Management": "Data", "Foundational & Surveys": "Foundational", "Emerging Apps": "Emerging"}
+           "Cybersecurity": "Cyber", "Data Management": "Data", "Foundational & Surveys": "Foundational", "Emerging Apps": "Emerging", "Markets & Emissions": "Markets"}
 colls = {}
 for page in paged("collections"):
     for c in page: colls[c["key"]] = c["data"]
@@ -67,7 +68,7 @@ for page in paged("items/top"):
         venue = d.get("publicationTitle") or d.get("proceedingsTitle") or d.get("bookTitle") or d.get("repository") or d.get("publisher") or ""
         papers.append({"Key": x["key"], "Item Type": d["itemType"], "Publication Year": m.group(0) if m else "", "Author": authors,
                        "Title": d.get("title", ""), "Publication Title": venue, "DOI": d.get("DOI", ""), "Url": d.get("url", ""),
-                       "Date": d.get("date", ""), "_doi": norm_doi(d.get("DOI", ""), d.get("url", "")), "Manual Tags": "; ".join(cat_tags), "Subcategory Tags": "; ".join(sorted(t for t in tags if re.match(r"#(cy|dm|ea|fc|ga|oc|sr)-", t))), "Subcategory": "; ".join(sorted(colls[c]["name"] for c in d.get("collections", []) if colls.get(c, {}).get("parentCollection") and top_cat.get(colls[c]["parentCollection"]) == CATS[cat_tags[0]])), "_cat": CATS[cat_tags[0]], "_year": int(m.group(0)) if m else None})
+                       "Date": d.get("date", ""), "_doi": norm_doi(d.get("DOI", ""), d.get("url", "")), "Manual Tags": "; ".join(cat_tags), "Subcategory Tags": "; ".join(sorted(t for t in tags if re.match(r"#(cy|dm|ea|fc|ga|me|oc|sr)-", t))), "Subcategory": "; ".join(sorted(colls[c]["name"] for c in d.get("collections", []) if colls.get(c, {}).get("parentCollection") and top_cat.get(colls[c]["parentCollection"]) == CATS[cat_tags[0]])), "_cat": CATS[cat_tags[0]], "_year": int(m.group(0)) if m else None})
 print(f"{len(papers)} papers with a category tag; {sum(1 for p in papers if p['_year'] is None)} without a year")
 if not a.write: sys.exit(0)
 
@@ -176,8 +177,9 @@ f.write_text(t)
 names = {"Faults": ("catFaults", "Fault Diagnosis, Stability and Reliability"), "Forecasting": ("catForecasting", "Forecasting"),
          "Optimization": ("catOptimization", "Optimization and Control"), "Grid": ("catGrid", "Grid Analysis and State Estimation"),
          "Cyber": ("catCyber", "Cybersecurity"), "Data": ("catData", "Data Management"),
-         "Foundational": ("catFoundational", "Foundational \\& Surveys"), "Emerging": ("catEmerging", "Emerging Apps")}
-WHITE_TEXT = {"Forecasting", "Data", "Emerging"}          # percent labels: white on dark Tol-muted fills, dark grey on light ones
+         "Foundational": ("catFoundational", "Foundational \\& Surveys"), "Emerging": ("catEmerging", "Emerging Apps"),
+         "Markets": ("catMarkets", "Markets and Emissions")}
+WHITE_TEXT = {"Forecasting", "Data", "Emerging", "Markets"}          # percent labels: white on dark Tol-muted fills, dark grey on light ones
 cnt = Counter(p["_cat"] for p in papers); N = len(papers)
 rank = sorted(names, key=lambda c: -cnt[c])
 f = TIKZ / "applications_overview_tikz.tex"; t = f.read_text()

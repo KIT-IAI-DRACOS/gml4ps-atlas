@@ -414,10 +414,10 @@
   "DOI": "10.48550/arXiv.2106.10529",
   "Url": "",
   "Date": "2021-06-19",
-  "Manual Tags": "#optimization-control",
-  "Subcategory": "OPF",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "17",
-  "Subcategory Tags": "#oc-opf"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "YISLD8UD",
@@ -474,8 +474,8 @@
   "DOI": "10.1145/3459637.3482464",
   "Url": "",
   "Date": "2021-10-26",
-  "Manual Tags": "#methodology; #grid-analysis",
-  "Subcategory": "",
+  "Manual Tags": "#grid-analysis; #methodology",
+  "Subcategory": "State estimation & monitoring",
   "Citations": "38",
   "Subcategory Tags": "#ga-se"
  },
@@ -1209,10 +1209,10 @@
   "DOI": "10.1049/rpg2.12413",
   "Url": "",
   "Date": "2022",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "34",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "JJPS3L2U",
@@ -1449,10 +1449,10 @@
   "DOI": "10.1145/3575813.3597346",
   "Url": "",
   "Date": "June 16, 2023",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "34",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "NTH8Y76Q",
@@ -1869,10 +1869,10 @@
   "DOI": "10.1007/978-3-031-30047-9_35",
   "Url": "",
   "Date": "2023",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "4",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "ISJFWA9R",
@@ -1884,10 +1884,10 @@
   "DOI": "10.1016/j.ijforecast.2023.11.006",
   "Url": "",
   "Date": "2023",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "34",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "HRKDBPIM",
@@ -1989,10 +1989,10 @@
   "DOI": "10.1109/ICPET59380.2023.10367568",
   "Url": "",
   "Date": "2023",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "5",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "B4ET444C",
@@ -2004,10 +2004,10 @@
   "DOI": "",
   "Url": "http://arxiv.org/abs/2301.09038",
   "Date": "2023-01-21",
-  "Manual Tags": "#optimization-control",
-  "Subcategory": "OPF",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "2",
-  "Subcategory Tags": "#oc-opf"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "LN6Z8MVR",
@@ -2280,6 +2280,21 @@
   "Subcategory Tags": "#oc-other"
  },
  {
+  "Key": "HCAALZSG",
+  "Item Type": "journalArticle",
+  "Publication Year": "2023",
+  "Author": "Rokhforoz, Pegah; Montazeri, Mina; Fink, Olga",
+  "Title": "Multi-agent reinforcement learning with graph convolutional neural networks for optimal bidding strategies of generation units in electricity markets",
+  "Publication Title": "Expert Systems with Applications",
+  "DOI": "10.1016/j.eswa.2023.120010",
+  "Url": "",
+  "Date": "2023",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Market operation",
+  "Citations": "37",
+  "Subcategory Tags": "#me-market"
+ },
+ {
   "Key": "SC6MTYIC",
   "Item Type": "journalArticle",
   "Publication Year": "2023",
@@ -2355,19 +2370,19 @@
   "Subcategory Tags": "#ga-pf"
  },
  {
-  "Key": "E4KP7PY2",
+  "Key": "D5ISZHE2",
   "Item Type": "journalArticle",
   "Publication Year": "2023",
-  "Author": "Liu, J.; Yao, C.; Chen, L.",
-  "Title": "Power system transient stability assessment based on gating spatial temporal graph neural network",
-  "Publication Title": "Journal of Electric Power Science and Technology",
-  "DOI": "10.19781/j.issn.1673-9140.2023.02.024",
-  "Url": "",
-  "Date": "2023",
-  "Manual Tags": "#faults-reliability",
-  "Subcategory": "Stability assessment",
-  "Citations": "",
-  "Subcategory Tags": "#sr-stability"
+  "Author": "Wang, Shengyou; Chen, Anthony; Wang, Pinxi; Zhuge, Chengxiang",
+  "Title": "Predicting electric vehicle charging demand using a heterogeneous spatio-temporal graph convolutional network",
+  "Publication Title": "Transportation Research Part C: Emerging Technologies",
+  "DOI": "10.1016/j.trc.2023.104205",
+  "Url": "https://doi.org/10.1016/j.trc.2023.104205",
+  "Date": "2023-08",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "Load",
+  "Citations": "189",
+  "Subcategory Tags": "#fc-load"
  },
  {
   "Key": "ZYHRFSAA",
@@ -3210,6 +3225,21 @@
   "Subcategory Tags": "#oc-other"
  },
  {
+  "Key": "DFARCF65",
+  "Item Type": "journalArticle",
+  "Publication Year": "2024",
+  "Author": "Li, Xueping; Han, Qi",
+  "Title": "An EV Charging Station Load Prediction Method Considering Distribution Network Upgrade",
+  "Publication Title": "IEEE Transactions on Power Systems",
+  "DOI": "10.1109/TPWRS.2023.3311795",
+  "Url": "https://doi.org/10.1109/tpwrs.2023.3311795",
+  "Date": "2024-03",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "Load",
+  "Citations": "43",
+  "Subcategory Tags": "#fc-load"
+ },
+ {
   "Key": "3HC4K24J",
   "Item Type": "conferencePaper",
   "Publication Year": "2024",
@@ -3465,6 +3495,21 @@
   "Subcategory Tags": "#ga-se"
  },
  {
+  "Key": "MGZA52PN",
+  "Item Type": "journalArticle",
+  "Publication Year": "2024",
+  "Author": "Meng, Anbo; Zhu, Jianbin; Yan, Baiping; Yin, Hao",
+  "Title": "Day-ahead electricity price prediction in multi-price zones based on multi-view fusion spatio-temporal graph neural network",
+  "Publication Title": "Applied Energy",
+  "DOI": "10.1016/j.apenergy.2024.123553",
+  "Url": "https://doi.org/10.1016/j.apenergy.2024.123553",
+  "Date": "2024-09",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
+  "Citations": "33",
+  "Subcategory Tags": "#me-price"
+ },
+ {
   "Key": "52QTUTJZ",
   "Item Type": "preprint",
   "Publication Year": "2024",
@@ -3549,10 +3594,10 @@
   "DOI": "10.1109/PSET62496.2024.10808758",
   "Url": "",
   "Date": "2024",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "1",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "WRH5KC6A",
@@ -3759,8 +3804,8 @@
   "DOI": "",
   "Url": "http://arxiv.org/abs/2405.00742",
   "Date": "2024-04-30",
-  "Manual Tags": "#forecasting; #cybersecurity",
-  "Subcategory": "Load",
+  "Manual Tags": "#cybersecurity; #forecasting",
+  "Subcategory": "Other",
   "Citations": "",
   "Subcategory Tags": "#cy-other; #fc-load"
  },
@@ -4258,6 +4303,21 @@
   "Subcategory": "Unit commitment",
   "Citations": "0",
   "Subcategory Tags": "#oc-uc"
+ },
+ {
+  "Key": "EE44JXIR",
+  "Item Type": "journalArticle",
+  "Publication Year": "2024",
+  "Author": "Shi, Jinkai; Zhang, Weige; Bao, Yan; Gao, David Wenzhong; Wang, Zhihao",
+  "Title": "Load Forecasting of Electric Vehicle Charging Stations: Attention Based Spatiotemporal Multi–Graph Convolutional Networks",
+  "Publication Title": "IEEE Transactions on Smart Grid",
+  "DOI": "10.1109/TSG.2023.3321116",
+  "Url": "https://doi.org/10.1109/tsg.2023.3321116",
+  "Date": "2024-05",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "Load",
+  "Citations": "102",
+  "Subcategory Tags": "#fc-load"
  },
  {
   "Key": "C9QGTDUK",
@@ -5280,6 +5340,21 @@
   "Subcategory Tags": "#fc-wind"
  },
  {
+  "Key": "XGBZKKXA",
+  "Item Type": "journalArticle",
+  "Publication Year": "2024",
+  "Author": "Kim, Hyung Joon; Kim, Mun Kyeom",
+  "Title": "Spatial-Temporal Graph Convolutional-Based Recurrent Network for Electric Vehicle Charging Stations Demand Forecasting in Energy Market",
+  "Publication Title": "IEEE Transactions on Smart Grid",
+  "DOI": "10.1109/TSG.2024.3368419",
+  "Url": "https://doi.org/10.1109/tsg.2024.3368419",
+  "Date": "2024-07",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "Load",
+  "Citations": "93",
+  "Subcategory Tags": "#fc-load"
+ },
+ {
   "Key": "E8J4KX75",
   "Item Type": "conferencePaper",
   "Publication Year": "2024",
@@ -6024,10 +6099,10 @@
   "DOI": "10.1016/j.jclepro.2025.147018",
   "Url": "",
   "Date": "2025",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "12",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "L9VAJ7PN",
@@ -6178,6 +6253,21 @@
   "Subcategory": "Other",
   "Citations": "9",
   "Subcategory Tags": "#oc-other"
+ },
+ {
+  "Key": "CTR7ESG3",
+  "Item Type": "journalArticle",
+  "Publication Year": "2025",
+  "Author": "Shi, Wei; Wang, Yufeng; Wang, Ting",
+  "Title": "A short-term residential load forecasting framework based on dynamic spatio-temporal graph neural networks",
+  "Publication Title": "Energy and Buildings",
+  "DOI": "10.1016/j.enbuild.2025.116311",
+  "Url": "https://doi.org/10.1016/j.enbuild.2025.116311",
+  "Date": "2025-11",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "",
+  "Citations": "22",
+  "Subcategory Tags": "#fc-load"
  },
  {
   "Key": "REYDWG9T",
@@ -6504,10 +6594,10 @@
   "DOI": "10.1109/ICPSET66018.2025.11159715",
   "Url": "",
   "Date": "2025",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "3",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "9QNFSZVE",
@@ -6519,10 +6609,10 @@
   "DOI": "10.1109/ICEES67011.2025.11212866",
   "Url": "",
   "Date": "2025",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "1",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "QHDJ2LZQ",
@@ -6729,10 +6819,10 @@
   "DOI": "10.1117/12.3061224",
   "Url": "",
   "Date": "2025",
-  "Manual Tags": "#emerging-apps",
-  "Subcategory": "Other",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#ea-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "8UX7SVSU",
@@ -7710,6 +7800,21 @@
   "Subcategory Tags": "#cy-intrusion"
  },
  {
+  "Key": "FEZJZFVG",
+  "Item Type": "journalArticle",
+  "Publication Year": "2025",
+  "Author": "Cambier Van Nooten, Charlotte; Van De Poll, Tom; Füllhase, Sonja; Heres, Jacco; Heskes, Tom; Shapovalova, Yuliya",
+  "Title": "Graph neural networks for assessing the reliability of the medium-voltage grid",
+  "Publication Title": "Applied Energy",
+  "DOI": "10.1016/j.apenergy.2025.125401",
+  "Url": "https://doi.org/10.1016/j.apenergy.2025.125401",
+  "Date": "2025-04",
+  "Manual Tags": "#faults-reliability",
+  "Subcategory": "Security & contingency assessment",
+  "Citations": "27",
+  "Subcategory Tags": "#sr-security"
+ },
+ {
   "Key": "CBXSWSI8",
   "Item Type": "journalArticle",
   "Publication Year": "2025",
@@ -8490,6 +8595,21 @@
   "Subcategory Tags": "#fc-load"
  },
  {
+  "Key": "S827FCRV",
+  "Item Type": "journalArticle",
+  "Publication Year": "2025",
+  "Author": "Li, Yi; Li, Chaojie; Chen, Guo; Zhou, Xiaojun; Dong, ZhaoYang",
+  "Title": "Multi-Task Graph Adaptive Learning for Multivariate Electricity Price Short-Term Forecasting in Australia's National Electricity Market",
+  "Publication Title": "IEEE Transactions on Power Systems",
+  "DOI": "10.1109/TPWRS.2024.3380834",
+  "Url": "https://doi.org/10.1109/tpwrs.2024.3380834",
+  "Date": "2025-01",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
+  "Citations": "23",
+  "Subcategory Tags": "#me-price"
+ },
+ {
   "Key": "SGM4ARR6",
   "Item Type": "conferencePaper",
   "Publication Year": "2025",
@@ -8788,6 +8908,21 @@
   "Subcategory": "Other",
   "Citations": "0",
   "Subcategory Tags": "#oc-other"
+ },
+ {
+  "Key": "CCQPBX5X",
+  "Item Type": "journalArticle",
+  "Publication Year": "2025",
+  "Author": "Weng, Haoen; Hu, Yongli; Liang, Min; Xi, Jiayang; Yin, Baocai",
+  "Title": "Optimizing bidding strategy in electricity market based on graph convolutional neural network and deep reinforcement learning",
+  "Publication Title": "Applied Energy",
+  "DOI": "10.1016/j.apenergy.2024.124978",
+  "Url": "https://doi.org/10.1016/j.apenergy.2024.124978",
+  "Date": "2025-02",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Market operation",
+  "Citations": "28",
+  "Subcategory Tags": "#me-market"
  },
  {
   "Key": "WS2QYU8X",
@@ -9915,6 +10050,21 @@
   "Subcategory Tags": "#fc-wind"
  },
  {
+  "Key": "LQSJJYHF",
+  "Item Type": "conferencePaper",
+  "Publication Year": "2025",
+  "Author": "Quan, Heng; Ergan, Semiha",
+  "Title": "Sim-to-Real Transfer Learning for Large-Scale Short-Term Building Energy Forecasting in Sustainable Cities",
+  "Publication Title": "Proceedings of the 12th ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation",
+  "DOI": "10.1145/3736425.3772006",
+  "Url": "https://doi.org/10.1145/3736425.3772006",
+  "Date": "2025-11-11",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "",
+  "Citations": "2",
+  "Subcategory Tags": "#fc-load"
+ },
+ {
   "Key": "PYI2VRSD",
   "Item Type": "conferencePaper",
   "Publication Year": "2025",
@@ -10344,10 +10494,10 @@
   "DOI": "10.23919/PCMP.2023.000172",
   "Url": "",
   "Date": "2025",
-  "Manual Tags": "#grid-analysis",
-  "Subcategory": "Other",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "32",
-  "Subcategory Tags": "#ga-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "MPUKF6BG",
@@ -10809,10 +10959,10 @@
   "DOI": "10.1109/ICEEPS70377.2026.11662764",
   "Url": "https://doi.org/10.1109/iceeps70377.2026.11662764",
   "Date": "2026-07",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "TPCWSEDG",
@@ -10963,6 +11113,21 @@
   "Subcategory": "Other",
   "Citations": "0",
   "Subcategory Tags": "#ea-other"
+ },
+ {
+  "Key": "CCZJSJMI",
+  "Item Type": "journalArticle",
+  "Publication Year": "2026",
+  "Author": "Zhang, Wenliang; Wang, Jianzhou; Shi, Xinjie; Qian, Yuanshen",
+  "Title": "A component-aware transfer learning framework for day-ahead probabilistic load forecasting in sustainable power systems",
+  "Publication Title": "Sustainable Energy Technologies and Assessments",
+  "DOI": "10.1016/j.seta.2026.105356",
+  "Url": "https://doi.org/10.1016/j.seta.2026.105356",
+  "Date": "2026-09",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "",
+  "Citations": "0",
+  "Subcategory Tags": "#fc-load"
  },
  {
   "Key": "GDBCADKT",
@@ -11124,10 +11289,10 @@
   "DOI": "10.1016/j.compind.2026.104516",
   "Url": "https://doi.org/10.1016/j.compind.2026.104516",
   "Date": "2026-11",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "3VCELDQP",
@@ -11439,10 +11604,10 @@
   "DOI": "10.1109/SECP69833.2026.11679417",
   "Url": "https://doi.org/10.1109/secp69833.2026.11679417",
   "Date": "2026-05",
-  "Manual Tags": "#grid-analysis",
-  "Subcategory": "Other",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#ga-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "XTE59ZVZ",
@@ -11799,10 +11964,10 @@
   "DOI": "10.1109/ICPEGE67691.2026.11451199",
   "Url": "https://doi.org/10.1109/icpege67691.2026.11451199",
   "Date": "2026-01-28",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "YQ6SWU4Z",
@@ -13209,10 +13374,10 @@
   "DOI": "10.32604/ee.2026.075094",
   "Url": "https://doi.org/10.32604/ee.2026.075094",
   "Date": "2026",
-  "Manual Tags": "#emerging-apps",
-  "Subcategory": "Other",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Market operation",
   "Citations": "0",
-  "Subcategory Tags": "#ea-other"
+  "Subcategory Tags": "#me-market"
  },
  {
   "Key": "3D9D2NB2",
@@ -13299,10 +13464,10 @@
   "DOI": "10.1504/IJGEI.2026.155805",
   "Url": "https://doi.org/10.1504/ijgei.2026.155805",
   "Date": "2026",
-  "Manual Tags": "#emerging-apps",
-  "Subcategory": "Other",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#ea-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "ZII4KFIR",
@@ -13389,10 +13554,10 @@
   "DOI": "",
   "Url": "https://papers.ssrn.com/abstract=6221206",
   "Date": "2026",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "RLFIQTHH",
@@ -13764,10 +13929,10 @@
   "DOI": "10.1016/j.apenergy.2026.128683",
   "Url": "https://doi.org/10.1016/j.apenergy.2026.128683",
   "Date": "2026-12",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "2",
-  "Subcategory Tags": "#fc-other"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "S3BYBQXV",
@@ -14394,10 +14559,10 @@
   "DOI": "10.1016/j.ijepes.2026.111767",
   "Url": "https://doi.org/10.1016/j.ijepes.2026.111767",
   "Date": "2026-04",
-  "Manual Tags": "#grid-analysis",
-  "Subcategory": "Power flow",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Emissions",
   "Citations": "0",
-  "Subcategory Tags": "#ga-pf"
+  "Subcategory Tags": "#me-emission"
  },
  {
   "Key": "FMNJLRTN",
@@ -15660,6 +15825,21 @@
   "Subcategory Tags": "#cy-other"
  },
  {
+  "Key": "9QFQGEMQ",
+  "Item Type": "journalArticle",
+  "Publication Year": "2026",
+  "Author": "Van Rompaey, Jan; De Nolasco Santos, Francisco; Weijtjens, Wout; Devriendt, Christof",
+  "Title": "Transfer Learning in Graph Neural Networks with Real-World Offshore Wind Farm Data",
+  "Publication Title": "e-Journal of Nondestructive Testing",
+  "DOI": "10.58286/33753",
+  "Url": "https://doi.org/10.58286/33753",
+  "Date": "2026-08",
+  "Manual Tags": "#forecasting",
+  "Subcategory": "",
+  "Citations": "0",
+  "Subcategory Tags": ""
+ },
+ {
   "Key": "ZHNH3LPS",
   "Item Type": "conferencePaper",
   "Publication Year": "2026",
@@ -15684,25 +15864,10 @@
   "DOI": "10.1038/s41598-026-54787-4",
   "Url": "https://doi.org/10.1038/s41598-026-54787-4",
   "Date": "2026-06-12",
-  "Manual Tags": "#forecasting",
-  "Subcategory": "Others",
+  "Manual Tags": "#markets-emissions",
+  "Subcategory": "Prices",
   "Citations": "0",
-  "Subcategory Tags": "#fc-other"
- },
- {
-  "Key": "ZJNJC98K",
-  "Item Type": "journalArticle",
-  "Publication Year": "2026",
-  "Author": "Xiong, X.; Tian, F.; Huang, Y.; LI, D.; Zhang, H.; MA, C.",
-  "Title": "Transient Stability Assessment of Power Systems Based on Graph Transformer",
-  "Publication Title": "Dianli Jianshe/Electric Power Construction",
-  "DOI": "10.12204/j.issn.1000-7229.2026.07.010",
-  "Url": "https://www.scopus.com/pages/publications/105051063693?origin=resultslist",
-  "Date": "2026",
-  "Manual Tags": "#faults-reliability",
-  "Subcategory": "Stability assessment",
-  "Citations": "0",
-  "Subcategory Tags": "#sr-stability"
+  "Subcategory Tags": "#me-price"
  },
  {
   "Key": "85MLTNT7",
