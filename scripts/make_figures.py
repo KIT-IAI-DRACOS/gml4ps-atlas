@@ -66,7 +66,7 @@ for name in (a.sections or SECTIONS):
   yticklabel style={{font=\\small, align=right}},
   xmajorgrids, grid style={{dashed,gray!40}},
   axis lines*=left, tick align=outside,
-  legend style={{at={{(0.5,-0.28)}},anchor=north,draw=none,fill=none,legend columns=7,
+  legend style={{at={{(0.5,0)}},anchor=north,yshift=-34pt,draw=none,fill=none,legend columns=7,
     /tikz/every even column/.append style={{column sep=2mm}}}},
   legend cell align=left,
   every axis plot/.append style={{draw=white,line width=0.3pt}},
