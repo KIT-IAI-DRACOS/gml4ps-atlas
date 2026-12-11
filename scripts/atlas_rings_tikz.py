@@ -57,16 +57,16 @@ for y in yrs: L.append(f"\\draw[black!15,line width=0.3pt] (0,0) circle ({rout[y
 for i in sorted(range(N), key=lambda i: -rr[i]): L.append(f"\\fill[{cid[cat[i]]},draw=white,line width=0.2pt] ({X[i]:.3f},{Y[i]:.3f}) circle ({rr[i]:.3f});")
 tw = -math.pi / 2 + WEDGE / 2
 for y in yrs:
-    if y % 2 == 0 or y == yrs[-1]: r = (rin[y] + rout[y]) / 2; L.append(f"\\node[font=\\scriptsize,text=black!60] at ({r*math.cos(tw):.3f},{r*math.sin(tw):.3f}) {{{y}}};")
+    if y % 2 == 0 or y == yrs[-1]: r = (rin[y] + rout[y]) / 2; L.append(f"\\node[font=\\small,text=black!60] at ({r*math.cos(tw):.3f},{r*math.sin(tw):.3f}) {{{y}}};")
 labs = []
 for c in order:
     t = sum(sec[c]) / 2; labs.append([c, math.cos(t) >= 0, (RMAX + 0.3) * math.cos(t), (RMAX + 0.3) * math.sin(t)])
 for side in (True, False):
     S = sorted([l for l in labs if l[1] == side], key=lambda l: -l[3])
     for i in range(1, len(S)):
-        if S[i - 1][3] - S[i][3] < 1.1: S[i][3] = S[i - 1][3] - 1.1
+        if S[i - 1][3] - S[i][3] < 1.6: S[i][3] = S[i - 1][3] - 1.6
 for c, right, x, y in labs:
-    L.append(f"\\node[anchor={'west' if right else 'east'},align={'left' if right else 'right'},font=\\small\\bfseries,text=black!80] at ({x:.3f},{y:.3f}) {{{c.replace('&', chr(92)+'&').replace('|', chr(92)*2)}\\\\[-2pt]\\footnotesize\\mdseries {cnt[c]} papers}};")
+    L.append(f"\\node[anchor={'west' if right else 'east'},align={'left' if right else 'right'},font=\\fontsize{{13.5}}{{15}}\\selectfont\\bfseries,text=black!80] at ({x:.3f},{y:.3f}) {{{c.replace('&', chr(92)+'&').replace('|', chr(92)*2)}\\\\[-2pt]\\fontsize{{11.5}}{{13}}\\selectfont\\mdseries {cnt[c]} papers}};")
 L.append(f"\\node[anchor=north east,inner sep=0pt] at ({RMAX+3.2:.1f},{-(RMAX+1.6):.1f}) {{\\includegraphics[width=3.4cm]{{gml4ps-logo.pdf}}}};")   # GML4PS Atlas logo, top right
 L += ["\\end{tikzpicture}", "\\end{document}"]
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); shutil.copy(Path(__file__).resolve().parent.parent / "assets" / "gml4ps-logo.pdf", out); f = out / "atlas_rings_tikz.tex"; f.write_text("\n".join(L) + "\n")
