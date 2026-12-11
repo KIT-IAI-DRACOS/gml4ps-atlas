@@ -60,6 +60,7 @@ for page in paged("items/top"):
         tags = [t["tag"] for t in d.get("tags", [])]
         cat_tags = [t for t in tags if t in CATS]
         if not cat_tags: continue
+        if "#extra-coverage" in tags and not os.environ.get("INCLUDE_EXTRA_COVERAGE"): continue  # Martin 2026-12-10: keyword-extension papers stay outside the survey
         m = re.search(r"(19|20)\d{2}", d.get("date", "") or "")
         authors = "; ".join(f"{c.get('lastName', '')}, {c.get('firstName', '')}".strip(", ") if "lastName" in c else c.get("name", "")
                             for c in d.get("creators", []) if c.get("creatorType") == "author")
