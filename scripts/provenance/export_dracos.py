@@ -4,7 +4,7 @@
   2. the public CSV for the webpage (minimal columns, category tags only) -> WEB/DRACOS.csv
   3. the data-driven TikZ figures of the review (numbers rewritten) -> TIKZ/*.tex
 Scope: all papers that carry a category tag. Nothing is committed or pushed; the wrapper shows the git diff.
-Usage: export_dracos.py [--write] [--last-year 2025]   (without --write: dry run, prints the counts only)"""
+Usage: export_dracos.py [--write] [--last-year 2026]   (without --write: dry run, prints the counts only)"""
 import argparse, csv, html, json, math, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -19,7 +19,7 @@ CATS = {"#forecasting": "Forecasting", "#grid-analysis": "Grid", "#optimization-
         "#survey": "Foundational", "#datasets": "Foundational", "#methodology": "Foundational", "#emerging-apps": "Emerging",
         "#markets-emissions": "Markets"}
 HDR = {"Zotero-API-Version": "3"}
-ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); ap.add_argument("--last-year", type=int, default=2025)
+ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); ap.add_argument("--last-year", type=int, default=2026)
 a = ap.parse_args()
 
 
