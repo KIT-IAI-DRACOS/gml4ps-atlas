@@ -4,7 +4,9 @@
   2. the public CSV for the webpage (minimal columns, category tags only) -> WEB/DRACOS.csv
   3. the data-driven TikZ figures of the review (numbers rewritten) -> TIKZ/*.tex
 Scope: all papers that carry a category tag. Nothing is committed or pushed; the wrapper shows the git diff.
-Usage: export_dracos.py [--write] [--last-year 2026]   (without --write: dry run, prints the counts only)"""
+Usage: [MAX_YEAR=2026] export_dracos.py [--write] [--tikz-only] [--last-year 2026]
+MAX_YEAR (paper only, Martin 2026-12-16): papers dated after it are left out of every TikZ figure of the paper, also the all-years
+applications overview. The webpage export (CSV, index.html) always keeps every paper.   (without --write: dry run, prints the counts only)"""
 import argparse, csv, html, json, math, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -20,6 +22,7 @@ CATS = {"#forecasting": "Forecasting", "#grid-analysis": "Grid", "#optimization-
         "#markets-emissions": "Markets"}
 HDR = {"Zotero-API-Version": "3"}
 ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); ap.add_argument("--last-year", type=int, default=2026)
+ap.add_argument("--tikz-only", action="store_true")
 a = ap.parse_args()
 
 
@@ -72,70 +75,73 @@ for page in paged("items/top"):
 print(f"{len(papers)} papers with a category tag; {sum(1 for p in papers if p['_year'] is None)} without a year")
 if not a.write: sys.exit(0)
 
-# --- citation counts (OpenAlex, cached in PRIVATE_DIR/citations.json, refreshed when older than 30 days) --------------------------
-CACHE = PRIVATE_DIR / "citations.json"; TODAY = time.strftime("%Y-%m-%d"); MAX_AGE = 30 * 86400
-PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
-cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-fresh = lambda e: e and e.get("doi") and "refs" in e and time.time() - time.mktime(time.strptime(e["date"], "%Y-%m-%d")) < MAX_AGE
-todo = [p for p in papers if p["_doi"] and not ("," in p["_doi"] or "|" in p["_doi"]) and not (fresh(cache.get(p["Key"])) and cache[p["Key"]]["doi"] == p["_doi"])]
-by_doi = defaultdict(list)
-for p in todo: by_doi[p["_doi"]].append(p["Key"])
-dois, failed = list(by_doi), 0
-for i in range(0, len(dois), 50):
-    chunk = dois[i:i + 50]
-    q = {"filter": "doi:" + "|".join(chunk), "per-page": "50", "select": "id,doi,cited_by_count,referenced_works"}
-    if os.environ.get("OPENALEX_API_KEY"): q["api_key"] = os.environ["OPENALEX_API_KEY"]
-    try:
-        res = json.load(urllib.request.urlopen("https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":|/"), timeout=60))["results"]
-    except Exception as e:
-        failed += len(chunk); print("OpenAlex request failed:", str(e)[:100]); continue
-    short = lambda u: (u or "").replace("https://openalex.org/", "")
-    got = {re.sub(r"^https?://doi\.org/", "", (r.get("doi") or "")).lower(): r for r in res}
-    for d in chunk:
-        r = got.get(d) or {}
-        for k in by_doi[d]: cache[k] = {"doi": d, "count": r.get("cited_by_count"), "oa": short(r.get("id")), "refs": [short(x) for x in r.get("referenced_works", [])], "date": TODAY, "source": "openalex"}
-    time.sleep(0.2)
-CACHE.write_text(json.dumps(cache, indent=0))
-for p in papers:
-    e = cache.get(p["Key"]) or {}
-    p["Citations"] = e["count"] if e.get("doi") == p["_doi"] and e.get("count") is not None else ""
-# citation edges between library papers: [citing key, cited key]
-oa2key = {(cache.get(p["Key"]) or {}).get("oa"): p["Key"] for p in papers if (cache.get(p["Key"]) or {}).get("oa") and cache[p["Key"]].get("doi") == p["_doi"]}
-edges = sorted({(p["Key"], oa2key[r]) for p in papers for r in (cache.get(p["Key"]) or {}).get("refs", []) if r in oa2key and oa2key[r] != p["Key"]})
-print(f"citations: {sum(1 for p in papers if p['Citations'] != '')} of {len(papers)} papers have a count ({len(dois)} DOIs queried, {failed} failed requests)")
+if not a.tikz_only:  # --tikz-only: skip citations, CSVs and index.html, rewrite only the TikZ figures of the paper
+    # --- citation counts (OpenAlex, cached in PRIVATE_DIR/citations.json, refreshed when older than 30 days) --------------------------
+    CACHE = PRIVATE_DIR / "citations.json"; TODAY = time.strftime("%Y-%m-%d"); MAX_AGE = 30 * 86400
+    PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    fresh = lambda e: e and e.get("doi") and "refs" in e and time.time() - time.mktime(time.strptime(e["date"], "%Y-%m-%d")) < MAX_AGE
+    todo = [p for p in papers if p["_doi"] and not ("," in p["_doi"] or "|" in p["_doi"]) and not (fresh(cache.get(p["Key"])) and cache[p["Key"]]["doi"] == p["_doi"])]
+    by_doi = defaultdict(list)
+    for p in todo: by_doi[p["_doi"]].append(p["Key"])
+    dois, failed = list(by_doi), 0
+    for i in range(0, len(dois), 50):
+        chunk = dois[i:i + 50]
+        q = {"filter": "doi:" + "|".join(chunk), "per-page": "50", "select": "id,doi,cited_by_count,referenced_works"}
+        if os.environ.get("OPENALEX_API_KEY"): q["api_key"] = os.environ["OPENALEX_API_KEY"]
+        try:
+            res = json.load(urllib.request.urlopen("https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":|/"), timeout=60))["results"]
+        except Exception as e:
+            failed += len(chunk); print("OpenAlex request failed:", str(e)[:100]); continue
+        short = lambda u: (u or "").replace("https://openalex.org/", "")
+        got = {re.sub(r"^https?://doi\.org/", "", (r.get("doi") or "")).lower(): r for r in res}
+        for d in chunk:
+            r = got.get(d) or {}
+            for k in by_doi[d]: cache[k] = {"doi": d, "count": r.get("cited_by_count"), "oa": short(r.get("id")), "refs": [short(x) for x in r.get("referenced_works", [])], "date": TODAY, "source": "openalex"}
+        time.sleep(0.2)
+    CACHE.write_text(json.dumps(cache, indent=0))
+    for p in papers:
+        e = cache.get(p["Key"]) or {}
+        p["Citations"] = e["count"] if e.get("doi") == p["_doi"] and e.get("count") is not None else ""
+    # citation edges between library papers: [citing key, cited key]
+    oa2key = {(cache.get(p["Key"]) or {}).get("oa"): p["Key"] for p in papers if (cache.get(p["Key"]) or {}).get("oa") and cache[p["Key"]].get("doi") == p["_doi"]}
+    edges = sorted({(p["Key"], oa2key[r]) for p in papers for r in (cache.get(p["Key"]) or {}).get("refs", []) if r in oa2key and oa2key[r] != p["Key"]})
+    print(f"citations: {sum(1 for p in papers if p['Citations'] != '')} of {len(papers)} papers have a count ({len(dois)} DOIs queried, {failed} failed requests)")
 
-# --- 1. private full CSV ----------------------------------------------------------------------
-PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
-with open(PRIVATE_DIR / "DRACOS_full.csv", "w", encoding="utf-8-sig") as f:
-    first = True
-    for chunk in paged("items/top?format=csv", raw=True):
-        lines = chunk.split("\n", 1)
-        f.write(chunk if first else lines[1] if len(lines) > 1 else "")
-        first = False
+    # --- 1. private full CSV ----------------------------------------------------------------------
+    PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
+    with open(PRIVATE_DIR / "DRACOS_full.csv", "w", encoding="utf-8-sig") as f:
+        first = True
+        for chunk in paged("items/top?format=csv", raw=True):
+            lines = chunk.split("\n", 1)
+            f.write(chunk if first else lines[1] if len(lines) > 1 else "")
+            first = False
 
-# --- 2. public CSV ----------------------------------------------------------------------------
-COLS = ["Key", "Item Type", "Publication Year", "Author", "Title", "Publication Title", "DOI", "Url", "Date", "Manual Tags", "Subcategory", "Citations", "Subcategory Tags"]
-with open(WEB / "DRACOS.csv", "w", encoding="utf-8-sig", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore", quoting=csv.QUOTE_MINIMAL); w.writeheader()
-    for p in sorted(papers, key=lambda p: (p["_year"] or 0, p["Title"])): w.writerow(p)
+    # --- 2. public CSV ----------------------------------------------------------------------------
+    COLS = ["Key", "Item Type", "Publication Year", "Author", "Title", "Publication Title", "DOI", "Url", "Date", "Manual Tags", "Subcategory", "Citations", "Subcategory Tags"]
+    with open(WEB / "DRACOS.csv", "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore", quoting=csv.QUOTE_MINIMAL); w.writeheader()
+        for p in sorted(papers, key=lambda p: (p["_year"] or 0, p["Title"])): w.writerow(p)
 
 
-# --- plain HTML table for readers without JavaScript (and search engines): filled between markers in index.html -------------------
-def esc(x): return html.escape(str(x), quote=True)
-rows = []
-for p in sorted(papers, key=lambda p: (p["Manual Tags"], -(p["_year"] or 0), p["Title"])):
-    url = p["Url"] or (f"https://doi.org/{p['DOI']}" if p["DOI"] else "")
-    title = f'<a href="{esc(url)}">{esc(p["Title"])}</a>' if url else esc(p["Title"])
-    rows.append(f"<tr><td>{p['Publication Year']}</td><td>{title}</td><td>{esc(p['Author'])}</td><td>{esc(p['Publication Title'])}</td><td>{esc(p['Subcategory'])}</td><td>{p['Citations']}</td></tr>")
-table = "<table><thead><tr><th>Year</th><th>Title</th><th>Authors</th><th>Venue</th><th>Subcategory</th><th>Citations</th></tr></thead><tbody>\n" + "\n".join(rows) + "\n</tbody></table>"
-page = (WEB / "index.html").read_text()
-page = re.sub(r"(<!-- NOSCRIPT-TABLE:START -->).*?(<!-- NOSCRIPT-TABLE:END -->)", lambda m: m.group(1) + "\n" + table + "\n" + m.group(2), page, flags=re.S)
-(WEB / "index.html").write_text(page)
-(WEB / "meta.json").write_text(json.dumps({"updated": TODAY, "papers": len(papers)}))
-(WEB / "edges.json").write_text(json.dumps(edges, separators=(",", ":")))
-print(len(edges), "citation edges between library papers (edges.json)")
+    # --- plain HTML table for readers without JavaScript (and search engines): filled between markers in index.html -------------------
+    def esc(x): return html.escape(str(x), quote=True)
+    rows = []
+    for p in sorted(papers, key=lambda p: (p["Manual Tags"], -(p["_year"] or 0), p["Title"])):
+        url = p["Url"] or (f"https://doi.org/{p['DOI']}" if p["DOI"] else "")
+        title = f'<a href="{esc(url)}">{esc(p["Title"])}</a>' if url else esc(p["Title"])
+        rows.append(f"<tr><td>{p['Publication Year']}</td><td>{title}</td><td>{esc(p['Author'])}</td><td>{esc(p['Publication Title'])}</td><td>{esc(p['Subcategory'])}</td><td>{p['Citations']}</td></tr>")
+    table = "<table><thead><tr><th>Year</th><th>Title</th><th>Authors</th><th>Venue</th><th>Subcategory</th><th>Citations</th></tr></thead><tbody>\n" + "\n".join(rows) + "\n</tbody></table>"
+    page = (WEB / "index.html").read_text()
+    page = re.sub(r"(<!-- NOSCRIPT-TABLE:START -->).*?(<!-- NOSCRIPT-TABLE:END -->)", lambda m: m.group(1) + "\n" + table + "\n" + m.group(2), page, flags=re.S)
+    (WEB / "index.html").write_text(page)
+    (WEB / "meta.json").write_text(json.dumps({"updated": TODAY, "papers": len(papers)}))
+    (WEB / "edges.json").write_text(json.dumps(edges, separators=(",", ":")))
+    print(len(edges), "citation edges between library papers (edges.json)")
 
 # --- 3. TikZ figures --------------------------------------------------------------------------
+MAXY = int(os.environ.get("MAX_YEAR") or 0)
+if MAXY: papers = [p for p in papers if not (p["_year"] and p["_year"] > MAXY)]; print(f"MAX_YEAR={MAXY}: {len(papers)} papers in the paper figures")
 Y0, Y1 = 2018, a.last_year
 years = list(range(Y0, Y1 + 1))
 inyr = [p for p in papers if p["_year"] and Y0 <= p["_year"] <= Y1]
