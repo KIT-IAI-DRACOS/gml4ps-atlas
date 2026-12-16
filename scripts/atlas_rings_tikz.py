@@ -11,10 +11,10 @@ ap = argparse.ArgumentParser(); ap.add_argument("--last-year", type=int, default
 ap.add_argument("--out", default=str(Path.home() / "git-overleaf/graph-ml-power-systems/revision/tikz")); a = ap.parse_args()
 ROOT = Path(__file__).resolve().parent.parent
 # Labels match the Section 4 titles of the paper; Data Management is discussed in Section 5; emerging applications, surveys, and methodology are one grey sector
-TAG = {'#grid-analysis': 'Grid Analysis and|State Estimation (4.1)', '#forecasting': 'Forecasting (4.2)', '#optimization-control': 'Optimization and|Control (4.3)',
+TAG = {'#grid-analysis': 'Grid Analysis (4.1)', '#forecasting': 'Forecasting (4.2)', '#optimization-control': 'Optimization and|Control (4.3)',
        '#faults-reliability': 'Fault Diagnosis, Stability,|and Reliability (4.4)', '#cybersecurity': 'Cybersecurity (4.5)', '#markets-emissions': 'Markets and|Emissions (4.6)',
        '#data-management': 'Data Management|(Section 5)', '#emerging-apps': 'Other', '#survey': 'Other', '#datasets': 'Other', '#methodology': 'Other'}
-MUTED = {'Grid Analysis and|State Estimation (4.1)': '44AA99', 'Forecasting (4.2)': '332288', 'Optimization and|Control (4.3)': 'DDCC77',
+MUTED = {'Grid Analysis (4.1)': '44AA99', 'Forecasting (4.2)': '332288', 'Optimization and|Control (4.3)': 'DDCC77',
          'Fault Diagnosis, Stability,|and Reliability (4.4)': '88CCEE', 'Cybersecurity (4.5)': 'CC6677', 'Markets and|Emissions (4.6)': '882255',
          'Data Management|(Section 5)': 'AA4499', 'Other': 'BBBBBB'}
 P = []

@@ -22,14 +22,14 @@ Graph models that estimate or compute a grid state or quantity from measurements
 - Topology & parameter identification (16): topology, line parameter and network partition identification.
 - Other (14): dynamics, system-level quantities such as transfer limits, grid representation, converter modeling, foundation models.
 
-### 3. Optimization & Control (tag `#optimization-control`, 215 papers)
+### 3. Optimization and Control (tag `#optimization-control`, 215 papers)
 Graph models that solve or accelerate optimization problems or learn control policies.
 - OPF (50): learned optimal power flow, constraint reduction, warm starts.
 - Unit commitment (18): unit commitment and its variants.
 - Energy management & scheduling (68): energy management, demand response, EV and storage scheduling, microgrids, markets.
 - Other (69): network control such as voltage control, topology control, reconfiguration, restoration, emergency control, congestion, load shedding and expansion planning.
 
-### 4. Stability & Reliability (tag `#faults-reliability`, 301 papers)
+### 4. Fault Diagnosis, Stability, and Reliability (tag `#faults-reliability`, 301 papers)
 Graph models that detect, assess or predict faults, instability, contingencies and failures.
 - Fault detection & localization (101): fault detection, classification and location, protection, islanding.
 - Stability assessment (77): transient, voltage, frequency and small-signal stability.

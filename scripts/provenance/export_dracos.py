@@ -174,8 +174,8 @@ t = re.sub(r"xtick=\{\d+,\.\.\.,\d+\},xmin=[\d.]+,xmax=[\d.]+", f"xtick={{{ty[0]
 f.write_text(t)
 
 # applications overview (donut by category, all years)
-names = {"Faults": ("catFaults", "Fault Diagnosis, Stability and Reliability"), "Forecasting": ("catForecasting", "Forecasting"),
-         "Optimization": ("catOptimization", "Optimization and Control"), "Grid": ("catGrid", "Grid Analysis and State Estimation"),
+names = {"Faults": ("catFaults", "Fault Diagnosis, Stability, and Reliability"), "Forecasting": ("catForecasting", "Forecasting"),
+         "Optimization": ("catOptimization", "Optimization and Control"), "Grid": ("catGrid", "Grid Analysis"),
          "Cyber": ("catCyber", "Cybersecurity"), "Data": ("catData", "Data Management"),
          "Foundational": ("catFoundational", "Foundational \\& Surveys"), "Emerging": ("catEmerging", "Emerging Apps"),
          "Markets": ("catMarkets", "Markets and Emissions")}
