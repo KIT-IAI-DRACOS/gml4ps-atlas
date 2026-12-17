@@ -1,0 +1,24 @@
+# Extended Scopus search, 2026-12-10 (17 queries). Every query is appended with
+#   AND NOT TITLE-ABS-KEY("Graph Neural Networks" AND ("Power Grid" OR "Power Systems")) AND PUBYEAR < 2027
+# Export file names in brackets (scopus_lineNN_*.csv).
+
+# Group A: method term AND ("power grid*" OR "power system*")
+01 TITLE-ABS-KEY("graph convolution*" AND ("power grid*" OR "power system*"))            [line01_graph_convolution]
+02 TITLE-ABS-KEY("graph attention" AND ("power grid*" OR "power system*"))               [line02_graph_attention]
+03 TITLE-ABS-KEY(GNN AND ("power grid*" OR "power system*"))                             [line03_gnn]
+04 TITLE-ABS-KEY("message passing neural" AND ("power grid*" OR "power system*"))        [line04_message_passing_neural]
+05 TITLE-ABS-KEY("graph transformer*" AND ("power grid*" OR "power system*"))            [line05_graph_transformer]
+06 TITLE-ABS-KEY("graph reinforcement learning" AND ("power grid*" OR "power system*"))  [line06_graph_reinforcement_learning]
+07 TITLE-ABS-KEY("spatio-temporal graph" AND ("power grid*" OR "power system*"))         [line07_spatio_temporal_graph]
+08 TITLE-ABS-KEY("graph representation learning" AND ("power grid*" OR "power system*")) [line08_graph_representation_learning]
+
+# Group B: "graph neural network*" AND grid term
+09 TITLE-ABS-KEY("graph neural network*" AND "distribution network*")                                                  [line09_distribution_network]
+10 TITLE-ABS-KEY("graph neural network*" AND ("distribution grid*" OR "distribution system*"))                          [line10_distribution_grid_system]
+11 TITLE-ABS-KEY("graph neural network*" AND ("transmission network*" OR "transmission grid*" OR "transmission system*")) [line11_transmission_network_grid_system]
+12 TITLE-ABS-KEY("graph neural network*" AND "smart grid*")                                                            [line12_smart_grid]
+13 TITLE-ABS-KEY("graph neural network*" AND ("electric* grid*" OR "electrical network*"))                              [line13_electric_grid_electrical_network]
+14 TITLE-ABS-KEY("graph neural network*" AND microgrid*)                                                               [line14_microgrid]
+15 TITLE-ABS-KEY("graph neural network*" AND "power network*")                                                         [line15_power_network]
+16 TITLE-ABS-KEY("graph neural network*" AND "power flow")                                                             [line16_power_flow]
+17 TITLE-ABS-KEY("graph neural network*" AND "energy system*")                                                         [line17_energy_system]

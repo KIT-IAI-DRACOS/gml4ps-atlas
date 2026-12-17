@@ -28,7 +28,7 @@ Claude models ran as Claude Code agents.
 | Dates | 2026-12-10 and 2026-12-11 |
 | Inputs and outputs | `coverage_keyword_extension.csv` (1,671 deduplicated Scopus records, 126 already in the survey), `coverage_screen.jsonl` (one decision per record), `coverage_not_english.csv`, `coverage_595_report.csv` (rescreen of base-query records), `coverage_preprints_report.csv`, `extra_coverage_list.csv` (1,492 candidates) |
 | Hand check | Every included paper went through the second check of step (a) on the full text. 163 removed (136 out of scope, 27 without obtainable full text) |
-| Missing | The exact strings of the 17 Scopus queries (Dec 10). Only the export file names name the terms (e.g. `scopus_line01_graph_convolution.csv`). The query strings must be added by hand |
+| Queries | `queries.txt` (the 17 Scopus query strings of 2026-12-10, each AND NOT the base query, PUBYEAR < 2027) |
 
 ## (c) Availability of code, data and trained models (`availability/`)
 
