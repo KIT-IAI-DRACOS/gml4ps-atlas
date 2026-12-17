@@ -1,8 +1,8 @@
 {
   "title": "GML4PS Atlas: Graph Machine Learning for Power Systems",
-  "version": "v1.0.0",
+  "version": "v2026.12",
   "upload_type": "dataset",
-  "description": "A categorized list of 1080 publications on graph machine learning in power systems, with category and subcategory tags, a codebook, and an explainability usage classification of 95 papers. Search cutoff 30 November 2026. Abstracts and full texts of the listed papers are not included.",
+  "description": "The GML4PS Atlas (Graph Machine Learning for Power Systems): a categorized list of 2,374 publications on graph machine learning in power systems (2,364 dated up to 2026 are counted in the companion review, 10 dated 2027 are listed but not counted), with category and subcategory tags, a codebook, an explainability usage classification of 113 papers, and a check of the code, data and trained models that 2,350 papers release or use (every resource link checked by hand). The release contains the data, the code that regenerates every number and figure of the review, and the protocols, prompts, model names, dates and rules of all AI-assisted steps (folder methods/). Search cutoff 30 November 2026. Abstracts and full texts of the listed papers are not included.",
   "creators": [
     {
       "name": "Sadric, Martin",
@@ -45,7 +45,11 @@
     "graph neural networks",
     "graph machine learning",
     "power systems",
-    "literature survey"
+    "literature survey",
+    "systematic review",
+    "reproducibility",
+    "open data",
+    "living review"
   ],
   "related_identifiers": [
     {
@@ -53,7 +57,19 @@
       "relation": "isDocumentedBy",
       "scheme": "url",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/KIT-IAI-DRACOS/gml4ps-atlas",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2608.16494",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
     }
   ],
-  "notes": "TODO (Martin): decide which of the seven listed authors are creators, copyright holder, grant information, release date. TODO: add the companion article as isSupplementTo once it has a DOI (in revision at Renewable and Sustainable Energy Reviews)."
+  "notes": "Data: CC BY 4.0 (LICENSE-DATA.md). Code: MIT (LICENSE). TODO (Martin): confirm creators, copyright holder (LICENSE), grant information, the arXiv identifier, and add the article DOI (isSupplementTo, Renewable and Sustainable Energy Reviews) once assigned."
 }

@@ -1,0 +1,12 @@
+JBNHTE7R	code=F	placeholder link to unrelated astronomy repo (AWARE)
+L2CLKHA5	keep data=T	NRLDC named public operator
+L66DIFWR	keep data=T	NRLDC + LBNL-ETA
+DG8DSQEV	data=F	PyPSA-Eur used as grid model like a test system, generated cascades not released
+GMMDCAK3	data=F	only campus named, no public source stated
+M442FED6	data=F	unnamed 'publicly available' data, no link
+HBSSEKMY	data=F	weather inputs are context, power target simulated
+MACTW2WK	keep data=T	Ding book datasets, named via citation, downloadable
+NCII274P	data=F	cited Bu dataset does not match the 416 V grid used
+LKS4Y3BH	data=T	IEC 61850 substation traffic (Biswas 2019) is power-system data
+JNEZZ8P2	clean url	https://github.com/RoshniAnna/GraphLearn-MultiTask_MicrogridForm
+N8V8MPYJ	clean url	http://www.energyonline.com/Data/GenericData.aspx?DataId=13&NYISOHourlyActualLoad

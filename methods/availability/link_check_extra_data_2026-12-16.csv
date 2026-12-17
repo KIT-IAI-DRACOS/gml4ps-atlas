@@ -1,0 +1,291 @@
+row,link,available,suggested_decision,repaired_link,note,checked
+1,http://www.energyonline.com/Data/GenericData.aspx?DataId=13&NYISO,no,Time series (Rule 19),https://www.nyiso.com/load-data,Page does not load (the energyonline.com root responds); NYISO load data are at nyiso.com,2026-12-16
+2,https://arxiv.org/abs/1603.01533,yes,Test network only (Rule 18),,arXiv paper (Josz et al.) on AC power flow cases in MATPOWER/QCQP format (iTesla; RTE snapshots; PEGASE); an article page; the cases are network snapshots,2026-12-16
+3,https://arxiv.org/abs/2603.09590,yes,Not power-system data (Rule 17),,arXiv paper on a benchmark for passive reconnaissance in wireless smart-grid communications (an article page; the data are communication traces),2026-12-16
+4,https://data.open-power-system-data.org/household_data/2020-04-15/,yes,Time series (Rule 19),,OPSD Household Data package 2020-04-15,2026-12-16
+5,https://doi.org/10.1016/j.dib.2022.108723,yes,Time series (Rule 19),https://doi.org/10.5281/zenodo.7157424,Data in Brief article (rooftop PV plant with shading faults); the data are on Zenodo 7157424 (now 7828879; 2.6 GB CSV; CC-BY),2026-12-16
+6,https://doi.org/10.1016/j.dib.2024.110483,yes,Time series (Rule 19),https://doi.org/10.5281/zenodo.10866260,Data in Brief article (GB primary substations with heating data); data on Zenodo 10866260 (102 MB; CC-BY); substation locations; check Rule 19,2026-12-16
+7,https://doi.org/10.1016/j.dib.2024.110795,yes,Not a dataset (Rule 20),https://zenodo.org/records/12784516,Data in Brief article (techno-economic data for hydrogen microgrids); the data are one xlsx of parameters on Zenodo 12784516 (CC-BY-NC-ND),2026-12-16
+8,https://doi.org/10.1145/3307772.3328313,yes,Time series (Rule 19),https://ev.caltech.edu/dataset,ACM e-Energy 2019 paper ACN-Data (an article page); the data are at ev.caltech.edu (free account for the API),2026-12-16
+9,https://github.com/ipal-ids/ipal_datasets/tree/master/Sherlock,yes,Not power-system data (Rule 17),https://doi.org/10.5281/zenodo.18467070,Sherlock IDS dataset in IPAL format (network traces with process states of a simulated power grid); IT-security traces per Rule 17 but the process states may count as power-system data: decide,2026-12-16
+10,https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/.OUTPUT/HIGH/,no,Time series (Rule 19),https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/,404: path duplicated by OCR (.OUTPUT/HIGH/); the corrected directory listing works,2026-12-16
+11,https://,no,Not available (Rule 21),,Empty link (https:// only),2026-12-16
+12,https://doi:10.1038/s41597-024-02942-9,yes,Time series (Rule 19),https://doi.org/10.6084/m9.figshare.22495141.v1,Malformed (doi: prefix); repaired DOI is a Scientific Data article on EV charging transactions; it references several data records incl. figshare 22495141,2026-12-16
+13,https://doi:10.1038/s41597-024-03454-2,yes,Time series (Rule 19),https://doi.org/10.6084/m9.figshare.c.6829134,Malformed (doi: prefix); Scientific Data article on load profiles of an Irish energy community; data in figshare collection 6829134 (CC-BY),2026-12-16
+14,https://doi:10.1038/s41597-025-04397-y,yes,Time series (Rule 19),,Malformed (doi: prefix); Scientific Data article (three-year rooftop PV dataset); Crossref lists no data DOI: find it in the article,2026-12-16
+15,https://doi:10.1063/5.0040685,yes,Not a dataset (Rule 20),,Malformed (doi: prefix); the repaired DOI 10.1063/5.0040685 is a chemical physics article on molecular junctions: wrong DOI (OCR error?),2026-12-16
+16,https://doi:10.25832/household_data/2020-04-15,no,Time series (Rule 19),https://data.open-power-system-data.org/household_data/2020-04-15/,Malformed (doi: prefix); DOI 10.25832/household_data/2020-04-15 is not registered; the landing page works (same as row 4),2026-12-16
+17,https://doi:10.4121/0fb5054c-0cc0-4c58-833e-fe89c8d13183,yes,Time series (Rule 19),https://doi.org/10.4121/0fb5054c-0cc0-4c58-833e-fe89c8d13183,Malformed (doi: prefix); SlimPark EV charging data 2022-2023 on 4TU.ResearchData (CC-BY-NC-SA),2026-12-16
+18,https://doi:10.5281/zenodo.12730566,yes,Time series (Rule 19),https://doi.org/10.5281/zenodo.12730566,Malformed (doi: prefix); EV charging dataset from 12 residential locations in Norway (Zenodo; 48 MB; CC-BY),2026-12-16
+19,https://ftp://ftp.bpa.gov/pub/WAMSInformation/,not checked,,ftp://ftp.bpa.gov/pub/WAMSInformation/,Double scheme (https://ftp://); FTP cannot be opened in the browser: check by hand,2026-12-16
+20,https://archive.ics.uci.edu/ml/datasets/Electrical+Grid+Stability+Simulated+Data+,yes,Dataset (Rule 8),https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data,Old UCI URL gives 404; dataset now at UCI id 471 (simulated 4-node star grid stability),2026-12-16
+21,https://ces.sut.edu.cn,no,Not a dataset (Rule 20),,University homepage; did not load (timeout),2026-12-16
+22,https://dashboard.solarforecastarbiter.org/,no,Not available (Rule 21),,Solar Forecast Arbiter dashboard does not respond (project ended),2026-12-16
+23,https://data.nrel.gov/,yes,Not a dataset (Rule 20),https://data.nlr.gov/,NREL data catalog; nrel.gov no longer loads; NREL is now NLR (data.nlr.gov responds),2026-12-16
+24,https://data.open-power-systemdata.org/time_series/,yes,Time series (Rule 19),https://data.open-power-system-data.org/time_series/,Typo in host (open-power-systemdata); corrected page: OPSD time series package 2020-10-06,2026-12-16
+25,https://data.openei.org/datalakes#Data-Lakes-Datasets,yes,Not a dataset (Rule 20),https://data.openei.org/data_lakes,OEDI data lakes overview; /datalakes gives 404 and the page is /data_lakes,2026-12-16
+26,https://dkasc.org.au/,no,Time series (Rule 19),https://dkasolarcentre.com.au,dkasc.org.au does not respond; DKA Solar Centre is at dkasolarcentre.com.au,2026-12-16
+27,https://doi.org/10.21227/s514-at12,no,Not available (Rule 21),,DOI 10.21227/s514-at12 not registered (IEEE DataPort prefix; likely OCR error),2026-12-16
+28,https://github.com/AX-cymk/Cross-Co-GNN-with-SimAM/tree/master/code,yes,Companion code (Rule 1),,Checked earlier today: master branch has code; wind data; about 12 checkpoints,2026-12-16
+29,https://github.com/bupt-mmai/2021powertextgcn,no,Not available (Rule 21),https://github.com/bupt-mmai/2021_power_textgcn,404; renamed repo 2021_power_textgcn holds only a 20-byte README,2026-12-16
+30,https://github.com/bzpgcnpakdd/BZP-GCN.git,no,Not available (Rule 21),,Checked earlier today: README only,2026-12-16
+31,https://github.com/hypergcnns/hypergcnns.git,no,Not available (Rule 21),,Checked earlier today: README only,2026-12-16
+32,https://github.com/ImWind123/DGMSCL.git,no,Not available (Rule 21),,Checked earlier today: 404,2026-12-16
+33,https://github.com/JWdung/Operation-data-ofactual-power-grid,yes,Not reusable (Rule 22),https://github.com/JWdung/Operation-data-of-actual-power-grid,404 (OCR dropped a hyphen); corrected repo: one data.xlsx and no README,2026-12-16
+34,https://github.com/Paperdatasource/Data-source-of-IEEE-300-Bussystem,yes,Test network only (Rule 18),https://github.com/Paperdatasource/Data-source-of-IEEE-300-Bus-system,404 (OCR dropped a hyphen); corrected repo: PSD-BPA power-flow and dynamic files of the IEEE 300-bus system,2026-12-16
+35,https://github.com/ruanjiaqi01/False-Data-InjectionAttack-Dataset,yes,Dataset (Rule 8),https://github.com/ruanjiaqi01/False-Data-Injection-Attack-Dataset,404 (OCR dropped a hyphen); same as row 190,2026-12-16
+36,https://github.com/tamu-engineeringresearch/COVID-EMDA,yes,Time series (Rule 19),https://github.com/tamu-engineering-research/COVID-EMDA,404 (OCR dropped a hyphen in the owner); COVID-EMDA data hub (US market load; price; weather; 27k files),2026-12-16
+37,https://midcdmz.nrel.gov,yes,Not power-system data (Rule 17),https://midcdmz.nlr.gov,NREL MIDC solar and meteorological measurements; nrel.gov no longer loads; midcdmz.nlr.gov responds,2026-12-16
+38,https://mimic.physionet.org/,no,Not power-system data (Rule 17),https://physionet.org/,MIMIC (clinical data); mimic.physionet.org does not load,2026-12-16
+39,https://nilmmetadata.readthedocs.io/en/latest/tutorial.html,no,Not available (Rule 21),,Read the Docs: project not found (nilm_metadata docs),2026-12-16
+40,https://pvwatts.nrel.gov,yes,Software out of scope (Rule 16),https://pvwatts.nlr.gov,PVWatts web calculator; moved to pvwatts.nlr.gov,2026-12-16
+41,https://resstock.nrel.gov/datasets,yes,Time series (Rule 19),https://resstock.nlr.gov/datasets,ResStock datasets; moved to resstock.nlr.gov,2026-12-16
+42,https://traces.cs.umass.edu/index.php/Smart/Smart,yes,Time series (Rule 19),https://traces.cs.umass.edu/docs/traces/smartstar/,Old wiki path: File not found; Smart* traces now at /docs/traces/smartstar/,2026-12-16
+43,https://weave.energy/,no,Not available (Rule 21),,weave.energy no longer served (Bubble app without a plan),2026-12-16
+44,https://www.50hertz.com/en/Partners/Systemservices/Gridlosses,yes,Time series (Rule 19),,50Hertz grid losses page,2026-12-16
+45,https://www.ausgrid.com.au/Industry/Our-Research/Datato-share/Distribution-zone-substation-data,yes,Time series (Rule 19),https://www.ausgrid.com.au/Industry/Our-Research/Data-to-share/Distribution-zone-substation-data,Page not found (OCR dropped a hyphen in Data-to-share); corrected page works,2026-12-16
+46,https://www.delhisldc.org/Loadcurve.aspx,no,Time series (Rule 19),,Delhi SLDC load curve; did not load (timeout),2026-12-16
+47,https://www.edp.com/en/innovation/open-data/data,no,Not available (Rule 21),,EDP open data page: 404,2026-12-16
+48,https://www.kaggle.com/c/global-energyforecasting-competition-2012-load-forecasting/data,no,Time series (Rule 19),https://www.kaggle.com/c/global-energy-forecasting-competition-2012-load-forecasting,404 (OCR dropped a hyphen); same as row 249,2026-12-16
+49,https://www.kaggle.com/datasets/ahmedrady66/theft-detection-schemein-smart-grids,yes,Time series (Rule 19),https://www.kaggle.com/datasets/ahmedrady66/theft-detection-scheme-in-smart-grids,404 (OCR dropped a hyphen); corrected Kaggle dataset works,2026-12-16
+50,https://www.kaggle.com/datasets/l3llff/wind-power,no,Not available (Rule 21),,Kaggle dataset 404 (also under wind-power-generation),2026-12-16
+51,https://www.kaggle.com/datasets/michaelbryantds/electric-vehicle-charging-dataset,no,Not available (Rule 21),,Kaggle dataset 404,2026-12-16
+52,https://www.kaggle.com/datasets/pcbreviglieri/smart-gridstability,yes,Dataset (Rule 8),https://www.kaggle.com/datasets/pcbreviglieri/smart-grid-stability,404 (OCR dropped a hyphen); same as row 265,2026-12-16
+53,https://www.kaggle.com/datasets/ziya07/dynamic-power-distributionnetwork-dataset/data,yes,Time series (Rule 19),https://www.kaggle.com/datasets/ziya07/dynamic-power-distribution-network-dataset,404 (OCR dropped a hyphen); corrected: simulated distribution-node status per time step; check whether it gives topology,2026-12-16
+54,https://www.ncei.noaa.gov/access/metadata/landingpage/bin/iso?id=gov.noaa.ncdc:C00861,no,Not power-system data (Rule 17),,NOAA NCEI landing page (weather); did not load (timeout),2026-12-16
+55,https://www.nordpoolgroup.com/historical-market-data/,no,Time series (Rule 19),https://data.nordpoolgroup.com/,Nord Pool historical market data page: 404; market data are now on the Nord Pool data portal,2026-12-16
+56,https://www.nrel.gov/buildings/end-useload-profiles.html,yes,Time series (Rule 19),https://www.nlr.gov/buildings/end-use-load-profiles,nrel.gov no longer loads; page exists at nlr.gov (End-Use Load Profiles),2026-12-16
+57,https://www.nrel.gov/grid/data-tools.html,yes,Not a dataset (Rule 20),https://www.nlr.gov/grid/data-tools,nrel.gov no longer loads; overview page at nlr.gov,2026-12-16
+58,https://www.nrel.gov/grid/smart-ds.html,yes,Dataset (Rule 8),https://www.nlr.gov/grid/smart-ds,nrel.gov no longer loads; SMART-DS page at nlr.gov; data on OEDI (row 129),2026-12-16
+59,https://www.nrel.gov/grid/solar-power-data,yes,Time series (Rule 19),https://www.nlr.gov/grid/solar-power-data,nrel.gov no longer loads; Solar Power Data for Integration Studies at nlr.gov,2026-12-16
+60,https://www.nrel.gov/grid/solar-power-data.html,yes,Time series (Rule 19),https://www.nlr.gov/grid/solar-power-data,Same as row 59,2026-12-16
+61,https://www.nrel.gov/grid/solar-powerdata.html,yes,Time series (Rule 19),https://www.nlr.gov/grid/solar-power-data,OCR dropped a hyphen; same as row 59,2026-12-16
+62,https://www.nrel.gov/grid/solarresource/renewable-resource-data,yes,Not power-system data (Rule 17),https://www.nlr.gov/grid/solar-resource/renewable-resource-data,nrel.gov no longer loads; corrected path solar-resource at nlr.gov,2026-12-16
+63,https://www.nrel.gov/grid/wind-integration-data.html,yes,Time series (Rule 19),https://www.nlr.gov/grid/wind-integration-data,nrel.gov no longer loads; page at nlr.gov,2026-12-16
+64,https://www.nrel.gov/hpc/wind-dataset,yes,Not power-system data (Rule 17),https://www.nlr.gov/hpc/wind-dataset,nrel.gov no longer loads; WIND Toolkit page at nlr.gov (meteorological wind data),2026-12-16
+65,https://www.rte-france.com/en/eco2mix,yes,Time series (Rule 19),https://www.rte-france.com/en/data-publications/eco2mix,RTE eCO2mix (redirects),2026-12-16
+66,https://www.volue.com/insight,no,Not available (Rule 21),,Volue Insight page: 404 (commercial service),2026-12-16
+67,http://dkasolarcentre.com.au/historical-data/download,no,Time series (Rule 19),https://dkasolarcentre.com.au/download,Page does not load; download pages of DKASC work (row 95),2026-12-16
+68,http://www.ercot.com/mktinfo/loadprofile/alp/,blocked,Time series (Rule 19),,ERCOT blocked the checks (security service; Error 16): check by hand,2026-12-16
+69,http://www.sgcc.com.cn/,no,Not a dataset (Rule 20),,SGCC company homepage; did not load (timeout),2026-12-16
+70,http://www.ucd.ie/issda/CERelectricity,no,Time series (Rule 19),,ISSDA page: 404; the CER smart-metering data are distributed by ISSDA on application (Rule 21 would also apply),2026-12-16
+71,https://aemo.com.au/energy-systems/electricity/nationalelectricity-market-nem/data-nem/data-dashboard-nem,yes,Time series (Rule 19),https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem,404 (OCR dropped a hyphen); corrected NEM data dashboard works,2026-12-16
+72,https://data.gov.au/data/dataset/smart-grid-smart-citycustomer-trial-data,yes,Time series (Rule 19),https://data.gov.au/data/dataset/smart-grid-smart-city-customer-trial-data,404 (OCR dropped a hyphen); corrected dataset page works,2026-12-16
+73,https://data.worldbank.org/,yes,Not power-system data (Rule 17),,World Bank open data portal,2026-12-16
+74,https://doi.org/10.24433/CO.6548109.v3,yes,Companion data (Rule 4),,Checked earlier today: Code Ocean capsule with code; data; pre-trained checkpoints,2026-12-16
+75,https://escholarship.org/uc/item/4mh6t6tw,no,Not available (Rule 21),,eScholarship item: Not Found,2026-12-16
+76,https://gsl.ornl.gov,no,Not available (Rule 21),,gsl.ornl.gov did not load,2026-12-16
+77,https://pureportal.strath.ac.uk/en/datasets/refit-electrical-load-measurements-cleaned/,blocked,Time series (Rule 19),,REFIT (Strathclyde Pure portal) behind a bot check (Just a moment): check by hand,2026-12-16
+78,https://universe.roboflow.com/project-vmgqx/insulator-faults-detection/dataset/1,yes,Not power-system data (Rule 17),,Roboflow insulator fault images,2026-12-16
+79,https://www.aemo.com.au/Electricity/National-Electricity-Market-NEM/Data-dashboard,yes,Time series (Rule 19),https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem,Old URL redirects to the NEM data dashboard,2026-12-16
+80,https://www.aemo.com.au/energy-systems/electricity/nationalelectricity-market-nem/data-nem/market-management-system-mmsdata/generation-and-load,yes,Time series (Rule 19),https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/generation-and-load,404 (OCR dropped hyphens); corrected page works,2026-12-16
+81,https://www.aemo.com.au/energysystems/electricity/national-electricity-market-nem/datanem/aggregated-data,yes,Time series (Rule 19),https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data,404 (OCR dropped hyphens); corrected page works (aggregated price and demand data),2026-12-16
+82,https://www.aemo.com.au/Gas/DeclaredWholesale-Gas-Market-DWGM/Data-dashboard,no,Not power-system data (Rule 17),,AEMO gas market (DWGM) page: 404; gas market data,2026-12-16
+83,https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5,yes,Not power-system data (Rule 17),,ERA5 reanalysis (weather),2026-12-16
+84,https://www.elia.be/en/grid-data,yes,Time series (Rule 19),,Elia grid data page,2026-12-16
+85,https://www.elia.be/en/grid-data/generation-data/solar-pv-power-generation-data,no,Time series (Rule 19),https://www.elia.be/en/grid-data,Elia solar PV page: 404 (redirects to /en/404),2026-12-16
+86,https://www.ercot.com/gridinfo/load/load_hist,blocked,Time series (Rule 19),,ERCOT blocked the checks: check by hand,2026-12-16
+87,https://www.ercot.com/gridinfo/load/loadhist,blocked,Time series (Rule 19),https://www.ercot.com/gridinfo/load/load_hist,ERCOT blocked the checks; probably same page as row 86 without underscore,2026-12-16
+88,https://www.ercot.com/mktinfo/loadprofile/alp,blocked,Time series (Rule 19),,ERCOT blocked the checks: check by hand,2026-12-16
+89,https://www.ercot.com/mktinfo/prices/index.html,blocked,Time series (Rule 19),,ERCOT blocked the checks: check by hand,2026-12-16
+90,https://www.ibge.gov.br/en/statistics/economic/national-accounts/16855-regional-accounts-of-brazil.html,yes,Not power-system data (Rule 17),,IBGE regional accounts (economic statistics),2026-12-16
+91,https://www.ibge.gov.br/en/statistics/social/population/18448-estimates-of-resident-population-for-municipalities-and-federation-units.html?edicao=28688,yes,Not power-system data (Rule 17),,IBGE population estimates,2026-12-16
+92,https://www.researchgate.net/publication/321332623_Shell_Hydrogen_Study_Energy_of_the_Future_Sustainable_Mobility_through_Fuel_Cells_and_H2,yes,Not a dataset (Rule 20),,ResearchGate page of a Shell hydrogen study (document),2026-12-16
+93,http://archive.ics.uci.edu/,yes,Not a dataset (Rule 20),,UCI repository homepage,2026-12-16
+94,http://data.openei.org/submissions/153,yes,Time series (Rule 19),https://data.openei.org/submissions/153,Same as row 128,2026-12-16
+95,http://dkasolarcentre.com.au/download,yes,Time series (Rule 19),,DKA Solar Centre download (notes page),2026-12-16
+96,http://dkasolarcentre.com.au/download?location=alice-springs,yes,Time series (Rule 19),,DKA Solar Centre download for Alice Springs,2026-12-16
+97,http://dx.doi.org/10.5281/zenodo.5946808,yes,Time series (Rule 19),https://doi.org/10.5281/zenodo.5946808,Penmanshiel wind farm SCADA (Zenodo; 3.6 GB; CC-BY); newer version in row 155,2026-12-16
+98,http://fnetpublic.utk.edu/,yes,Not available (Rule 21),,FNET/GridEye public page (frequency map); data are given on request,2026-12-16
+99,http://konect.cc/networks/opsahl-powergrid/,yes,Test network only (Rule 18),https://konect.unamur.be/networks/opsahl-powergrid/,KONECT moved to konect.unamur.be; US Western power grid topology only (no samples); decide between Rule 18 and dataset,2026-12-16
+100,http://konect.cc/networks/sociopatterns-infectious/,yes,Not power-system data (Rule 17),https://konect.unamur.be/networks/sociopatterns-infectious/,KONECT contact network (not power),2026-12-16
+101,http://oasis.caiso.com/mrioasis/logon.do,yes,Time series (Rule 19),,CAISO OASIS,2026-12-16
+102,http://www.caiso.com,yes,Not a dataset (Rule 20),,CAISO homepage,2026-12-16
+103,http://www.ee.washington.edu/research/pstca/,yes,Test network only (Rule 18),https://labs.ece.uw.edu/pstca/,UW power systems test case archive (moved to labs.ece.uw.edu),2026-12-16
+104,http://www.energyonline.com/Data/GenericData.aspx?DataId=13&NYISOHourlyActualLoad,no,Time series (Rule 19),https://www.nyiso.com/load-data,Page does not load; NYISO load data are at nyiso.com,2026-12-16
+105,http://www.pecanstreet.org/,yes,Not a dataset (Rule 20),,Pecan Street homepage,2026-12-16
+106,http://www.xinhuanet.com/fortune/20240111/0e23ed5962654cd78da9f906b7e1809e/c.html,yes,Not a dataset (Rule 20),,Xinhua news article,2026-12-16
+107,http://wzy.ece.iastate.edu/Testsystem.html,yes,Test network only (Rule 18),,Iowa State test systems page,2026-12-16
+108,https://1drv.ms/f/s!Ag7Xs47hQX6mhPdRaf0ix6H7tTyolg?e=VrMjma,yes,Companion data (Rule 4),,OneDrive folder Data and Supplement Materials of Quad-Level Microgrid Model (GAMS data files),2026-12-16
+109,https://1drv.ms/x/c/6b449360457305a2/EeYQbZb0e2tBp9HwQIhXEl8BPhlAk0cLwtrkc5PsQl0Ngg?e=itBwCg,yes,Companion data (Rule 4),,OneDrive shared workbook Hebei.xlsx (content not inspected),2026-12-16
+110,https://1drv.ms/x/c/6b449360457305a2/EUJthxCPOSVBmtofMRZAZ9oB7SGKW5LvKPUSbOzJdtugYA?e=qEr4iE,yes,Companion data (Rule 4),,OneDrive shared workbook Jiangsu.xlsx (content not inspected),2026-12-16
+111,https://aistudio.baidu.com/competition/detail/152/,yes,Time series (Rule 19),https://doi.org/10.6084/m9.figshare.24798654,Baidu KDD Cup 2022 competition page (SDWPF wind data); data also on figshare (row 162),2026-12-16
+112,https://aistudio.baidu.com/competition/detail/887/0/introduction,yes,Time series (Rule 19),,China Software Cup Longyuan wind track competition page (Baidu AI Studio; registration),2026-12-16
+113,https://anero.id/energy/wind-energy,yes,Time series (Rule 19),,Aneroid wind energy dashboard (Australia),2026-12-16
+114,https://archive.ics.uci.edu/dataset/110/yeast,yes,Not power-system data (Rule 17),,UCI yeast dataset,2026-12-16
+115,https://archive.ics.uci.edu/ml/datasets/Air+Quality,yes,Not power-system data (Rule 17),https://archive.ics.uci.edu/dataset/360/air+quality,UCI air quality (redirects to id 360),2026-12-16
+116,https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014,yes,Time series (Rule 19),https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014,UCI ElectricityLoadDiagrams (redirects to id 321),2026-12-16
+117,https://archive.ics.uci.edu/ml/datasets/individual+household+electric+power+consumption,yes,Time series (Rule 19),https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption,UCI household power consumption (redirects to id 235),2026-12-16
+118,https://beta.ukdataservice.ac.uk/datacatalogue/doi/?id=7857#2,yes,Time series (Rule 19),https://datacatalogue.ukdataservice.ac.uk/studies/study/7857,UK Data Service study 7857: Low Carbon London dynamic time-of-use trial 2013; registered users under End User Licence,2026-12-16
+119,https://cds.climate.copernicus.eu,yes,Not power-system data (Rule 17),,Copernicus Climate Data Store,2026-12-16
+120,https://cds.climate.copernicus.eu/,yes,Not power-system data (Rule 17),,Same as row 119,2026-12-16
+121,https://climate.weather.gc.ca/historical_data/search_historic_data_e.html,yes,Not power-system data (Rule 17),,Environment Canada historical climate data,2026-12-16
+122,https://cloud.tsinghua.edu.cn/d/4671679d973249cf8928/,yes,Companion data (Rule 4),,Tsinghua cloud folder case data: P39H89 and P118H223 case CSVs + Python (power and heat network cases); check Rule 18,2026-12-16
+123,https://cmte.ieee.org/pes-testfeeders/resources/,yes,Test network only (Rule 18),,IEEE PES test feeders,2026-12-16
+124,https://competitions.codalab.org/competitions/25426,yes,Dataset (Rule 8),,CodaLab L2RPN NeurIPS 2020 robustness track (grid2op environment data),2026-12-16
+125,https://data.ceda.ac.uk/edc/efficiency/residential/EnergyConsumption/Domestic/UK-DALE-2015,yes,Time series (Rule 19),,UK-DALE 2015 at CEDA,2026-12-16
+126,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do,yes,Not power-system data (Rule 17),,Korea Meteorological Administration data,2026-12-16
+127,https://data.open-power-system-data.org,yes,Not a dataset (Rule 20),,OPSD data platform,2026-12-16
+128,https://data.openei.org/submissions/153,yes,Time series (Rule 19),,OEDI 153: hourly load profiles for TMY3 locations (superseded by End-Use Load Profiles),2026-12-16
+129,https://data.openei.org/submissions/2981,yes,Dataset (Rule 8),,OEDI 2981: SMART-DS synthetic networks (OpenDSS) for SFO; GSO; AUS,2026-12-16
+130,https://data.openei.org/submissions/5773,yes,Dataset (Rule 8),,OEDI 5773: time-series load and PV for an IEEE123 bus system (OEDI SI),2026-12-16
+131,https://db.csail.mit.edu/labdata/labdata.html,yes,Not power-system data (Rule 17),,Intel Berkeley lab sensor data,2026-12-16
+132,https://dkasolarcentre.com.au,yes,Time series (Rule 19),,DKA Solar Centre homepage,2026-12-16
+133,https://dkasolarcentre.com.au/download?location=yulara,yes,Time series (Rule 19),,DKA Solar Centre download for Yulara,2026-12-16
+134,https://dkasolarcentre.com.au/locations/yulara,yes,Time series (Rule 19),,DKA Solar Centre Yulara system page,2026-12-16
+135,https://doi.org/10.1038/s41597-022-01696-6,yes,Time series (Rule 19),https://doi.org/10.6084/m9.figshare.17304221.v4,Scientific Data article; data on figshare 17304221 (State Grid solar and wind; CC0),2026-12-16
+136,https://doi.org/10.1038/s41597-024-03427-5,yes,Time series (Rule 19),https://doi.org/10.6084/m9.figshare.24798654,Scientific Data article; data on figshare 24798654 (SDWPF),2026-12-16
+137,https://doi.org/10.17603/ds2-j1fe-b390,yes,Dataset (Rule 8),,DesignSafe PRJ-3550: Galveston Island power transmission and distribution inventory (topology and components only?): check Rule 18,2026-12-16
+138,https://doi.org/10.17632/5zrtmp7gwd.1,yes,Time series (Rule 19),,Mendeley Data: Electric Vehicle Charging Dataset (CC-BY),2026-12-16
+139,https://doi.org/10.17632/w93c6fsbdr.1,yes,Not power-system data (Rule 17),,Mendeley Data: coastal solar irradiance forecasting dataset,2026-12-16
+140,https://doi.org/10.17632/wykht8y7tg.1,yes,Not power-system data (Rule 17),,Mendeley Data: Panasonic 18650PF Li-ion battery data,2026-12-16
+141,https://doi.org/10.21227/s7h0-b081,yes,Not power-system data (Rule 17),,IEEE DataPort DNP3 Intrusion Detection Dataset (network traces; subscription),2026-12-16
+142,https://doi.org/10.21227/vkdw-x769,yes,Not power-system data (Rule 17),,IEEE DataPort EPRI insulator defect images,2026-12-16
+143,https://doi.org/10.24432/C58C86,yes,Time series (Rule 19),,UCI ElectricityLoadDiagrams20112014 (DOI),2026-12-16
+144,https://doi.org/10.25832/time_series/2020-10-06,yes,Time series (Rule 19),,OPSD time series 2020-10-06 (DOI),2026-12-16
+145,https://doi.org/10.25984/1788456,yes,Time series (Rule 19),,OEDI: commercial and residential hourly load profiles for TMY3 locations (DOI),2026-12-16
+146,https://doi.org/10.25984/1810289,yes,Not power-system data (Rule 17),,National Solar Radiation Database (DOI),2026-12-16
+147,https://doi.org/10.34740/kaggle/dsv/10417803,yes,Time series (Rule 19),,Kaggle Electricity Market Dataset (DOI),2026-12-16
+148,https://doi.org/10.5061/dryad.fqz612jzb,yes,Time series (Rule 19),,Dryad: power; voltage; frequency and temperature from Mesa Del Sol microgrid (CC0),2026-12-16
+149,https://doi.org/10.5281/zenodo.14798994,yes,Dataset (Rule 8),,Checked earlier today: GMu-SGCN code and data (river and power networks),2026-12-16
+150,https://doi.org/10.5281/zenodo.16596179,yes,Time series (Rule 19),,Zenodo: electricity_market_dataset.csv (28 MB; CC-BY) for a local electricity market paper,2026-12-16
+151,https://doi.org/10.5281/zenodo.19412893,yes,Dataset (Rule 8),,Checked earlier today: IEEE 118/300 contingency data,2026-12-16
+152,https://doi.org/10.5281/zenodo.19491863,yes,Dataset (Rule 8),,Checked earlier today: EV hosting capacity data and trained models,2026-12-16
+153,https://doi.org/10.5281/zenodo.3956003,yes,Dataset (Rule 8),,Zenodo: IEEE 68 bus system data set (161 MB; CC-BY),2026-12-16
+154,https://doi.org/10.5281/zenodo.5516550,yes,Time series (Rule 19),,Zenodo: Wind Spatio-Temporal Dataset2 (9 MB; CC-BY),2026-12-16
+155,https://doi.org/10.5281/zenodo.8253010,yes,Time series (Rule 19),,Zenodo: Penmanshiel wind farm data (newer version; 5.4 GB),2026-12-16
+156,https://doi.org/10.6084/m9.figshare.23576769.v4,yes,Dataset (Rule 8),,figshare: IEEE 24-bus frequency dynamics measurements (raw and cleaned; CC-BY),2026-12-16
+157,https://doi.org/10.6084/m9.figshare.25164194.v1,yes,Dataset (Rule 8),,figshare: 118-node power system and 25-node gas system data with GCN feasible operating region dataset (CC-BY),2026-12-16
+158,https://doi.org/10.6084/m9.figshare.30787586,yes,Time series (Rule 19),,figshare: preprocessed SDWPF (Baidu KDD Cup 2022),2026-12-16
+159,https://elibrary.ferc.gov/eLibrary/search,yes,Not a dataset (Rule 20),,FERC eLibrary search,2026-12-16
+160,https://energy.usgs.gov/uspvdb,yes,Dataset (Rule 8),,USGS U.S. Photovoltaic Database (asset inventory; no time series or topology): decide,2026-12-16
+161,https://ev.caltech.edu/dataset,yes,Time series (Rule 19),,ACN-Data (free account for the API),2026-12-16
+162,https://figshare.com/articles/dataset/SDWPF_dataset/24798654,yes,Time series (Rule 19),,figshare SDWPF dataset,2026-12-16
+163,https://figshare.com/projects/SafePowerGraph-NDDS25/212777,yes,Companion code (Rule 1),,Checked earlier today: replication code only,2026-12-16
+164,https://finance.yahoo.com/,yes,Not power-system data (Rule 17),,Yahoo Finance,2026-12-16
+165,https://github.com/AbnerYang/TII_Wide-Deep_Electricity_Theft_Detection,yes,Time series (Rule 19),,Code repo for electricity-theft detection; the SGCC data are on a Baidu share link given in the README,2026-12-16
+166,https://github.com/AfoninAndrey/NNs-for-power-systems/tree/main/Datasets,yes,Companion data (Rule 4),,Afonin et al. (arXiv 2104.03115) repo: Datasets folder with simulated PMU fault .mat files (train/test) and a loader,2026-12-16
+167,https://github.com/alexisaglar/MA_MSTGAT,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+168,https://github.com/AminMoradiXL/TGCN,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+169,https://github.com/AraoufBh/FreeGNN,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+170,https://github.com/bharathtej/UCI-CBM-Dataset/blob/main/KaiserHealthNews.txt,yes,Not power-system data (Rule 17),,A course repo; the link points to KaiserHealthNews.txt (health news text),2026-12-16
+171,https://github.com/CDAC-lab/UNISOLAR,yes,Time series (Rule 19),,UNISOLAR: repo holds a small subset of the PV dataset; full data described in the paper,2026-12-16
+172,https://github.com/CEL-lab/EdgeGNN,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+173,https://github.com/DelbertWang2/TemporalGraphSR,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+174,https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Boulder,yes,Time series (Rule 19),,EV charging data for Boulder (2 CSV files),2026-12-16
+175,https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Dundee,yes,Time series (Rule 19),,EV charging data for Dundee (6 CSV files),2026-12-16
+176,https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Palo_Alto,no,Time series (Rule 19),https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Palo%20Alto,Folder is named Palo Alto (with a space); so the underscore path is broken,2026-12-16
+177,https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Perth,yes,Time series (Rule 19),,EV charging data for Perth (4 CSV files),2026-12-16
+178,https://github.com/Future-Power-Networks/MAPDN,yes,Companion code (Rule 1),,MAPDN multi-agent voltage control environments (code; 33/141/322-bus); data via an external link in the README,2026-12-16
+179,https://github.com/fzbingmo/Activate_Eavesdropper,yes,Not reusable (Rule 22),,Checked earlier today: data and model.pth without code or README,2026-12-16
+180,https://github.com/Grid2Op/grid2op,yes,Tool (Rule 12),,Grid2Op (on PyPI; documented),2026-12-16
+181,https://github.com/harisalimansoor/spatio-temporal-load-forecasting,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+182,https://github.com/IntelligentSystemsLab/UrbanEV,yes,Time series (Rule 19),,UrbanEV (Shenzhen EV charging; CC0): occupancy; volume; prices; station adjacency and distances,2026-12-16
+183,https://github.com/Kostia-Zuev/Critical-Infrastructure-Networks,yes,Test network only (Rule 18),,Critical Infrastructure Networks: topology of European; North American and US Western power grids (edges; nodes; no samples): decide between Rule 18 and dataset,2026-12-16
+184,https://github.com/lahcenhass/IEEEbus,yes,Not reusable (Rule 22),,Checked earlier today,2026-12-16
+185,https://github.com/LISTEnergyIntelligence/SafePowerGraph_Powergrid,yes,Companion code (Rule 1),,Checked earlier today: duplicate of yamizi/SafePowerGraph,2026-12-16
+186,https://github.com/mogyi006/interdependent_networks_data,yes,Test network only (Rule 18),,Interdependent networks: power and communication networks of Germany and Italy (GML; topology only) + disaster data: decide,2026-12-16
+187,https://github.com/numenta/NAB,yes,Not power-system data (Rule 17),,Numenta Anomaly Benchmark (general),2026-12-16
+188,https://github.com/RahmanKhorramfar91/ICCPS-2023,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+189,https://github.com/Ran-Vera-Wei/Arxiv-GR-QC-Graph-Analysis,yes,Not power-system data (Rule 17),,arXiv collaboration network analysis,2026-12-16
+190,https://github.com/ruanjiaqi01/False-Data-Injection-Attack-Dataset,yes,Dataset (Rule 8),,FDIA dataset: admittance matrices; 1-min normal data and attack samples for IEEE 30/118 (split zip); possibly GML-ready,2026-12-16
+191,https://github.com/smartgridadsc/IEC61850SecurityDataset,yes,Not power-system data (Rule 17),,IEC 61850 GOOSE network traces of a substation,2026-12-16
+192,https://github.com/Super4ao/RawLoadData,yes,Time series (Rule 19),,Single RawLoadData.xlsx; no README,2026-12-16
+193,https://github.com/Team-Nando/Tutorial-DERHostingCapacity-4-MonteCarlo_MV-LV,yes,Companion code (Rule 1),,DER hosting capacity tutorial (notebook; CRE21 MV-LV network; house and PV profiles),2026-12-16
+194,https://github.com/thanever/SOC/tree/master/LearningBased/Data,no,Test network only (Rule 18),https://github.com/thanever/SOC/tree/master/Learning-Based/Data,Folder is Learning-Based (with hyphen); holds IEEE 39/118/123-bus diagrams and PowerFactory files,2026-12-16
+195,https://github.com/UTD-DOES/GRL-Intentional-Islanding,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+196,https://github.com/vimsen/dss/tree/master/data_points,yes,Time series (Rule 19),,VIMSEN DSS data_points: LV/MV prosumer time series CSV,2026-12-16
+197,https://github.com/wsyCUHK/WSYCUHK_FDIA,yes,Companion data (Rule 4),,DLLD FDIA repo: code + IEEE 14/118 FDIA .mat and .pkl data,2026-12-16
+198,https://github.com/xunfeng1528/STA-GRL,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+199,https://github.com/yamizi/SafePowerGraph,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+200,https://github.com/Yangxin666/ST-GTrend,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+201,https://github.com/yangyuan123654/yydata,yes,Test network only (Rule 18),,ieee39bpa.DAT and Partial data.txt; no README,2026-12-16
+202,https://github.com/yaotc/PVODataset,yes,Time series (Rule 19),https://doi.org/10.11922/sciencedb.01094,PVOD repo with sample data; full dataset on Science Data Bank (DOI 10.11922/sciencedb.01094),2026-12-16
+203,https://github.com/Yingrui-Z/Data_for_WPO_Paper,yes,Test network only (Rule 18),,IEEE123 network setting script and MTL parameters,2026-12-16
+204,https://github.com/zombieaaa/chenjunbin/blob/main/dataforgrl.pdf,yes,Not a dataset (Rule 20),,PDF appendix (dataforgrl.pdf),2026-12-16
+205,https://github.com/zyh1996saa/Emergent-Abilities-GNN-for-PS,yes,Companion code (Rule 1),,Checked earlier today: no README,2026-12-16
+206,https://gitlab.com/funbotan/transense-model-comparison,yes,Companion code (Rule 1),,Checked earlier today,2026-12-16
+207,https://gitlab.com/transense/nse-tl-paper/tree/IARIA,yes,Companion data (Rule 4),,Checked earlier today,2026-12-16
+208,https://hifldgeoplatform.hub.arcgis.com,no,Not available (Rule 21),,HIFLD platform now requires sign-in (open portal retired),2026-12-16
+209,https://huggingface.co/datasets/LMDHQ-0420/EMSI,yes,Dataset (Rule 8),,Hugging Face EMSI (1350 LP instances; CC-BY; not gated),2026-12-16
+210,https://huggingface.co/datasets/pfdelta/pfdelta/tree/main,yes,Dataset (Rule 8),,Hugging Face PFDelta (CC-BY; not gated); loader builds graph samples: possibly GML-ready,2026-12-16
+211,https://icseg.iti.illinois.edu/power-cases/,yes,Test network only (Rule 18),,ICSEG power cases (Illinois),2026-12-16
+212,https://ieee-dataport.org/documents/st-pv-forecast,yes,Time series (Rule 19),,IEEE DataPort ST PV forecast: standard dataset; needs a subscription (Rule 21 would also apply),2026-12-16
+213,https://ieee-dataport.org/open-access/irtsd-open-source-data-and-toolset-electromagnetic-transient-analysis-distUrbances-and,yes,Dataset (Rule 8),,IEEE DataPort IRTSD (open access): EMT data and toolset for transmission disturbances,2026-12-16
+214,https://ieee-dataport.org/open-access/pmu-measurements-ieee-39-bus-power-system-model,yes,Dataset (Rule 8),,IEEE DataPort PMU measurements of the IEEE 39-bus model (open access),2026-12-16
+215,https://minds.wisconsin.edu/,yes,Not a dataset (Rule 20),,MINDS@UW repository homepage,2026-12-16
+216,https://ogb.stanford.edu/,yes,Not power-system data (Rule 17),,Open Graph Benchmark,2026-12-16
+217,https://open-power-system-data.org/,yes,Not a dataset (Rule 20),,OPSD homepage,2026-12-16
+218,https://openchargemap.org,yes,Not power-system data (Rule 17),,Open Charge Map (charger locations),2026-12-16
+219,https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/,yes,Time series (Rule 19),,OpenEI residential load EnergyPlus output (directory listing),2026-12-16
+220,https://pan.baidu.com/s/1b3S-EBYeaiIcNwHGBUtSYw?pwd=ggtv,no,Not available (Rule 21),,Baidu share cancelled by the owner,2026-12-16
+221,https://pan.baidu.com/s/1cvGWchdQUUSK1gjQWy9n_A?pwd=5w72,partly,Not available (Rule 21),,Baidu share asks for the extraction code and a Baidu login; capped at 7 visitors (5 used),2026-12-16
+222,https://pan.baidu.com/s/1F7diPhFfdCIZG01tmRIOeg?pwd=r2vy,no,Not available (Rule 21),,Baidu share expired,2026-12-16
+223,https://paperswithcode.com/dataset/coco,not checked,Not power-system data (Rule 17),,Papers with Code COCO (images),2026-12-16
+224,https://physionet.org/,yes,Not power-system data (Rule 17),,PhysioNet,2026-12-16
+225,https://platform.elaad.io/analyses/ElaadNL_opendata.php,yes,Time series (Rule 19),https://elaad.nl/data/,Redirects to elaad.nl/data (ElaadNL open data),2026-12-16
+226,https://power.larc.nasa.gov,yes,Not power-system data (Rule 17),,NASA POWER (weather and solar),2026-12-16
+227,https://sherlock.wattson.it/,yes,Not power-system data (Rule 17),,Sherlock dataset website (see row 9),2026-12-16
+228,https://solcast.com/live-and-forecast,yes,Not power-system data (Rule 17),https://solcast.com/live-weather-irradiance-data,Solcast (commercial irradiance data),2026-12-16
+229,https://timeseriesclassification.com,yes,Not power-system data (Rule 17),,Time series classification archive,2026-12-16
+230,https://transparency.entsoe.eu,yes,Time series (Rule 19),,ENTSO-E Transparency Platform,2026-12-16
+231,https://transparency.entsoe.eu/,yes,Time series (Rule 19),,Same as row 230,2026-12-16
+232,https://wiki.openstreetmap.org/wiki/Power_networks,yes,Not a dataset (Rule 20),,OpenStreetMap wiki page on power networks,2026-12-16
+233,https://www.admie.gr/en/market/market-statistics/detail-data,yes,Time series (Rule 19),,IPTO (ADMIE) market data,2026-12-16
+234,https://www.ausgrid.com.au,yes,Not a dataset (Rule 20),,Ausgrid homepage,2026-12-16
+235,https://www.caiso.com,yes,Not a dataset (Rule 20),,CAISO homepage,2026-12-16
+236,https://www.census.gov/data/developers/data-sets/acs-5year.html,yes,Not power-system data (Rule 17),,US Census ACS,2026-12-16
+237,https://www.data.go.kr/data/15125113/fileData.do,yes,Time series (Rule 19),,data.go.kr: KPX Jeju power supply and demand,2026-12-16
+238,https://www.ecmwf.int/node/16559,yes,Not a dataset (Rule 20),,Redirects to the ECMWF Forecast User Guide (document),2026-12-16
+239,https://www.eia.gov/electricity/data.php,yes,Time series (Rule 19),,EIA electricity data,2026-12-16
+240,https://www.eia.gov/electricity/data/eia861/,yes,Time series (Rule 19),,EIA-861 annual utility data,2026-12-16
+241,https://www.eia.gov/state/?sid=TX,yes,Not a dataset (Rule 20),,EIA state profile (statistics page),2026-12-16
+242,https://www.entsoe.eu/data/map/,yes,Not a dataset (Rule 20),,ENTSO-E grid map (interactive map),2026-12-16
+243,https://www.entsoe.eu/data/power-stats/,yes,Not a dataset (Rule 20),,ENTSO-E power statistics page,2026-12-16
+244,https://www.eorc.jaxa.jp/ptree/index.html,yes,Not power-system data (Rule 17),,JAXA P-Tree (satellite data),2026-12-16
+245,https://www.geodata.cn/main/,yes,Not power-system data (Rule 17),,geodata.cn portal,2026-12-16
+246,https://www.iea.org/reports/electricity-2024,yes,Not a dataset (Rule 20),,IEA Electricity 2024 report,2026-12-16
+247,https://www.ieee-pes.org/power-quality-dataset,no,Not available (Rule 21),,Redirects to the IEEE PES homepage: dataset page gone,2026-12-16
+248,https://www.iso-ne.com/,yes,Not a dataset (Rule 20),,ISO New England homepage,2026-12-16
+249,https://www.kaggle.com/c/global-energy-forecasting-competition-2012-load-forecasting,yes,Time series (Rule 19),,Kaggle GEFCom 2012 load forecasting competition (data after joining),2026-12-16
+250,https://www.kaggle.com/competitions/global-energy-forecasting/data,yes,Time series (Rule 19),,Kaggle Global Energy Forecasting competition data,2026-12-16
+251,https://www.kaggle.com/data?sort=undefined,yes,Not a dataset (Rule 20),,Kaggle dataset search (redirects to /datasets),2026-12-16
+252,https://www.kaggle.com/datasets/akhiljethwa/global-electricity-statistics,yes,Time series (Rule 19),,Kaggle Global Electricity Statistics 1980-2021,2026-12-16
+253,https://www.kaggle.com/datasets/anikannal/solar-power-generation-data,yes,Time series (Rule 19),,Kaggle solar power generation data (two plants),2026-12-16
+254,https://www.kaggle.com/datasets/anujraaj/wind-generation-data,yes,Time series (Rule 19),,Kaggle wind generation data,2026-12-16
+255,https://www.kaggle.com/datasets/ashfakyeafi/pbd-load-history,yes,Time series (Rule 19),,Kaggle PDB electric power load history,2026-12-16
+256,https://www.kaggle.com/datasets/bachirbarika/power-system,yes,Time series (Rule 19),,Kaggle power system (smart grid monitoring),2026-12-16
+257,https://www.kaggle.com/datasets/datasetengineer/electricity-market-dataset,yes,Time series (Rule 19),,Kaggle electricity market dataset,2026-12-16
+258,https://www.kaggle.com/datasets/emnikkhil/predict-the-powerkwh-produced-by-windmills,yes,Time series (Rule 19),,Kaggle windmill power (HackerEarth challenge),2026-12-16
+259,https://www.kaggle.com/datasets/ernestojaguilar/shortterm-electricity-load-forecasting-panama,yes,Time series (Rule 19),,Kaggle Panama short-term load,2026-12-16
+260,https://www.kaggle.com/datasets/esathyaprakash/electrical-fault-detection-and-classification,yes,Dataset (Rule 8),,Kaggle electrical fault detection (simulated line currents and voltages),2026-12-16
+261,https://www.kaggle.com/datasets/fedesoriano/electric-power-consumption,yes,Time series (Rule 19),,Kaggle electric power consumption,2026-12-16
+262,https://www.kaggle.com/datasets/gregoryoliveira/brazil-weather-information-by-inmet?resource=download,yes,Not power-system data (Rule 17),,Kaggle Brazil weather (INMET),2026-12-16
+263,https://www.kaggle.com/datasets/jehanbhathena/smart-meter-data-mathura-and-bareilly,yes,Time series (Rule 19),,Kaggle smart meter data Mathura and Bareilly,2026-12-16
+264,https://www.kaggle.com/datasets/nicholasjhana/energy-consumption-generation-prices-and-weather/suggestions,yes,Time series (Rule 19),,Kaggle Spain demand; generation; prices and weather,2026-12-16
+265,https://www.kaggle.com/datasets/pcbreviglieri/smart-grid-stability/data,yes,Dataset (Rule 8),,Kaggle smart grid stability (augmented UCI version),2026-12-16
+266,https://www.kaggle.com/datasets/pythonafroz/economic-data-for-the-electricity-markets,yes,Time series (Rule 19),,Kaggle economic data for electricity markets,2026-12-16
+267,https://www.kaggle.com/datasets/shemantosharkar/us-city-scale-daily-electricity-consumption,yes,Time series (Rule 19),,Kaggle US city-scale daily electricity consumption,2026-12-16
+268,https://www.kaggle.com/datasets/theforcecoder/wind-power-forecasting/data,yes,Time series (Rule 19),,Kaggle wind power forecasting,2026-12-16
+269,https://www.kaggle.com/datasets/ziya07/smart-grid-real-time-load-monitoring-dataset,yes,Time series (Rule 19),,Kaggle smart grid real-time load monitoring,2026-12-16
+270,https://www.km.qa/AboutUs/Pages/ElectricitySector.aspx,yes,Not a dataset (Rule 20),,Kahramaa electricity sector page,2026-12-16
+271,https://www.nlr.gov/grid/data-tools?utm_source=chatgpt.com,yes,Not a dataset (Rule 20),https://www.nlr.gov/grid/data-tools,NLR data and tools overview (the link has a utm tracking parameter),2026-12-16
+272,https://www.nordpoolgroup.com/,yes,Not a dataset (Rule 20),,Nord Pool homepage,2026-12-16
+273,https://www.nyiso.com/,yes,Not a dataset (Rule 20),,NYISO homepage,2026-12-16
+274,https://www.nyiso.com/load-data,yes,Time series (Rule 19),,NYISO load data,2026-12-16
+275,https://www.pecanstreet.org/,yes,Not a dataset (Rule 20),,Pecan Street homepage,2026-12-16
+276,https://www.pecanstreet.org/dataport/,yes,Time series (Rule 19),,Pecan Street Dataport (licensed; sign-up; Rule 21 may apply),2026-12-16
+277,https://www.pjm.com/markets-and-operations,yes,Time series (Rule 19),,PJM markets and operations,2026-12-16
+278,https://www.sintef.no,yes,Not a dataset (Rule 20),,SINTEF homepage,2026-12-16
+279,https://www.smard.de/home,yes,Time series (Rule 19),,SMARD (Bundesnetzagentur market data),2026-12-16
+280,https://www.statista.com/statistics/913515/net-income-pjm-interconnection/,yes,Not a dataset (Rule 20),,Statista statistics page,2026-12-16
+281,https://www.unb.ca/cic/datasets/ids-2017.html,yes,Not power-system data (Rule 17),,CIC-IDS2017 (network intrusion),2026-12-16
+282,https://www.unb.ca/cic/datasets/nsl.html,yes,Not power-system data (Rule 17),,NSL-KDD (network intrusion),2026-12-16
+283,https://xihe-energy.com,yes,Not power-system data (Rule 17),,Xihe energy-meteorology platform (login),2026-12-16
+284,https://zenodo.org/record/7357903,yes,Dataset (Rule 8),,Checked earlier today: datasets and trained models,2026-12-16
+285,https://zenodo.org/records/15168928,yes,Not power-system data (Rule 17),https://doi.org/10.5281/zenodo.18467070,Sherlock on Zenodo (7.2 GB; CC-BY); newer version in row 286; see row 9 on Rule 17,2026-12-16
+286,https://zenodo.org/records/18467070,yes,Not power-system data (Rule 17),,Sherlock on Zenodo (newer version; 8.9 GB),2026-12-16
+287,https://zenodo.org/records/5130612,yes,Dataset (Rule 8),,PSML multi-scale time series for decarbonized grids (Zenodo; 5.2 GB; CC-BY),2026-12-16
+288,https://zenodo.org/records/5841834,yes,Time series (Rule 19),https://zenodo.org/records/8252025,Kelmarsh wind farm data (1.6 GB); newer version in row 289,2026-12-16
+289,https://zenodo.org/records/8252025,yes,Time series (Rule 19),,Kelmarsh wind farm data (newer version; 2.4 GB),2026-12-16
+290,https://poweroutage.com,yes,Time series (Rule 19),,PowerOutage.com (outage tracking; data are commercial),2026-12-16

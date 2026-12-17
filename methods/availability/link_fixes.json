@@ -1,0 +1,618 @@
+{
+ "https://www.kaggle.com/c/global-energyforecasting-competition-2012-load-forecasting": [
+  "https://www.kaggle.com/c/global-energy-forecasting-competition-2012-load-forecasting/data",
+  "available; link corrected (OCR error in the paper: missing hyphen)"
+ ],
+ "https://www.epri.com/#/pages/sa/opendss?lang=en": [
+  "https://sourceforge.net/projects/electricdss/",
+  "available; EPRI page link from the paper gives Bad Gateway, replaced by the official OpenDSS project on SourceForge (also cited by other papers)"
+ ],
+ "https://github.com/dssextensions/dss_python": [
+  "https://github.com/dss-extensions/DSS-Python",
+  "available; link corrected (repository is dss-extensions/DSS-Python, the paper's spelling gives 404)"
+ ],
+ "https://github.com/WISDEM/FLORIS": [
+  "https://github.com/NatLabRockies/floris",
+  "available; old link github.com/WISDEM/FLORIS is dead, FLORIS moved to NatLabRockies (NREL is now NLR)"
+ ],
+ "https://pypsa.readthedocs.io/en/latest/components.html": [
+  "https://github.com/PyPSA/PyPSA",
+  "available; the docs page in the paper is gone (404), replaced by the PyPSA repository"
+ ],
+ "https://github.com/Tong-AndrewWU/softwalk": [
+  "https://github.com/Tong-Andrew-WU/softwalk",
+  "available; link corrected (account is Tong-Andrew-WU, the paper's spelling gives 404). Repo holds code and data (MC_real.mat, case2000 rar), last push 2020-08"
+ ],
+ "https://www.nrel.gov/grid/solar-power-data.html": [
+  "https://www.nlr.gov/grid/solar-power-data",
+  "link repaired: Same as row 59"
+ ],
+ "https://www.oe.netl.doe.gov/OE417_annual_summary.aspx": [
+  "https://doe417.pnnl.gov/",
+  "available; oe.netl.doe.gov is offline, the OE-417 reports and annual summaries are now at doe417.pnnl.gov (checked by Martin, 2026-12-09)"
+ ],
+ "https://www.nrel.gov/grid/sind-toolkit.html": [
+  "https://www.nlr.gov/grid/sind-toolkit.html",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://github.com/RLGCProject/RLGC": [
+  "https://github.com/RLGC-Project/RLGC",
+  "available; link corrected (organisation is RLGC-Project, the paper's spelling gives 404)"
+ ],
+ "https://github.com/PIK-ICoNe/paper-companion_predicting-snbsusing-gnn": [
+  "https://github.com/PIK-ICoNe/paper-companion_predicting-snbs-using-gnn",
+  "available; link corrected (OCR lost a hyphen: snbs-using)"
+ ],
+ "https://dkasolarcentre.com.au": [
+  "https://dkasolarcentre.com.au/download/notes-on-the-data",
+  "available; the paper links only the DKA homepage, data description and downloads at /download/notes-on-the-data (checked by Martin, 2026-12-09)"
+ ],
+ "https://github.com/ognjenkundacina": [
+  "https://github.com/ognjenkundacina/graph-neural-network-state-estimation",
+  "available; the paper links only the author's profile, the code is in graph-neural-network-state-estimation (checked by Martin, 2026-12-09)"
+ ],
+ "http://dx.doi.org/10.2172/1214985": [
+  "https://www.nlr.gov/grid/wind-toolkit",
+  "available; WIND Toolkit data page at nlr.gov (the paper gives the DOI of the technical report 10.2172/1214985; checked by Martin, 2026-12-09)"
+ ],
+ "https://openei.org/datasets/files/961/pub/RESIDENTIALLOADDATAEPLUSOUTPUT/HIGH": [
+  "https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH",
+  "link corrected (OCR dropped the underscores; found via another paper)"
+ ],
+ "https://github.com/BDonnot/ChroniX2Grid": [
+  "https://github.com/Grid2op/chronix2grid",
+  "available; repository moved from BDonnot/ChroniX2Grid to Grid2op/chronix2grid (checked by Martin, 2026-12-09)"
+ ],
+ "https://www.osti.gov/biblio/1827404": [
+  "https://data.openei.org/submissions/8232",
+  "available (OPFLearnData on OEDI; the paper gives the OSTI record; checked by Martin, 2026-12-09)"
+ ],
+ "https://maps.nrel.gov/wind-prospector": [
+  "https://maps.nlr.gov/wind-prospector",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://www.nrel.gov/grid/wind-toolkit.html": [
+  "https://www.nlr.gov/grid/wind-toolkit.html",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://www.nrel.gov/analysis/reeds": [
+  "https://www.nlr.gov/analysis/reeds",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://nsrdb.nrel.gov": [
+  "https://nsrdb.nlr.gov",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://www.nrel.gov/grid/pydss.html": [
+  "https://www.nlr.gov/grid/pydss.html",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://www.nrel.gov/grid/smart-ds": [
+  "https://www.nlr.gov/grid/smart-ds",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://github.com/Leonardbcm/OPALE.git": [
+  "https://github.com/leonardtschora/OPALE",
+  "available, only code; the paper links Leonardbcm/OPALE, the code is at leonardtschora/OPALE (checked by Martin, 2026-12-09)"
+ ],
+ "https://www.oe.netl.doe.gov/oe417.aspx": [
+  "https://doe417.pnnl.gov/",
+  "available; oe.netl.doe.gov is offline, the OE-417 reports and annual summaries are now at doe417.pnnl.gov (checked by Martin, 2026-12-09)"
+ ],
+ "https://github.com/juiomshanti/wind_speed_forecast-ing": [
+  "https://github.com/juiomshanti/wind_speed_forecasting",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://github.com/zyh1996saa/EmergentAbilities-GNN-for-PS": [
+  "https://github.com/zyh1996saa/Emergent-Abilities-GNN-for-PS",
+  "left out: not reusable, no README, code in folder \u5b9e\u9a8c (OPF, TTC, power flow) + npz data + xlsx configs"
+ ],
+ "https://github.com/xtlg/Graph-Convolutional-Networks-withMask": [
+  "https://github.com/xtlg/Graph-Convolutional-Networks-with-Mask",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://github.com/cshjin/swmpml": [
+  "https://github.com/cshjin/swmp_ml",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://github.com/obatolasamuel-ops/IEEE-9-BUS-SYSTEMIN-PV-CONNECTED-GRID-SYSTEM": [
+  "https://github.com/obatolasamuel-ops/IEEE-9-BUS-SYSTEM-IN-PV-CONNECTED-GRID-SYSTEM",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://www.kaggle.com/datasets/icsdataset/hai-securitydataset": [
+  "https://www.kaggle.com/datasets/icsdataset/hai-security-dataset",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://www.kaggle.com/datasets/ziya07/smart-meter-electricityconsumption-dataset": [
+  "https://www.kaggle.com/datasets/ziya07/smart-meter-electricity-consumption-dataset",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://data.london.gov.uk/dataset/smartmeter-energyuse-data-in-london-households": [
+  "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+  "available; OCR error in the paper (energyuse) and the London Datastore moved the dataset to a new address (checked by Martin, 2026-12-10)"
+ ],
+ "https://www.dropbox.com/S/No9r15m9nschl63/Data.zip?dl=0": [
+  "https://www.dropbox.com/s/no9r15m9nschl63/Data.zip?dl=0",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://www.cru.ie/wpcontent/uploads/2011/07/cer11080ai.pdf": [
+  "https://www.cru.ie/wp-content/uploads/2011/07/cer11080ai.pdf",
+  "available; link corrected (OCR lost a hyphen, underscore or case; confirmed by Martin, 2026-12-09)"
+ ],
+ "https://www.elia.be/en/grid-data/data-download-page": [
+  "https://opendata.elia.be/explore/dataset/ods032/information/",
+  "available; old elia.be pages give 404, solar PV data now on the Elia Open Data portal (dataset ods032; checked by Martin, 2026-12-09)"
+ ],
+ "https://www.elia.be/en/grid-data/power-generation/solar-pv-power-generation-data": [
+  "https://opendata.elia.be/explore/dataset/ods032/information/",
+  "available; old elia.be pages give 404, solar PV data now on the Elia Open Data portal (dataset ods032; checked by Martin, 2026-12-09)"
+ ],
+ "https://www.aemo.com.au/Electricity/National-Electricity-MarketNEM/Data-dashboard": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "available; the paper link is outdated (and OCR-broken), AEMO NEM aggregated price and demand data now here (checked by Martin, 2026-12-09)"
+ ],
+ "http://www.sgcc.com.cn": [
+  "https://github.com/henryRDlab/ElectricityTheftDetection",
+  "available; the paper only names the SGCC homepage, the SGCC electricity theft dataset is distributed in this repository (split zip, ~50 MB). Link added by us (checked by Martin, 2026-12-09)"
+ ],
+ "https://aemo.com.au": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "available; the paper only gives the AEMO homepage, NEM aggregated price and demand data here (checked by Martin, 2026-12-09)"
+ ],
+ "https://huggingface.co/microsoft/GridSFMOpen": [
+  "https://huggingface.co/microsoft/GridSFM_Open",
+  "available; pretrained grid foundation model weights (OCR lost the underscore; checked by Martin, 2026-12-09)"
+ ],
+ "https://huggingface.co/datasets/OpenSynth/RTE700": [
+  "https://huggingface.co/datasets/OpenSynth/AI4OPT-TS4PS-RTE7000",
+  "available; correct dataset name is AI4OPT-TS4PS-RTE7000 (checked by Martin, 2026-12-09)"
+ ],
+ "https://data.nationalgrideso.com": [
+  "https://www.neso.energy/data-portal",
+  "available; general NESO data portal, not a specific dataset (old ESO portal offline; checked by Martin, 2026-12-09)"
+ ],
+ "https://traces.cs.umass.edu/index.php/Smart/Smart": [
+  "https://traces.cs.umass.edu/docs/traces/smartstar/",
+  "link repaired: Old wiki path: File not found, Smart* traces now at /docs/traces/smartstar/"
+ ],
+ "https://doi.org/10.1063/5.0051387": [
+  "https://github.com/JuliaDynamics/NetworkDynamics.jl",
+  "available (paper DOI replaced by the repository; checked by Martin, 2026-12-09)"
+ ],
+ "https://github.com/yamizi/OPF-HGNN": [
+  "https://github.com/yamizi/OPF-HGNN/tree/multi_graph",
+  "available, some code; main branch has only a README, the code is in branch multi_graph (checked by Martin, 2026-12-09)"
+ ],
+ "https://www.nrel.gov": [
+  "https://www.nlr.gov/grid/solar-power-data",
+  "the paper gives only the NREL homepage (checked by Martin, 2026-12-10); the 2006 California PV data are the NREL Solar Power Data for Integration Studies, merged with that entry"
+ ],
+ "https://arxiv.org/abs/2406.07234": [
+  "https://storage.googleapis.com/gridopt-dataset",
+  "available, dataset: public Google Cloud bucket (README, LICENSE, 400 archives in dataset_release_1 and _nminusone; 300k solved OPF examples per grid, also loadable via PyG OPFDataset; checked by Martin, 2026-12-09)"
+ ],
+ "https://arxiv.org/abs/2402.02827": [
+  "https://figshare.com/articles/dataset/PowerGraph/22820534",
+  "available, dataset (PowerGraph figshare record; checked by Martin, 2026-12-09)"
+ ],
+ "https://arxiv.org/abs/1908.02788": [
+  "https://github.com/power-grid-lib/pglib-opf",
+  "PGLib-OPF repository; link corrected automatically, please confirm"
+ ],
+ "http://www.nrel.gov/grid/solar-power-data.html": [
+  "https://www.nlr.gov/grid/solar-power-data.html",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://gitlab.lrz.de/energymanagement-technologies-public/dsml": [
+  "https://gitlab.lrz.de/energy-management-technologies-public/dsml",
+  "available (checked by Martin, 2026-12-10); OCR lost a hyphen"
+ ],
+ "https://doi.org/10.1038/s41597-022-01696-6": [
+  "https://doi.org/10.6084/m9.figshare.17304221.v4",
+  "link repaired: Scientific Data article, data on figshare 17304221 (State Grid solar and wind, CC0)"
+ ],
+ "http://www.caiso.com/todaysoutlook/supply": [
+  "https://www.caiso.com/todays-outlook/supply",
+  "available, time series; link from the paper is broken, CAISO moved the page to todays-outlook/supply (checked by Martin, 2026-12-10)"
+ ],
+ "https://www.kaggle.com/datasets/fedesoriano/electric-powerconsumption": [
+  "https://www.kaggle.com/datasets/fedesoriano/electric-power-consumption",
+  "available, time series; link corrected (OCR error in the paper: missing hyphen) (checked by Martin, 2026-12-10)"
+ ],
+ "https://www.sciencedirect.com/science/article/pii/S235234092500736X": [
+  "https://doi.org/10.17632/x7r7wdb39k.1",
+  "available, time series; the paper links the Data in Brief article, replaced by the Mendeley Data record the article cites (checked by Martin, 2026-12-10)"
+ ],
+ "https://www.kaggle.com/competitions/global-energy-forecasting-competition-2012-load-forecasting/data": [
+  "https://www.kaggle.com/c/global-energy-forecasting-competition-2012-load-forecasting/data",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://dataminer2.pjm.com": [
+  "https://dataminer2.pjm.com/list",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://data.open-power-system-data.org/time_series/2020-10-06": [
+  "https://data.open-power-system-data.org/time_series",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://doi.org/10.17632/byx7sztj59.1": [
+  "https://data.mendeley.com/datasets/byx7sztj59/1",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://archive.ics.uci.edu/ml/datasets/individual+household+electric+power+consumption": [
+  "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption",
+  "link repaired: UCI household power consumption (redirects to id 235)"
+ ],
+ "https://eta-publications.lbl.gov/publications/open-pmu-real-world-reference": [
+  "https://powerdata-download.lbl.gov/data/",
+  "available, time series: raw \u00b5PMU voltage/current magnitude and angle at 3 distribution measurement points, 120 Hz, about 30 GB, no topology; the paper links the report page, replaced by the LBNL raw-data download ; described on secpriv.lbl.gov/project/powerdata (checked by Martin, 2026-12-10)"
+ ],
+ "http://oasis.caiso.com": [
+  "http://oasis.caiso.com/mrioasis/logon.do",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://oasis.caiso.com": [
+  "http://oasis.caiso.com/mrioasis/logon.do",
+  "same resource as another link already checked by Martin (merged)"
+ ],
+ "https://huggingface.co/datasets/OpenSynth/D-GITTRTE7000-2021": [
+  "https://huggingface.co/datasets/OpenSynth/D-GITT-RTE7000-2021",
+  "link corrected (OCR error in the paper: missing hyphen), merged"
+ ],
+ "https://doiorg/1024432/C5PG66": [
+  "https://doi.org/10.24432/C5PG66",
+  "link corrected (OCR error in the paper: dots missing in the DOI), merged"
+ ],
+ "https://doi.org/10.1016/j.dib.2024.110483": [
+  "https://doi.org/10.5281/zenodo.10866260",
+  "link repaired: Data in Brief article (GB primary substations with heating data), data on Zenodo 10866260 (102 MB, CC-BY), substation locations, check Rule 19"
+ ],
+ "https://doi.org/10.1038/S41597-022-01879-1": [
+  "https://doi.org/10.6084/m9.figshare.c.6238473",
+  "available; the paper links the data descriptor article, replaced by the Figshare collection it cites (checked by Martin, 2026-12-10)"
+ ],
+ "https://arxiv.org/abs/2609.23723": [
+  "https://github.com/gridfm/gridfm-graphkit",
+  "the paper names the GridFM / OpenGridFM project, merged with its code gridfm-graphkit (checked by Martin, 2026-12-10)"
+ ],
+ "https://lfenergy.org/projects/opengridfm": [
+  "https://github.com/gridfm/gridfm-graphkit",
+  "the paper names the GridFM / OpenGridFM project, merged with its code gridfm-graphkit (checked by Martin, 2026-12-10)"
+ ],
+ "http://faraday1.ucd.ie/index.html": [
+  "http://faraday1.ucd.ie/psat.html",
+  "available, PSAT page with download (GPL, version 2.1.11, last update 2022); scripts cannot open the https redirect, the page loads in the browser (checked by Martin, 2026-12-10)"
+ ],
+ "https://www.nrel.gov/grid/data-tools.html": [
+  "https://www.nlr.gov/grid/data-tools",
+  "link repaired: nrel.gov no longer loads, overview page at nlr.gov"
+ ],
+ "https://www.nrel.gov/hpc/wind-dataset": [
+  "https://www.nlr.gov/hpc/wind-dataset",
+  "link repaired: nrel.gov no longer loads, WIND Toolkit page at nlr.gov (meteorological wind data)"
+ ],
+ "https://www.nrel.gov/grid/wind-integration-data.html": [
+  "https://www.nlr.gov/grid/wind-integration-data",
+  "link repaired: nrel.gov no longer loads, page at nlr.gov"
+ ],
+ "https://www.nrel.gov/grid/smart-ds.html": [
+  "https://www.nlr.gov/grid/smart-ds",
+  "link repaired: nrel.gov no longer loads, SMART-DS page at nlr.gov, data on OEDI (row 129)"
+ ],
+ "https://midcdmz.nrel.gov": [
+  "https://midcdmz.nlr.gov",
+  "link repaired: NREL MIDC solar and meteorological measurements, nrel.gov no longer loads, midcdmz.nlr.gov responds"
+ ],
+ "https://resstock.nrel.gov/datasets": [
+  "https://resstock.nlr.gov/datasets",
+  "link repaired: ResStock datasets, moved to resstock.nlr.gov"
+ ],
+ "https://data.nrel.gov": [
+  "https://data.nlr.gov",
+  "available; nrel.gov is offline (NREL is now NLR), same page at nlr.gov (fixed automatically)"
+ ],
+ "https://www.nrel.gov/grid/solar-power-data": [
+  "https://www.nlr.gov/grid/solar-power-data",
+  "link repaired: nrel.gov no longer loads, Solar Power Data for Integration Studies at nlr.gov"
+ ],
+ "https://pvwatts.nrel.gov": [
+  "https://pvwatts.nlr.gov",
+  "link repaired: PVWatts web calculator, moved to pvwatts.nlr.gov"
+ ],
+ "https://github.com/aircarlo/GNNLSAP": [
+  "https://github.com/aircarlo/GNN_LSAP",
+  "left out: general software (not power-specific), code for the linear sum assignment problem with GNNs, link repaired (repo renamed from GNNLSAP)"
+ ],
+ "https://github.com/Carlo000ml/RL4PG": [
+  "https://github.com/Carlo000ml/G4DQN",
+  "available, companion code: the RL4pg package now sits in Carlo000ml/G4DQN (graph multi-agent RL for power grid control), code only, no weights, link repaired (repo renamed)"
+ ],
+ "https://github.com/ugoorji12/LoadForecasting-using-GAT-LSTM": [
+  "https://github.com/ugoorji12/Load-Forecasting-using-GAT-LSTM",
+  "available, companion code: 5 Python files, no data or models, link repaired (repo renamed)"
+ ],
+ "https://github.com/ryan-ntu/GNN-Enhanced-FaultDiagnosis-Framework": [
+  "https://github.com/ryan-ntu/Fault-Diagnosis_PCPA",
+  "available, companion code: GNN fault diagnosis on DC power flow, IEEE 30/118 code, link repaired (repo renamed, matched to the paper)"
+ ],
+ "http://www.energyonline.com/Data/GenericData.aspx?DataId=13&NYISO": [
+  "https://www.nyiso.com/load-data",
+  "link repaired: Page does not load (the energyonline.com root responds), NYISO load data are at nyiso.com"
+ ],
+ "http://www.energyonline.com/Data/GenericData.aspx?DataId=13&amp;NYISO": [
+  "https://www.nyiso.com/load-data",
+  "link repaired: Page does not load (the energyonline.com root responds), NYISO load data are at nyiso.com"
+ ],
+ "https://doi.org/10.1016/j.dib.2022.108723": [
+  "https://doi.org/10.5281/zenodo.7157424",
+  "link repaired: Data in Brief article (rooftop PV plant with shading faults), the data are on Zenodo 7157424 (now 7828879, 2.6 GB CSV, CC-BY)"
+ ],
+ "https://doi.org/10.1016/j.dib.2024.110795": [
+  "https://zenodo.org/records/12784516",
+  "link repaired: Data in Brief article (techno-economic data for hydrogen microgrids), the data are one xlsx of parameters on Zenodo 12784516 (CC-BY-NC-ND)"
+ ],
+ "https://doi.org/10.1145/3307772.3328313": [
+  "https://ev.caltech.edu/dataset",
+  "link repaired: ACM e-Energy 2019 paper ACN-Data (an article page), the data are at ev.caltech.edu (free account for the API)"
+ ],
+ "https://github.com/ipal-ids/ipal_datasets/tree/master/Sherlock": [
+  "https://zenodo.org/records/18467070",
+  "link updated: Sherlock dataset record on Zenodo (newer version 18467070)"
+ ],
+ "https://github.com/ipal-ids/ipal\\_datasets/tree/master/Sherlock": [
+  "https://zenodo.org/records/18467070",
+  "link repaired: Sherlock IDS dataset in IPAL format (network traces with process states of a simulated power grid), IT-security traces per Rule 17 but the process states may count as power-system data: decide"
+ ],
+ "https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/.OUTPUT/HIGH/": [
+  "https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/",
+  "link repaired: 404: path duplicated by OCR (.OUTPUT/HIGH/), the corrected directory listing works"
+ ],
+ "https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/.OUTPUT/HIGH/.": [
+  "https://openei.org/datasets/files/961/pub/RESIDENTIAL_LOAD_DATA_E_PLUS_OUTPUT/HIGH/",
+  "link repaired: 404: path duplicated by OCR (.OUTPUT/HIGH/), the corrected directory listing works"
+ ],
+ "https://archive.ics.uci.edu/ml/datasets/Electrical+Grid+Stability+Simulated+Data+": [
+  "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data",
+  "link repaired: Old UCI URL gives 404, dataset now at UCI id 471 (simulated 4-node star grid stability)"
+ ],
+ "https://data.nrel.gov/": [
+  "https://data.nlr.gov/",
+  "link repaired: NREL data catalog, nrel.gov no longer loads, NREL is now NLR (data.nlr.gov responds)"
+ ],
+ "https://data.open-power-systemdata.org/time_series/": [
+  "https://data.open-power-system-data.org/time_series/",
+  "link repaired: Typo in host (open-power-systemdata), corrected page: OPSD time series package 2020-10-06"
+ ],
+ "https://data.openei.org/datalakes#Data-Lakes-Datasets": [
+  "https://data.openei.org/data_lakes",
+  "link repaired: OEDI data lakes overview, /datalakes gives 404 and the page is /data_lakes"
+ ],
+ "https://dkasc.org.au/": [
+  "https://dkasolarcentre.com.au",
+  "link repaired: dkasc.org.au does not respond, DKA Solar Centre is at dkasolarcentre.com.au"
+ ],
+ "https://github.com/bupt-mmai/2021powertextgcn": [
+  "https://github.com/bupt-mmai/2021_power_textgcn",
+  "link repaired: 404, renamed repo 2021_power_textgcn holds only a 20-byte README"
+ ],
+ "https://github.com/JWdung/Operation-data-ofactual-power-grid": [
+  "https://github.com/JWdung/Operation-data-of-actual-power-grid",
+  "link repaired: 404 (OCR dropped a hyphen), corrected repo: one data.xlsx and no README"
+ ],
+ "https://github.com/Paperdatasource/Data-source-of-IEEE-300-Bussystem": [
+  "https://github.com/Paperdatasource/Data-source-of-IEEE-300-Bus-system",
+  "link repaired: 404 (OCR dropped a hyphen), corrected repo: PSD-BPA power-flow and dynamic files of the IEEE 300-bus system"
+ ],
+ "https://github.com/ruanjiaqi01/False-Data-InjectionAttack-Dataset": [
+  "https://github.com/ruanjiaqi01/False-Data-Injection-Attack-Dataset",
+  "link repaired: 404 (OCR dropped a hyphen), same as row 190"
+ ],
+ "https://github.com/tamu-engineeringresearch/COVID-EMDA": [
+  "https://github.com/tamu-engineering-research/COVID-EMDA",
+  "link repaired: 404 (OCR dropped a hyphen in the owner), COVID-EMDA data hub (US market load, price, weather, 27k files)"
+ ],
+ "https://mimic.physionet.org/": [
+  "https://physionet.org/",
+  "link repaired: MIMIC (clinical data), mimic.physionet.org does not load"
+ ],
+ "https://www.ausgrid.com.au/Industry/Our-Research/Datato-share/Distribution-zone-substation-data": [
+  "https://www.ausgrid.com.au/Industry/Our-Research/Data-to-share/Distribution-zone-substation-data",
+  "link repaired: Page not found (OCR dropped a hyphen in Data-to-share), corrected page works"
+ ],
+ "https://www.kaggle.com/c/global-energyforecasting-competition-2012-load-forecasting/data": [
+  "https://www.kaggle.com/c/global-energy-forecasting-competition-2012-load-forecasting",
+  "link repaired: 404 (OCR dropped a hyphen), same as row 249"
+ ],
+ "https://www.kaggle.com/datasets/ahmedrady66/theft-detection-schemein-smart-grids": [
+  "https://www.kaggle.com/datasets/ahmedrady66/theft-detection-scheme-in-smart-grids",
+  "link repaired: 404 (OCR dropped a hyphen), corrected Kaggle dataset works"
+ ],
+ "https://www.kaggle.com/datasets/pcbreviglieri/smart-gridstability": [
+  "https://www.kaggle.com/datasets/pcbreviglieri/smart-grid-stability",
+  "link repaired: 404 (OCR dropped a hyphen), same as row 265"
+ ],
+ "https://www.kaggle.com/datasets/ziya07/dynamic-power-distributionnetwork-dataset/data": [
+  "https://www.kaggle.com/datasets/ziya07/dynamic-power-distribution-network-dataset",
+  "link repaired: 404 (OCR dropped a hyphen), corrected: simulated distribution-node status per time step, check whether it gives topology"
+ ],
+ "https://www.nordpoolgroup.com/historical-market-data/": [
+  "https://data.nordpoolgroup.com/",
+  "link repaired: Nord Pool historical market data page: 404, market data are now on the Nord Pool data portal"
+ ],
+ "https://www.nrel.gov/buildings/end-useload-profiles.html": [
+  "https://www.nlr.gov/buildings/end-use-load-profiles",
+  "link repaired: nrel.gov no longer loads, page exists at nlr.gov (End-Use Load Profiles)"
+ ],
+ "https://www.nrel.gov/grid/solar-powerdata.html": [
+  "https://www.nlr.gov/grid/solar-power-data",
+  "link repaired: OCR dropped a hyphen, same as row 59"
+ ],
+ "https://www.nrel.gov/grid/solarresource/renewable-resource-data": [
+  "https://www.nlr.gov/grid/solar-resource/renewable-resource-data",
+  "link repaired: nrel.gov no longer loads, corrected path solar-resource at nlr.gov"
+ ],
+ "https://www.rte-france.com/en/eco2mix": [
+  "https://www.rte-france.com/en/data-publications/eco2mix",
+  "link repaired: RTE eCO2mix (redirects)"
+ ],
+ "http://dkasolarcentre.com.au/historical-data/download": [
+  "https://dkasolarcentre.com.au/download",
+  "link repaired: Page does not load, download pages of DKASC work (row 95)"
+ ],
+ "https://aemo.com.au/energy-systems/electricity/nationalelectricity-market-nem/data-nem/data-dashboard-nem": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem",
+  "link repaired: 404 (OCR dropped a hyphen), corrected NEM data dashboard works"
+ ],
+ "https://data.gov.au/data/dataset/smart-grid-smart-citycustomer-trial-data": [
+  "https://data.gov.au/data/dataset/smart-grid-smart-city-customer-trial-data",
+  "link repaired: 404 (OCR dropped a hyphen), corrected dataset page works"
+ ],
+ "https://www.aemo.com.au/Electricity/National-Electricity-Market-NEM/Data-dashboard": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem",
+  "link repaired: Old URL redirects to the NEM data dashboard"
+ ],
+ "https://www.aemo.com.au/energy-systems/electricity/nationalelectricity-market-nem/data-nem/market-management-system-mmsdata/generation-and-load": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/generation-and-load",
+  "link repaired: 404 (OCR dropped hyphens), corrected page works"
+ ],
+ "https://www.aemo.com.au/energysystems/electricity/national-electricity-market-nem/datanem/aggregated-data": [
+  "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "link repaired: 404 (OCR dropped hyphens), corrected page works (aggregated price and demand data)"
+ ],
+ "https://www.elia.be/en/grid-data/generation-data/solar-pv-power-generation-data": [
+  "https://www.elia.be/en/grid-data",
+  "link repaired: Elia solar PV page: 404 (redirects to /en/404)"
+ ],
+ "https://www.ercot.com/gridinfo/load/loadhist": [
+  "https://www.ercot.com/gridinfo/load/load_hist",
+  "link repaired: ERCOT blocked the checks, probably same page as row 86 without underscore"
+ ],
+ "http://data.openei.org/submissions/153": [
+  "https://data.openei.org/submissions/153",
+  "link repaired: Same as row 128"
+ ],
+ "http://dx.doi.org/10.5281/zenodo.5946808": [
+  "https://doi.org/10.5281/zenodo.5946808",
+  "link repaired: Penmanshiel wind farm SCADA (Zenodo, 3.6 GB, CC-BY), newer version in row 155"
+ ],
+ "http://konect.cc/networks/opsahl-powergrid/": [
+  "https://konect.unamur.be/networks/opsahl-powergrid/",
+  "link repaired: KONECT moved to konect.unamur.be, US Western power grid topology only (no samples), decide between Rule 18 and dataset"
+ ],
+ "http://konect.cc/networks/sociopatterns-infectious/": [
+  "https://konect.unamur.be/networks/sociopatterns-infectious/",
+  "link repaired: KONECT contact network (not power)"
+ ],
+ "http://www.ee.washington.edu/research/pstca/": [
+  "https://labs.ece.uw.edu/pstca/",
+  "link repaired: UW power systems test case archive (moved to labs.ece.uw.edu)"
+ ],
+ "http://www.energyonline.com/Data/GenericData.aspx?DataId=13&NYISOHourlyActualLoad": [
+  "https://www.nyiso.com/load-data",
+  "link repaired: Page does not load, NYISO load data are at nyiso.com"
+ ],
+ "https://aistudio.baidu.com/competition/detail/152/": [
+  "https://doi.org/10.6084/m9.figshare.24798654",
+  "link repaired: Baidu KDD Cup 2022 competition page (SDWPF wind data), data also on figshare (row 162)"
+ ],
+ "https://archive.ics.uci.edu/ml/datasets/Air+Quality": [
+  "https://archive.ics.uci.edu/dataset/360/air+quality",
+  "link repaired: UCI air quality (redirects to id 360)"
+ ],
+ "https://archive.ics.uci.edu/ml/datasets/air+quality": [
+  "https://archive.ics.uci.edu/dataset/360/air+quality",
+  "link repaired: UCI air quality (redirects to id 360)"
+ ],
+ "https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014": [
+  "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+  "link repaired: UCI ElectricityLoadDiagrams (redirects to id 321)"
+ ],
+ "https://beta.ukdataservice.ac.uk/datacatalogue/doi/?id=7857#2": [
+  "https://datacatalogue.ukdataservice.ac.uk/studies/study/7857",
+  "link repaired: UK Data Service study 7857: Low Carbon London dynamic time-of-use trial 2013, registered users under End User Licence"
+ ],
+ "https://doi.org/10.1038/s41597-024-03427-5": [
+  "https://doi.org/10.6084/m9.figshare.24798654",
+  "link repaired: Scientific Data article, data on figshare 24798654 (SDWPF)"
+ ],
+ "https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Palo_Alto": [
+  "https://github.com/fbohu/Deep-Spatio-Temporal-Forecasting-of-Electrical-Vehicle-Charging-Demand/tree/main/data/Palo%20Alto",
+  "link repaired: Folder is named Palo Alto (with a space), so the underscore path is broken"
+ ],
+ "https://github.com/thanever/SOC/tree/master/LearningBased/Data": [
+  "https://github.com/thanever/SOC/tree/master/Learning-Based/Data",
+  "link repaired: Folder is Learning-Based (with hyphen), holds IEEE 39/118/123-bus diagrams and PowerFactory files"
+ ],
+ "https://github.com/yaotc/PVODataset": [
+  "https://doi.org/10.11922/sciencedb.01094",
+  "link repaired: PVOD repo with sample data, full dataset on Science Data Bank (DOI 10.11922/sciencedb.01094)"
+ ],
+ "https://platform.elaad.io/analyses/ElaadNL_opendata.php": [
+  "https://elaad.nl/data/",
+  "link repaired: Redirects to elaad.nl/data (ElaadNL open data)"
+ ],
+ "https://solcast.com/live-and-forecast": [
+  "https://solcast.com/live-weather-irradiance-data",
+  "link repaired: Solcast (commercial irradiance data)"
+ ],
+ "https://www.nlr.gov/grid/data-tools?utm_source=chatgpt.com": [
+  "https://www.nlr.gov/grid/data-tools",
+  "link repaired: NLR data and tools overview (the link has a utm tracking parameter)"
+ ],
+ "https://zenodo.org/records/15168928": [
+  "https://zenodo.org/records/18467070",
+  "link updated: Sherlock dataset record on Zenodo (newer version 18467070)"
+ ],
+ "https://zenodo.org/records/5841834": [
+  "https://zenodo.org/records/8252025",
+  "link repaired: Kelmarsh wind farm data (1.6 GB), newer version in row 289"
+ ],
+ "doi:10.1038/s41597-024-02942-9": [
+  "https://doi.org/10.6084/m9.figshare.22495141.v1",
+  "link repaired: Malformed (doi: prefix), repaired DOI is a Scientific Data article on EV charging transactions, it references several data records incl. figshare 22495141"
+ ],
+ "doi:10.1038/s41597-024-03454-2": [
+  "https://doi.org/10.6084/m9.figshare.c.6829134",
+  "link repaired: Malformed (doi: prefix), Scientific Data article on load profiles of an Irish energy community, data in figshare collection 6829134 (CC-BY)"
+ ],
+ "doi:10.25832/household_data/2020-04-15": [
+  "https://data.open-power-system-data.org/household_data/2020-04-15/",
+  "link repaired: Malformed (doi: prefix), DOI 10.25832/household_data/2020-04-15 is not registered, the landing page works (same as row 4)"
+ ],
+ "doi:10.4121/0fb5054c-0cc0-4c58-833e-fe89c8d13183": [
+  "https://doi.org/10.4121/0fb5054c-0cc0-4c58-833e-fe89c8d13183",
+  "link repaired: Malformed (doi: prefix), SlimPark EV charging data 2022-2023 on 4TU.ResearchData (CC-BY-NC-SA)"
+ ],
+ "doi:10.5281/zenodo.12730566": [
+  "https://doi.org/10.5281/zenodo.12730566",
+  "link repaired: Malformed (doi: prefix), EV charging dataset from 12 residential locations in Norway (Zenodo, 48 MB, CC-BY)"
+ ],
+ "https://sherlock.wattson.it/": [
+  "https://zenodo.org/records/18467070",
+  "link updated: Sherlock dataset record on Zenodo (newer version 18467070)"
+ ],
+ "https://github.com/18heweng666/DDPGGCN-for-bidding-strategy.git": [
+  "https://github.com/18heweng666/DDPG-GCN-for-bidding-strategy",
+  "link repaired: OCR dropped a hyphen in the repo name"
+ ],
+ "https://www.monitoringanalytics.com/reports/PJMStateoftheMarket/2023.shtml": [
+  "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2023.shtml",
+  "link repaired: path uses underscores"
+ ],
+ "https://www.ucd.ie/issda/data/commissionforenergyregulationcer": [
+  "https://issda.ucd.ie/dataset.xhtml?persistentId=doi:10.7929/ISSDA/BX59EU",
+  "link updated: old ISSDA page moved to the ISSDA dataset page"
+ ],
+ "https://www.frontiersin.org/articles/10.3389/fenvs.2022.836050/full#supplementary-material": [
+  "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.836050/full",
+  "link updated: current Frontiers article page with the supplementary material"
+ ],
+ "https://doi.org/10.3390/en13123290": [
+  "https://www.mdpi.com/1996-1073/13/12/3290",
+  "link merged: same SimBench article as the existing SimBench entry"
+ ],
+ "https://doi.org/10.1038/s41597-020-00712-x": [
+  "https://github.com/buds-lab/building-data-genome-project-2",
+  "link updated: the paper links the Scientific Data article, data and notebooks are on GitHub (v1.0 archived on Zenodo)"
+ ]
+}

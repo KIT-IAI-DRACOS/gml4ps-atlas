@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below, and cite the companion article."
 title: "GML4PS Atlas: Graph Machine Learning for Power Systems"
-version: "v1.0.0"
+version: "v2026.12"
 # date-released: TODO set the release date (YYYY-MM-DD) when Martin publishes the release; an invalid placeholder would break GitHub validation
 type: dataset
 # TODO (Martin): decide which of the seven authors are creators of the Atlas. All seven are listed as a draft.
@@ -45,9 +45,12 @@ keywords:
   - power systems
   - literature survey
 abstract: >-
-  A categorized list of 1080 publications on graph machine learning in power
-  systems, with category and subcategory tags, a codebook, and an
-  explainability usage classification of 95 papers. Search cutoff 30 November 2026.
+  A categorized list of 2,374 publications on graph machine learning in power
+  systems (2,364 dated up to 2026 are counted in the companion review), with
+  category and subcategory tags, a codebook, an explainability usage
+  classification of 113 papers, a hand-checked inventory of the code, data and
+  trained models that 2,350 papers release or use, and the protocols of all
+  AI-assisted steps. Search cutoff 30 November 2026.
 references:
   - type: article
     title: "Graph Machine Learning: An Opportunity for Power Systems"

@@ -1,0 +1,9 @@
+[
+ "We convert the PDF of each of the {N} papers to Markdown with the open-source tool Docling (version 2.154.0), including references and appendices, and decode formulas with its CodeFormulaV2 model.",
+ "A local open-weight language model (GLM-5.3 on the KIT KI-Toolbox, deterministic decoding with temperature 0) reads each full text in one request with fixed instructions and returns every sentence on the availability of code, data or trained models verbatim, together with every resource the paper uses or releases, its type and its link.",
+ "We compare every returned sentence character by character with the full text and flag sentences that do not occur in it.",
+ "We normalize the links, repair links broken by the character recognition or moved by their providers, and merge resources that share a link or a name into one entry with all their source papers.",
+ "A script requests every link and records whether it is reachable. For GitHub repositories, it reads the file tree and the README through the GitHub interface and marks code, data and trained models by file type.",
+ "We open every link in a browser, check whether the resource is publicly available and what it contains, and record each decision with its reason and date.",
+ "Fixed rules assign each resource to one or more categories (companion code, companion data, trained models, datasets or tools) or exclude it with exactly one reason. The rules are listed with each category below."
+]

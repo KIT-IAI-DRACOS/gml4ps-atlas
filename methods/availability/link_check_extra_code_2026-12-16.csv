@@ -1,0 +1,73 @@
+link,available,code,data,trained_models,suggested_decision,note,checked
+https://anonymous.4open.science/r/CyberAttack-1735/README.md,no,,,,Not available (Rule 21),Anonymous GitHub reports that it cannot access the source repository (private or unavailable),2026-12-16
+https://github.com/PIK-ICoNe/dynamic_stability_gnn_neurips_climate_workshop,yes,yes,no,no,Companion code,Julia data generation and Python training code; datasets and trained models are in Zenodo 7357903 and downloaded by the scripts,2026-12-16
+https://github.com/aircarlo/GNNLSAP,no,,,,Repair link to github.com/aircarlo/GNN_LSAP; then Software out of scope (Rule 16),404; owner has GNN_LSAP: code for the linear sum assignment problem with GNNs (general ML; 5 files; last commit 2022-07-11),2026-12-16
+https://github.com/anon-user/sstcgcn-tracing,no,,,,Not available (Rule 21),404; owner account has no public repositories,2026-12-16
+https://github.com/AX-cymk/Cross-Co-GNN-with-SimAM/tree/master/code,yes,yes,yes,yes,Companion code + trained models (data: time series),Branch main holds only a README; branch master/code has the code; wind data (Location1-4 + weather CSV) and about 12 checkpoint.pth files (CoGNN wind power forecasting and ablations); check Rule 7 (wind power data),2026-12-16
+https://github.com/bzpgcnpakdd/BZP-GCN.git,no,,,,Not available (Rule 21),Empty repository: one 140-byte README (last commit 2023-03-19),2026-12-16
+https://github.com/Carlo000ml/RL4PG,no,,,,Repair link to github.com/Carlo000ml/G4DQN; companion code,404; the RL4pg package now sits in Carlo000ml/G4DQN (master's thesis: graph multi-agent RL for power grid control); code only; no weights,2026-12-16
+https://github.com/fgdcm/AMBHFN,no,,,,Not available (Rule 21),404; owner's only public repository is MCAWPN,2026-12-16
+https://github.com/hypergcnns/hypergcnns.git,no,,,,Not available (Rule 21),Empty repository: one 154-byte README (last commit 2022-11-13),2026-12-16
+https://github.com/ImWind123/DGMSCL.git,no,,,,Not available (Rule 21),404; owner account has no public repositories,2026-12-16
+https://github.com/killeryaoyao/data-imputation,no,,,,Not available (Rule 21),404; owner account has no public repositories,2026-12-16
+https://github.com/MUSTGLFusion,no,,,,Not available (Rule 21),404: no user or organization of that name; the link has no repository path,2026-12-16
+https://github.com/ryan-ntu/GNN-Enhanced-FaultDiagnosis-Framework,no,,,,Not available (Rule 21); possible repair,404; owner has ryan-ntu/Fault-Diagnosis_PCPA (GNN fault diagnosis on DC power flow; IEEE 30/118 code); check against the paper before repairing,2026-12-16
+https://github.com/ugoorji12/LoadForecasting-using-GAT-LSTM,no,,,,Repair link to github.com/ugoorji12/Load-Forecasting-using-GAT-LSTM; companion code,404 under this name; the renamed repo has code only (5 Python files); no data or models,2026-12-16
+https://github.com/zxt0515/N-x-CTG,no,,,,Not available (Rule 21),404; owner has only three forks (2021TexasPowerOutage; COVID-EMDA; PMSL_Dataset),2026-12-16
+https://github.com/zyh1996saa/EmergentAbilities-GNN-for-PS,no,,,,Repair link to github.com/zyh1996saa/Emergent-Abilities-GNN-for-PS (merge with that entry),404; the hyphenated name exists,2026-12-16
+https://doi.org/10.24433/CO.6548109.v3,yes,yes,yes,yes,Companion code + companion data + trained models,Code Ocean capsule (Wu; Chen; Xiao: substation fault diagnosis); code 1.1 MB; data 20 GB with pre-trained checkpoints (AE; classifier and SA checkpoints of the proposed model; about 1 GB per baseline); README says the run script uses the pre-trained models,2026-12-16
+https://doi.org/10.24433/CO.9416910.v1,yes,yes,yes,no,Companion code (data: time series),Code Ocean capsule (residential load forecasting with multiple correlation-temporal GNN); code MIT; data CC0 (2016 folder 1.63 GB + demo CSVs); no trained model,2026-12-16
+https://doi.org/10.5281/zenodo.11584148,yes,yes,yes,yes,Companion code + trained models; check Rule 7,RSGCN (Zenodo software; CC-BY 4.0; 2.5 GB zip); 19 .py files; shapefiles; 10 .pt files incl. GNNParameteres_*.pt; networks are the California highway and the New Jersey power network (mixed),2026-12-16
+https://doi.org/10.5281/zenodo.14798994,yes,yes,yes,no,Dataset (own DOI) + code,GMu-SGCN code and data (Zenodo; CC-BY 4.0; 1.7 GB zip); 23 .py files; river and power network shapefiles and pkl; no weights seen in the preview,2026-12-16
+https://doi.org/10.5281/zenodo.19412893,yes,no,yes,no,Dataset,Resolves to 19412894; 4.3 MB zip of CSVs: contingencies and labels for IEEE 118/300; converter parameters; splits; results xlsx; no scripts despite the label 'Evaluation scripts',2026-12-16
+https://doi.org/10.5281/zenodo.19491863,yes,no,yes,yes,Dataset + trained models,EV hosting capacity reproducibility package (CC-BY 4.0): models zip 5.2 MB (ECGAT state_dict .pt; DNN .pt; LSTM .pt; scalers) + data zip 566 MB + data dictionary,2026-12-16
+https://figshare.com/projects/SafePowerGraph-NDDS25/212777,yes,yes,no,no,Companion code,One item only: Replication Code (10.6084/m9.figshare.26245994); the model zoo is in the other project 248768,2026-12-16
+https://github.com/alexisaglar/MA_MSTGAT,yes,yes,yes,no,Companion code + companion data,Code; data/*.h5 graph datasets (67 + 67 + 17 MB); prediction CSVs; no weights,2026-12-16
+https://github.com/AmbitYuki/AutoGRN,yes,yes,no,no,Companion code,Code only (32 .py files),2026-12-16
+https://github.com/AminMoradiXL/TGCN,yes,yes,yes,no,Companion code + companion data,Grid2Op code; attack dataset for rte_case14_realistic (PLS and TG CSVs; 10 MB); no weights,2026-12-16
+https://github.com/Amirtalebi83/GNN-OptimalPowerFlow,yes,yes,yes,yes,Companion code + companion data + trained models,Datasets (pandapower; 14/30/57/118 bus; 59 xlsx; 411 MB) + 12 'Best_GNN' .pt models in Results/ (GAT; GCN; GraphConv; SAGEConv per bus size),2026-12-16
+https://github.com/AraoufBh/FreeGNN,yes,yes,yes,no,Companion code (data: not power-system topology / time series),Code; copies of public data (solar PV plant generation; wind SCADA; GEFCom); no weights,2026-12-16
+https://github.com/bdonon/DeepStatisticalSolvers,yes,yes,no,no,Companion code,Code; datasets on Zenodo 4024811 / 4024866 / 4024875 (linked in README); no weights; last commit 2020,2026-12-16
+https://github.com/bochraagha/federated-gcn-gru-passive-attack-detection,yes,yes,no,no,Companion code,Code only; data come from the generator repo (DATASET_ACCESS.md),2026-12-16
+https://github.com/bochraagha/smartgrid-passive-attack-dataset-generator,yes,yes,no,no,Companion code (generator); data would be not power-system (Rule 17),Single generator script for a synthetic smart-grid communication network (HAN/NAN/WAN); no data files,2026-12-16
+https://github.com/CEL-lab/EdgeGNN,yes,yes,no,no,Companion code (already verified),Matches the current entry: code; small text files in Data; data.pt via an external link,2026-12-16
+https://github.com/DelbertWang2/TemporalGraphSR,yes,yes,no,no,Companion code,MATLAB + Python code; .mat result files; raw data must be generated,2026-12-16
+https://github.com/distributionnetworksTUDelft/EV-GNN,yes,yes,no,yes (external),Duplicate of StavrosOrf/EV-GNN,Fork 2 commits behind; README links the same Google Drive model folder,2026-12-16
+https://github.com/distributionnetworksTUDelft/GNNs_RL_ESSs,yes,yes,yes,no,Duplicate of ShuyiGao/GNNs_RL_ESSs,Same HEAD commit (ce8f479) as ShuyiGao/GNNs_RL_ESSs,2026-12-16
+https://github.com/dogoulis/ecml-pf-pred,yes,yes,no,no,Companion code; possibly Not reusable (Rule 22),16 .py files; no README,2026-12-16
+https://github.com/energnn/energnn,yes,yes,no,no,Tool (on PyPI as energnn 0.5.0),Package with docs (Read the Docs); not single-paper companion code,2026-12-16
+https://github.com/fzbingmo/Activate_Eavesdropper,yes,no,yes,yes,Not reusable (Rule 22),No README; no code; zip with 15 .pkl data lists and model.pth (36 KB) that cannot be loaded without the model code,2026-12-16
+https://github.com/gridfm/gridfm-graphkit,yes,yes,no,no,Tool (on PyPI as gridfm-graphkit 0.9.1),Only a dummy test model in tests/,2026-12-16
+https://github.com/GTP-SCUC/GTP-SCUC,yes,yes,no,no,Companion code,Code only; README says the year-long dataset is proprietary; dummy evaluation script,2026-12-16
+https://github.com/harisalimansoor/spatio-temporal-load-forecasting,yes,yes,yes,no,Companion code (data: time series),One script + small LESCO feeder weekly CSV; 34-byte README,2026-12-16
+https://github.com/hasib1233333/Minimax-Training-Closes-the-.git,yes,yes,no,no,Companion code,Zip with code; results CSVs; figures; powergridUSWS.csv (US Western grid topology only); network-robustness RL on synthetic graphs,2026-12-16
+https://github.com/kaia-jian/MSTGANet/tree/main,yes,yes,no,no,Companion code; possibly Not reusable (Rule 22),Single model file MSTGANet.py; no training script or data,2026-12-16
+https://github.com/Kimchangheon/neural-acpf-error-geometry,yes,yes,no,no,Companion code,2537 files incl. reproduction logs; docs/DATA_AND_CHECKPOINTS.md says corpora and checkpoints stay on the authors' HPC clusters (only sha256 manifests in git),2026-12-16
+https://github.com/lahcenhass/IEEEbus,yes,no,yes,no,Not reusable (Rule 22),4 CSVs (normal/anomaly bus and branch; 4.4 MB); no README and no code,2026-12-16
+https://github.com/LISTEnergyIntelligence/SafePowerGraph_Powergrid,yes,yes,no,yes (external),Duplicate of yamizi/SafePowerGraph,Same README; code only as a 106 KB zip; models on Figshare project 248768,2026-12-16
+https://github.com/LMDHQ-0420/ECB-GNN,yes,yes,no,no,Companion code,Code; dataset on Hugging Face (LMDHQ-0420/EMSI); no weights in git,2026-12-16
+https://github.com/lnhfrank/GU_EV_localization,yes,yes,no,no,Companion code,Code; data from PowerBench EVCS (Zenodo 15401290); no weights,2026-12-16
+https://github.com/lukebhan/gridsfm,yes,yes,no,yes (external),Companion code + trained models,Checkpoints on Hugging Face lukebhan/gridsfm (MIT; 4.5 GB; base + 4 grids); datasets on Hugging Face (about 25 GB),2026-12-16
+https://github.com/MOSSLab-MIT/pfdelta,yes,yes,no,no,Companion code,Code; PFDelta dataset on Hugging Face (pfdelta/pfdelta); no weights in git,2026-12-16
+https://github.com/mukhlishga/gnn-powerflow,yes,yes,yes,no,Companion code + companion data,Notebooks + 102 xlsx 14-bus datasets (68 MB); no weights,2026-12-16
+https://github.com/netiRussell/FDIA-Transformer-MoE,yes,yes,yes,no,Companion code,Code + 4 small .npy files; 179-byte README,2026-12-16
+https://github.com/netiRussell/Identification-and-Localization-of-Cyber-Attacks,yes,yes,yes,no,Companion code,Code + 4 small .npy files; 179-byte README,2026-12-16
+https://github.com/night-fury-me/efficient-graph-pf,yes,yes,no,no,Companion code,Code only; datasets/ and results/ named in the README are not in git,2026-12-16
+https://github.com/RahmanKhorramfar91/ICCPS-2023,yes,yes,yes,no,Companion code + companion data,796 CSVs (188-node network; load; wind; solar; 442 MB) + repeatability package PDF; no weights,2026-12-16
+https://github.com/rhp413/Solar-VLM,yes,yes,no,no,Companion code,Code only; checkpoints not included,2026-12-16
+https://github.com/Robbybp/pfdelta,yes,yes,no,yes,Companion code + trained model (single checkpoint),Default branch rp/powerup2026 (PFDelta code with adversarial PF evaluation); one model.pt (29 MB; CANOS task 1.1) in runs/,2026-12-16
+https://github.com/RoshniAnna/GraphLearn-MultiTask_MicrogridForm,yes,yes,yes,yes,Companion code + companion data + trained models,1687 .npz samples + 17 Keras model_weights.h5 (13/37/123/9500-bus); README is one line,2026-12-16
+https://github.com/shruthimv12/DSTG-Former,yes,yes,no,no,Companion code,Code; data from the DNP3 Intrusion Detection Dataset (IEEE DataPort); no weights,2026-12-16
+https://github.com/ShuyiGao/GNNs_RL_ESSs,yes,yes,yes,no,Companion code + companion data,Code + 34/69-node network and time-series CSVs; no README,2026-12-16
+https://github.com/StavrosOrf/DT4EVs,yes,yes,yes,no,Companion code,Code + EV2Gym input data + results CSVs; no weights,2026-12-16
+https://github.com/StavrosOrf/EV-GNN,yes,yes,no,yes (external),Companion code + trained models,Public Google Drive folder with 42 run folders (model.best + config),2026-12-16
+https://github.com/UTD-DOES/GRL-Intentional-Islanding,yes,yes,no,no,Companion code,Code (PSS/E environment) + IEEE118 .sav case + empty zip; no weights,2026-12-16
+https://github.com/Viet1004/Benchmark_STGNN_for_STLF,yes,yes,yes,no,Companion code (data: time series),Code + Low Carbon London 228 houses CSV + adjacency caches; one leftover lightning checkpoint (epoch=0-step=100; 1.2 MB) does not count as a trained model,2026-12-16
+https://github.com/xunfeng1528/STA-GRL,yes,yes,yes,no,Companion code + companion data (partial),Redirects to nuist-xf/GP-T; IEEE30 data only (IEEE118 not uploaded); no weights,2026-12-16
+https://github.com/yamizi/SafePowerGraph,yes,yes,no,yes (external),Companion code + trained models,Model zoo on Figshare project 248768 (case9; case30: 151 .pt; case118: 54 .pt),2026-12-16
+https://github.com/Yangxin666/ST-GTrend,yes,yes,yes,no,Companion code + companion data (time series),Code + simulated PV degradation datasets (244 MB); no weights,2026-12-16
+https://github.com/YoungY6/ResGCN-for-Short-term-power-load-forecasting-under-COVID-19,yes,yes,yes,yes,Companion code + trained models (data: time series),ERCOT Houston load and weather data + 2 trained .pth models (2.5 MB each),2026-12-16
+https://github.com/zyh1996saa/Emergent-Abilities-GNN-for-PS,yes,yes,yes,no,Companion code; possibly Not reusable (Rule 22),No README; code in folder 实验 (OPF; TTC; power flow) + npz data + xlsx configs,2026-12-16
+https://gitlab.com/funbotan/transense-model-comparison,yes,yes,no,no,Companion code,14 .py files; README says the dataset is served from a Docker container,2026-12-16
+https://gitlab.com/transense/nse-tl-paper/tree/IARIA,yes,yes,yes,no,Companion code + companion data,IARIA branch: code + SimBench and CIGRE MV data (git LFS) + results.csv,2026-12-16
+https://zenodo.org/record/7357903,yes,yes,yes,yes,Dataset + trained models,PIK paper companion (CC-BY 4.0): ml_models.zip 2.4 GB; datasets.zip 97 MB; examples; figures,2026-12-16

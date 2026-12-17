@@ -1,0 +1,16 @@
+{
+ "https://github.com/siemens/powergym": "dataset",
+ "https://github.com/gridmod/rts-gmlc": "dataset",
+ "https://github.com/henryrdlab/electricitytheftdetection": "dataset",
+ "https://doi.org/10.24433/co.6548109.v3": "companion",
+ "https://doi.org/10.24433/co.9416910.v1": "companion",
+ "https://github.com/ruanjiaqi01/false-data-injection-attack-dataset": "dataset",
+ "https://1drv.ms/f/s!ag7xs47hqx6mhpdraf0ix6h7ttyolg?e=vrmjma": "companion",
+ "https://1drv.ms/x/c/6b449360457305a2/eeyqbzb0e2tbp9hwqihxel8bphlak0clwtrkc5psql0ngg?e=itbwcg": "companion",
+ "https://1drv.ms/x/c/6b449360457305a2/eujthxcposvbmtofmrzaz9ob7sgkw5lvkpusbozjdtugya?e=qer4ie": "companion",
+ "https://cloud.tsinghua.edu.cn/d/4671679d973249cf8928": "companion",
+ "https://doi.org/10.5281/zenodo.5516550": "companion",
+ "https://zenodo.org/records/5516550": "companion",
+ "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.836050/full": "companion",
+ "https://github.com/buds-lab/building-data-genome-project-2": "dataset"
+}

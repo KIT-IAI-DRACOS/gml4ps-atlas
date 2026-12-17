@@ -1,0 +1,36 @@
+{
+ "Datasets": [
+  "A dataset is power-system data that has its own published record, such as a DOI, the page of a specific dataset on a data portal or a benchmark release, and that anyone can download without a request form or a fee, although a free login is allowed.",
+  "A standard test network that only provides topology and parameters, such as an IEEE case, is excluded as a test network, but data generated on such a network, such as power-flow or stability samples, is a dataset.",
+  "Data that does not describe a power system, such as weather, traffic, maps, satellite images, IT-security traces or general machine-learning benchmarks, is excluded as not power-system data.",
+  "A dataset is GML-ready if it provides, in one download, the graph (nodes and edges) together with node or edge features for every sample, so that a graph model can be trained without building the graph from other sources."
+ ],
+ "Excluded": [
+  "These exclusion rules apply to every category. If several reasons apply, the first one in this list counts.",
+  "Software out of scope: general software that is not specific to power systems, and commercial software.",
+  "Not power-system data: weather, traffic, maps, satellite images, IT-security traces and general machine-learning benchmarks.",
+  "Test network only: a standard test case that provides only topology and parameters, without data generated on it.",
+  "Time series: data without a grid topology or measurement locations, which does not support spatio-temporal learning.",
+  "Not a dataset: article pages, documents, statistics pages, general portals and company pages without a specific dataset.",
+  "Not available: the paper gives no link, the link is dead or leads to an empty repository, or access requires a request, a registration approval or a fee.",
+  "Not reusable: the resource is available, but the documentation or files needed to reuse it are missing."
+ ],
+ "Companion code": [
+  "Companion code is code that the authors release with their paper to reproduce its results, such as model, training and data-generation scripts in a public repository or archive.",
+  "Code is a tool instead of companion code if it is published as an installable package.",
+  "Reusable software that is released only as a repository therefore remains companion code. We recommend that authors publish reusable software as an installable package."
+ ],
+ "Companion data": [
+  "Companion data is data that the authors release with their paper inside its code repository, in its supplement or through a share link, without its own dataset record.",
+  "Data that the authors release with its own dataset record, such as a DOI on Zenodo or Figshare, is a dataset even if it accompanies a single paper."
+ ],
+ "Trained models": [
+  "A trained model is a set of learned parameters, such as a checkpoint or saved model file, that anyone can download and load without retraining.",
+  "Models trained only on non-power-system data, such as general machine-learning benchmarks, and data files that merely use a model file format are not trained models for this review."
+ ],
+ "Tools": [
+  "A tool is power-system software that the papers use and that is published as an installable package or as a maintained program with its own documentation that is not the companion code of a single paper, such as a simulator, a power-flow solver or a grid library.",
+  "General software that is not specific to power systems and commercial software are excluded, even if the papers use them.",
+  "A tool is GML-ready if it exports grids directly as graph objects, such as NetworkX, PyTorch Geometric or DGL objects."
+ ]
+}

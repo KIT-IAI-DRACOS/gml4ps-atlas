@@ -1,0 +1,221 @@
+{
+ "https://github.com/pik-icone/dynamic_stability_gnn_neurips_climate_workshop": [
+  "code"
+ ],
+ "https://github.com/ax-cymk/cross-co-gnn-with-simam/tree/master/code": [
+  "code"
+ ],
+ "https://github.com/carlo000ml/g4dqn": [
+  "code"
+ ],
+ "https://github.com/ugoorji12/load-forecasting-using-gat-lstm": [
+  "code"
+ ],
+ "https://doi.org/10.24433/co.6548109.v3": [
+  "code",
+  "data",
+  "weights"
+ ],
+ "https://doi.org/10.24433/co.9416910.v1": [
+  "code",
+  "data"
+ ],
+ "https://doi.org/10.5281/zenodo.11584148": [
+  "code",
+  "weights"
+ ],
+ "https://doi.org/10.5281/zenodo.14798994": [
+  "code",
+  "data"
+ ],
+ "https://doi.org/10.5281/zenodo.19412893": [
+  "data"
+ ],
+ "https://doi.org/10.5281/zenodo.19491863": [
+  "data",
+  "weights"
+ ],
+ "https://figshare.com/projects/safepowergraph-ndds25/212777": [
+  "code"
+ ],
+ "https://github.com/alexisaglar/ma_mstgat": [
+  "code",
+  "data"
+ ],
+ "https://github.com/ambityuki/autogrn": [
+  "code"
+ ],
+ "https://github.com/aminmoradixl/tgcn": [
+  "code",
+  "data"
+ ],
+ "https://github.com/amirtalebi83/gnn-optimalpowerflow": [
+  "code",
+  "data",
+  "weights"
+ ],
+ "https://github.com/araoufbh/freegnn": [
+  "code",
+  "data"
+ ],
+ "https://github.com/bdonon/deepstatisticalsolvers": [
+  "code"
+ ],
+ "https://github.com/bochraagha/federated-gcn-gru-passive-attack-detection": [
+  "code"
+ ],
+ "https://github.com/bochraagha/smartgrid-passive-attack-dataset-generator": [
+  "code"
+ ],
+ "https://github.com/cel-lab/edgegnn": [
+  "code"
+ ],
+ "https://github.com/delbertwang2/temporalgraphsr": [
+  "code"
+ ],
+ "https://github.com/distributionnetworkstudelft/ev-gnn": [
+  "code",
+  "weights"
+ ],
+ "https://github.com/distributionnetworkstudelft/gnns_rl_esss": [
+  "code",
+  "data"
+ ],
+ "https://github.com/dogoulis/ecml-pf-pred": [
+  "code"
+ ],
+ "https://github.com/energnn/energnn": [
+  "tool"
+ ],
+ "https://github.com/gridfm/gridfm-graphkit": [
+  "tool"
+ ],
+ "https://github.com/gtp-scuc/gtp-scuc": [
+  "code"
+ ],
+ "https://github.com/harisalimansoor/spatio-temporal-load-forecasting": [
+  "code",
+  "data"
+ ],
+ "https://github.com/hasib1233333/minimax-training-closes-the-": [
+  "code"
+ ],
+ "https://github.com/kimchangheon/neural-acpf-error-geometry": [
+  "code"
+ ],
+ "https://github.com/listenergyintelligence/safepowergraph_powergrid": [
+  "code",
+  "weights"
+ ],
+ "https://github.com/lmdhq-0420/ecb-gnn": [
+  "code"
+ ],
+ "https://github.com/lnhfrank/gu_ev_localization": [
+  "code"
+ ],
+ "https://github.com/lukebhan/gridsfm": [
+  "code",
+  "weights"
+ ],
+ "https://github.com/mosslab-mit/pfdelta": [
+  "code"
+ ],
+ "https://github.com/mukhlishga/gnn-powerflow": [
+  "code",
+  "data"
+ ],
+ "https://github.com/netirussell/fdia-transformer-moe": [
+  "code",
+  "data"
+ ],
+ "https://github.com/netirussell/identification-and-localization-of-cyber-attacks": [
+  "code",
+  "data"
+ ],
+ "https://github.com/night-fury-me/efficient-graph-pf": [
+  "code"
+ ],
+ "https://github.com/rahmankhorramfar91/iccps-2023": [
+  "code",
+  "data"
+ ],
+ "https://github.com/rhp413/solar-vlm": [
+  "code"
+ ],
+ "https://github.com/robbybp/pfdelta": [
+  "code"
+ ],
+ "https://github.com/roshnianna/graphlearn-multitask_microgridform": [
+  "code",
+  "data",
+  "weights"
+ ],
+ "https://github.com/shruthimv12/dstg-former": [
+  "code"
+ ],
+ "https://github.com/shuyigao/gnns_rl_esss": [
+  "code",
+  "data"
+ ],
+ "https://github.com/stavrosorf/dt4evs": [
+  "code",
+  "data"
+ ],
+ "https://github.com/stavrosorf/ev-gnn": [
+  "code",
+  "weights"
+ ],
+ "https://github.com/utd-does/grl-intentional-islanding": [
+  "code"
+ ],
+ "https://github.com/viet1004/benchmark_stgnn_for_stlf": [
+  "code",
+  "data"
+ ],
+ "https://github.com/xunfeng1528/sta-grl": [
+  "code",
+  "data"
+ ],
+ "https://github.com/yamizi/safepowergraph": [
+  "code",
+  "weights"
+ ],
+ "https://github.com/yangxin666/st-gtrend": [
+  "code",
+  "data"
+ ],
+ "https://github.com/youngy6/resgcn-for-short-term-power-load-forecasting-under-covid-19": [
+  "code",
+  "data",
+  "weights"
+ ],
+ "https://gitlab.com/funbotan/transense-model-comparison": [
+  "code"
+ ],
+ "https://gitlab.com/transense/nse-tl-paper/tree/iaria": [
+  "code",
+  "data"
+ ],
+ "https://zenodo.org/record/7357903": [
+  "data",
+  "weights"
+ ],
+ "https://github.com/ryan-ntu/fault-diagnosis_pcpa": [
+  "code"
+ ],
+ "https://github.com/future-power-networks/mapdn": [
+  "code"
+ ],
+ "https://github.com/grid2op/grid2op": [
+  "tool"
+ ],
+ "https://github.com/team-nando/tutorial-derhostingcapacity-4-montecarlo_mv-lv": [
+  "code"
+ ],
+ "https://github.com/18heweng666/ddpg-gcn-for-bidding-strategy": [
+  "code"
+ ],
+ "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.836050/full": [
+  "data"
+ ]
+}
